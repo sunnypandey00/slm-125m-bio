@@ -3,6 +3,9 @@ import { ALL_MODELS, MODAL_API_URL, MODEL_META, type ModelKey, type SlmData } fr
 
 const DEFAULT_API = (import.meta.env.VITE_API_URL as string | undefined) || MODAL_API_URL;
 
+const TB_CONTEXT =
+  "Tuberculosis (TB) is a contagious bacterial infection caused by Mycobacterium tuberculosis that primarily affects the lungs (pulmonary TB) but can also spread to other organs such as the kidneys, spine, and brain. Standard diagnosis relies on the tuberculin skin test (TST), interferon-gamma release assays (IGRAs), chest X-rays, and sputum tests (such as GeneXpert MTB/RIF). Active TB is typically treated with a six-month course of first-line antibiotics: isoniazid, rifampin, ethambutol, and pyrazinamide.";
+
 interface GenResult {
   text: string;
   prompt_tokens?: number;
@@ -23,6 +26,16 @@ interface ChatMessage {
   completion_tokens?: number;
 }
 
+interface AllRunItem {
+  key: ModelKey;
+  status: "pending" | "running" | "done" | "error";
+  text?: string;
+  total_ms?: number;
+  tok_per_sec?: number;
+  completion_tokens?: number;
+  error?: string;
+}
+
 function checkNumericGrounding(answer: string, context: string): { matched: number; total: number } {
   if (!context.trim()) return { matched: 0, total: 0 };
   const nums = answer.match(/\b\d+(?:\.\d+)?%?/g) ?? [];
@@ -38,7 +51,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
   const [apiUrl, setApiUrl] = useState(DEFAULT_API);
 
   /* Chat state */
-  const [chatModel, setChatModel] = useState<ModelKey>("sft");
+  const [chatModel, setChatModel] = useState<ModelKey>("raft");
   const [chatInput, setChatInput] = useState("");
   const [chatContext, setChatContext] = useState("");
   const [chatTemp, setChatTemp] = useState(0.2);
@@ -46,6 +59,12 @@ export function PlaygroundView({ data }: { data: SlmData }) {
   const [chatBusy, setChatBusy] = useState(false);
   const [chatError, setChatError] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+
+  /* Run-all sweep state */
+  const [allBusy, setAllBusy] = useState(false);
+  const [allResults, setAllResults] = useState<AllRunItem[]>([]);
+  const [allPromptShown, setAllPromptShown] = useState("");
+  const [allCtxShown, setAllCtxShown] = useState("");
 
   /* Compare state */
   const [presetIdx, setPresetIdx] = useState(0);
@@ -91,7 +110,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
   const sendChat = async (overridePrompt?: string, overrideContext?: string) => {
     const q = (overridePrompt ?? chatInput).trim();
     const c = overrideContext !== undefined ? overrideContext : chatContext;
-    if (!q || chatBusy) return;
+    if (!q || chatBusy || allBusy) return;
     setChatError("");
     setChatBusy(true);
     setChatInput("");
@@ -115,6 +134,49 @@ export function PlaygroundView({ data }: { data: SlmData }) {
     } finally {
       setChatBusy(false);
     }
+  };
+
+  const runAllNine = async () => {
+    const q = chatInput.trim();
+    if (!q || allBusy || chatBusy) {
+      if (!q) setChatError("Type a question first before running all 9 checkpoints.");
+      return;
+    }
+    setChatError("");
+    setAllBusy(true);
+    setAllPromptShown(q);
+    setAllCtxShown(chatContext);
+    setAllResults(ALL_MODELS.map((key) => ({ key, status: "pending" })));
+
+    for (const key of ALL_MODELS) {
+      setAllResults((prev) => prev.map((it) => (it.key === key ? { ...it, status: "running" } : it)));
+      try {
+        const res = await callLive(key, q, chatContext, chatTemp, chatMaxTok);
+        setAllResults((prev) =>
+          prev.map((it) =>
+            it.key === key
+              ? {
+                  ...it,
+                  status: "done",
+                  text: res.text || "(empty completion)",
+                  total_ms: res.total_ms,
+                  tok_per_sec: res.tok_per_sec,
+                  completion_tokens: res.completion_tokens,
+                }
+              : it
+          )
+        );
+      } catch (err) {
+        setAllResults((prev) =>
+          prev.map((it) =>
+            it.key === key
+              ? { ...it, status: "error", error: err instanceof Error ? err.message : "Failed" }
+              : it
+          )
+        );
+      }
+    }
+    setAllBusy(false);
   };
 
   const loadPreset = (idx: number) => {
@@ -176,6 +238,8 @@ export function PlaygroundView({ data }: { data: SlmData }) {
     );
   };
 
+  const doneCount = allResults.filter((r) => r.status === "done" || r.status === "error").length;
+
   return (
     <div className="animate-view">
       <section className="section section--open" style={{ paddingTop: "var(--space-2xl)" }}>
@@ -183,13 +247,13 @@ export function PlaygroundView({ data }: { data: SlmData }) {
           <div className="section-head">
             <h1>Chat with all nine checkpoints</h1>
             <p>
-              Converse freely with any model from raw pretraining through SFT, RL, and RAFT, or switch to Compare for side-by-side testing.
+              Test any single checkpoint or run all nine at once on the same prompt and passage. Grounded models perform best with a context passage attached.
             </p>
           </div>
 
           <div className="pill-row" role="group" aria-label="Playground mode">
             <button type="button" className="tab-pill" aria-pressed={tab === "chat"} onClick={() => setTab("chat")}>
-              Chat
+              Chat and run all 9
             </button>
             <button type="button" className="tab-pill" aria-pressed={tab === "compare"} onClick={() => setTab("compare")}>
               Compare two models
@@ -199,106 +263,77 @@ export function PlaygroundView({ data }: { data: SlmData }) {
           {tab === "chat" ? (
             <div className="specimen chat-shell">
               <div className="chat-toolbar">
-                <div className="field" style={{ flex: "1 1 260px" }}>
-                  <label htmlFor="chat-model">Active checkpoint</label>
+                <div className="field" style={{ flex: "1 1 250px" }}>
+                  <label htmlFor="chat-model">Single-send checkpoint</label>
                   <select id="chat-model" value={chatModel} onChange={(e) => setChatModel(e.target.value as ModelKey)}>
                     {ALL_MODELS.map((k) => (
                       <option key={k} value={k}>{MODEL_META[k].label}</option>
                     ))}
                   </select>
                 </div>
-                <div className="field" style={{ width: "160px" }}>
+                <div className="field" style={{ width: "150px" }}>
                   <label htmlFor="chat-temp">Temp: {chatTemp.toFixed(1)}</label>
                   <input id="chat-temp" type="range" min={0} max={1.2} step={0.1} value={chatTemp} onChange={(e) => setChatTemp(Number(e.target.value))} />
                 </div>
-                <div className="field" style={{ width: "160px" }}>
+                <div className="field" style={{ width: "150px" }}>
                   <label htmlFor="chat-max">Max tok: {chatMaxTok}</label>
                   <input id="chat-max" type="range" min={32} max={256} step={16} value={chatMaxTok} onChange={(e) => setChatMaxTok(Number(e.target.value))} />
                 </div>
-                {messages.length > 0 && (
-                  <button type="button" className="btn btn--sm" onClick={() => { setMessages([]); setChatError(""); }}>
-                    Clear chat
+                {(messages.length > 0 || allResults.length > 0) && (
+                  <button type="button" className="btn btn--sm" onClick={() => { setMessages([]); setAllResults([]); setChatError(""); }}>
+                    Clear
                   </button>
                 )}
               </div>
 
-              <div className="chat-log" role="log" aria-live="polite">
-                {messages.length === 0 ? (
-                  <div className="chat-empty">
-                    <p style={{ color: "var(--color-ink)", fontWeight: 500 }}>Start a conversation with {MODEL_META[chatModel].label}.</p>
-                    <p className="specimen-caption" style={{ marginTop: 0 }}>
-                      Tip: Attach a biomedical passage below for grounded QA and refusal testing, or leave it blank for free prompting.
-                    </p>
-                    <div className="pill-row" style={{ marginTop: "var(--space-sm)", marginBottom: 0 }}>
-                      <button
-                        type="button"
-                        className="tab-pill"
-                        onClick={() => {
-                          setChatModel("base");
-                          void sendChat("In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,", "");
-                        }}
-                      >
-                        Test base completer
-                      </button>
-                      <button
-                        type="button"
-                        className="tab-pill"
-                        onClick={() => {
-                          const ex = examples[0];
-                          if (!ex) return;
-                          setChatContext(ex.context);
-                          setChatModel("sft");
-                          void sendChat(ex.prompt, ex.context);
-                        }}
-                      >
-                        Grounded QA sample
-                      </button>
-                      <button
-                        type="button"
-                        className="tab-pill"
-                        onClick={() => {
-                          const ex = examples[1];
-                          if (!ex) return;
-                          setChatContext(ex.context);
-                          setChatModel("raft");
-                          void sendChat(ex.prompt, ex.context);
-                        }}
-                      >
-                        Refusal test
-                      </button>
-                    </div>
+              {/* Context open by default */}
+              <div className="field">
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "var(--space-xs)" }}>
+                  <label htmlFor="chat-ctx">Biomedical context passage (recommended for grounded QA and RAFT)</label>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-xs)" }}>
+                    <button
+                      type="button"
+                      className="tab-pill"
+                      onClick={() => {
+                        setChatContext(TB_CONTEXT);
+                        setChatInput("What is tuberculosis and how is active TB treated?");
+                      }}
+                    >
+                      Load TB sample
+                    </button>
+                    <button
+                      type="button"
+                      className="tab-pill"
+                      onClick={() => {
+                        const ex = examples[0];
+                        if (!ex) return;
+                        setChatContext(ex.context);
+                        setChatInput(ex.prompt);
+                      }}
+                    >
+                      Load trial stat sample
+                    </button>
+                    <button
+                      type="button"
+                      className="tab-pill"
+                      onClick={() => {
+                        const ex = examples[1];
+                        if (!ex) return;
+                        setChatContext(ex.context);
+                        setChatInput(ex.prompt);
+                      }}
+                    >
+                      Load refusal test
+                    </button>
                   </div>
-                ) : (
-                  messages.map((m) => {
-                    const g = m.role === "assistant" && m.context ? checkNumericGrounding(m.text, m.context) : null;
-                    return (
-                      <div key={m.id} className={m.role === "user" ? "chat-msg chat-msg--user" : "chat-msg chat-msg--bot"}>
-                        <div className="chat-meta">
-                          <span>{m.role === "user" ? "You" : MODEL_META[m.model ?? chatModel].label}</span>
-                          {m.total_ms !== undefined && <span className="num">{(m.total_ms / 1000).toFixed(2)} s</span>}
-                          {m.tok_per_sec !== undefined && <span className="num">{m.tok_per_sec} tok/s</span>}
-                          {g && g.total > 0 && <span className="num">nums {g.matched}/{g.total}</span>}
-                        </div>
-                        <p className="chat-body">{m.text}</p>
-                      </div>
-                    );
-                  })
-                )}
-                {chatBusy && (
-                  <div className="chat-msg chat-msg--bot">
-                    <div className="chat-meta"><span>{MODEL_META[chatModel].label}</span></div>
-                    <p className="chat-body" style={{ color: "var(--color-muted)" }}>Generating response (first wake takes ~5 s)...</p>
-                  </div>
-                )}
-              </div>
-
-              <details className="chat-details">
-                <summary>Attach context passage (optional, for grounded QA and RAFT)</summary>
-                <div className="field" style={{ marginTop: "var(--space-sm)" }}>
-                  <label htmlFor="chat-ctx">Biomedical context</label>
-                  <textarea id="chat-ctx" placeholder="Paste a PubMed paragraph or multiple numbered passages..." value={chatContext} onChange={(e) => setChatContext(e.target.value)} />
                 </div>
-              </details>
+                <textarea
+                  id="chat-ctx"
+                  placeholder="Paste a PubMed paragraph or multiple passages. Leaving this blank runs closed-book mode, where a 125.8M model can hallucinate facts."
+                  value={chatContext}
+                  onChange={(e) => setChatContext(e.target.value)}
+                />
+              </div>
 
               <form
                 className="chat-compose"
@@ -311,15 +346,81 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                 <input
                   id="chat-input"
                   type="text"
-                  placeholder={chatModel === "base" ? "Enter a sentence to continue..." : "Ask a biomedical question..."}
+                  placeholder={chatModel === "base" ? "Enter a sentence to continue..." : "Ask a question about the context passage..."}
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                 />
-                <button type="submit" className="btn btn--primary" disabled={chatBusy || !chatInput.trim()}>
+                <button type="submit" className="btn" disabled={chatBusy || allBusy || !chatInput.trim()}>
                   {chatBusy ? "Sending..." : "Send"}
                 </button>
+                <button type="button" className="btn btn--primary" onClick={() => void runAllNine()} disabled={allBusy || chatBusy || !chatInput.trim()}>
+                  {allBusy ? `Running ${doneCount}/9...` : "Run all 9 checkpoints"}
+                </button>
               </form>
-              {chatError && <p className="specimen-caption" style={{ color: "var(--color-clay)" }}>{chatError}</p>}
+              {chatError && <p className="specimen-caption" style={{ color: "var(--color-clay)", marginTop: 0 }}>{chatError}</p>}
+
+              {/* All-nine comparison grid */}
+              {allResults.length > 0 && (
+                <div className="all-grid-wrap">
+                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "var(--space-sm)" }}>
+                    <h3 style={{ fontSize: "1.25rem" }}>All 9 checkpoints for: {allPromptShown}</h3>
+                    <span className="num" style={{ fontSize: "var(--text-sm)", color: "var(--color-muted)" }}>
+                      {doneCount} / {ALL_MODELS.length} complete
+                    </span>
+                  </div>
+                  <div className="all-grid">
+                    {allResults.map((item) => {
+                      const g = item.text ? checkNumericGrounding(item.text, allCtxShown) : null;
+                      return (
+                        <div className="output-well" style={{ background: "var(--color-paper)", padding: "var(--space-md)" }} key={item.key}>
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-xs)" }}>
+                            <span className="model-name" style={{ fontSize: "var(--text-sm)" }}>{MODEL_META[item.key].label}</span>
+                            <span className={item.status === "done" ? "status-chip" : "status-chip status-chip--warn"} style={{ fontSize: "0.75rem" }}>
+                              {item.status === "done" ? "Done" : item.status === "running" ? "Running" : item.status === "error" ? "Error" : "Queued"}
+                            </span>
+                          </div>
+                          <p className="chat-body" style={{ fontSize: "var(--text-sm)", color: item.status === "done" ? "var(--color-ink)" : "var(--color-muted)" }}>
+                            {item.status === "done" ? item.text : item.status === "error" ? item.error : item.status === "running" ? "Loading and generating..." : "Waiting in queue..."}
+                          </p>
+                          {item.status === "done" && (
+                            <div className="telemetry-row" style={{ fontSize: "0.78rem" }}>
+                              {item.total_ms !== undefined && <span>{(item.total_ms / 1000).toFixed(2)} s</span>}
+                              {item.tok_per_sec !== undefined && <span>{item.tok_per_sec} tok/s</span>}
+                              {g && g.total > 0 && <span>nums {g.matched}/{g.total}</span>}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Single-chat message history */}
+              {messages.length > 0 && (
+                <div className="chat-log" role="log" aria-live="polite">
+                  {messages.map((m) => {
+                    const g = m.role === "assistant" && m.context ? checkNumericGrounding(m.text, m.context) : null;
+                    return (
+                      <div key={m.id} className={m.role === "user" ? "chat-msg chat-msg--user" : "chat-msg chat-msg--bot"}>
+                        <div className="chat-meta">
+                          <span>{m.role === "user" ? "You" : MODEL_META[m.model ?? chatModel].label}</span>
+                          {m.total_ms !== undefined && <span className="num">{(m.total_ms / 1000).toFixed(2)} s</span>}
+                          {m.tok_per_sec !== undefined && <span className="num">{m.tok_per_sec} tok/s</span>}
+                          {g && g.total > 0 && <span className="num">nums {g.matched}/{g.total}</span>}
+                        </div>
+                        <p className="chat-body">{m.text}</p>
+                      </div>
+                    );
+                  })}
+                  {chatBusy && (
+                    <div className="chat-msg chat-msg--bot">
+                      <div className="chat-meta"><span>{MODEL_META[chatModel].label}</span></div>
+                      <p className="chat-body" style={{ color: "var(--color-muted)" }}>Generating response (first wake takes ~5 s)...</p>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           ) : (
             <>
