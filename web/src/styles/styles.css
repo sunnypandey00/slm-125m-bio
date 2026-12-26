@@ -600,6 +600,112 @@
   background: var(--tint-clay);
 }
 
+/* Simple chat interface */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.chat-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.chat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  padding-bottom: var(--space-md);
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 280px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: var(--space-sm) var(--space-2xs);
+}
+
+.chat-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block: var(--space-xl);
+}
+
+.chat-msg {
+  max-width: min(68ch, 92%);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.chat-msg--user {
+  align-self: flex-end;
+  background: var(--tint-moss);
+  border-color: var(--color-rule-2);
+}
+
+.chat-msg--bot {
+  align-self: flex-start;
+  background: var(--color-paper);
+}
+
+.chat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-bottom: var(--space-3xs);
+}
+
+.chat-body {
+  color: var(--color-ink);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.chat-details {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.chat-details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.chat-compose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-top: var(--space-md);
+}
+
+.chat-compose input {
+  flex: 1 1 260px;
+  min-height: 46px;
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-base);
+  color: var(--color-ink);
+}
+
 /* Metadata definition list */
 .meta-list {
   display: grid;
