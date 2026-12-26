@@ -39,6 +39,9 @@ A **125.8M-parameter biomedical Llama-style Small Language Model** trained **100
 | [`slm-125m-bio-dpo`](https://huggingface.co/Sunny8804/slm-125m-bio-dpo) | DPO (`beta=0.1`) | `82.6%` val reward acc |
 | [`slm-125m-bio-grpo`](https://huggingface.co/Sunny8804/slm-125m-bio-grpo) | GRPO (`G=4`, verifiable) | Reward `0.735 → 0.874` (`+18.9%`) |
 | [`slm-125m-bio-rlaif`](https://huggingface.co/Sunny8804/slm-125m-bio-rlaif) | RLAIF + PPO (`kl=0.08`) | `52.5%` directional win rate vs SFT |
+| [`slm-125m-bio-dpo-bold`](https://huggingface.co/Sunny8804/slm-125m-bio-dpo-bold) | DPO bold (ablation) | 100% refusal collapse (`fp=80/80`) |
+| [`slm-125m-bio-grpo-bold`](https://huggingface.co/Sunny8804/slm-125m-bio-grpo-bold) | GRPO bold (verifiable) | **`98.21%`** num grounding, `28.791` PPL |
+| [`slm-125m-bio-rlaif-bold`](https://huggingface.co/Sunny8804/slm-125m-bio-rlaif-bold) | RLAIF bold (ablation) | 100% refusal collapse (`fp=80/80`) |
 | [`slm-125m-bio-raft`](https://huggingface.co/Sunny8804/slm-125m-bio-raft) | True RAFT (`1 golden + 3 distractors`) | **`20W / 0L`** vs SFT on multi-doc RAG |
 
 ---
