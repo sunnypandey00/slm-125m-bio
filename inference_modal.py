@@ -76,7 +76,7 @@ def web_app():
     api = FastAPI(title="SLM-125M-Bio API", version="1.0.0")
     api.add_middleware(
         CORSMiddleware,
-        allow_origin_regex=r"https://.*\.pages\.dev|http://localhost:\d+|http://127\.0\.0\.1:\d+",
+        allow_origin_regex=r"https://.*\.(pages|workers)\.dev|http://localhost:\d+|http://127\.0\.0\.1:\d+",
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["*"],
