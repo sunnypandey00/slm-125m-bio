@@ -84,7 +84,10 @@ export default function App() {
           </nav>
 
           <div className="nav-ext">
-            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-sft" target="_blank" rel="noreferrer">
+            <a href="https://github.com/sunnypandey00/slm-125m-bio" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href="https://huggingface.co/Sunny8804" target="_blank" rel="noreferrer">
               Hugging Face
             </a>
           </div>
@@ -139,8 +142,11 @@ export default function App() {
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-base" target="_blank" rel="noreferrer">Base</a>
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-sft" target="_blank" rel="noreferrer">SFT</a>
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-dpo" target="_blank" rel="noreferrer">DPO</a>
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-dpo-bold" target="_blank" rel="noreferrer">DPO bold</a>
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-grpo" target="_blank" rel="noreferrer">GRPO</a>
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-grpo-bold" target="_blank" rel="noreferrer">GRPO bold</a>
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-rlaif" target="_blank" rel="noreferrer">RLAIF</a>
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-rlaif-bold" target="_blank" rel="noreferrer">RLAIF bold</a>
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-raft" target="_blank" rel="noreferrer">RAFT</a>
           </div>
         </div>

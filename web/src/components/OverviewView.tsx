@@ -22,7 +22,7 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
               </button>
             </div>
             <p className="disclaimer-note">
-              Research showcase only, not medical advice. All six checkpoints live on Hugging Face.
+              Research showcase only, not medical advice. All nine checkpoints live on Hugging Face.
             </p>
           </div>
           <PipelineSvg />
