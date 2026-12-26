@@ -1,0 +1,3472 @@
+{
+  "summary": {
+    "params": 125848320,
+    "train_tokens": 1630032896,
+    "val_tokens": 16474112,
+    "tokens_seen": 3260065792,
+    "bio_cpt": 4.89,
+    "gpt2_cpt": 4.06,
+    "tokenizer_gain_pct": 20.4,
+    "best_val_ppl": 14.48,
+    "total_usd": 24.03
+  },
+  "data": {
+    "phase1": {
+      "sources": {
+        "pubmed-articles": {
+          "shards": 10,
+          "streamed": 123391,
+          "kept": 116341,
+          "raw_chars": 3705570183,
+          "clean_chars": 3200184784,
+          "boilerplate_lines": 4,
+          "est_tokens": 800046192,
+          "reasons": {
+            "kept": 116341,
+            "too_short": 7050
+          },
+          "elapsed_sec": 1855.3
+        },
+        "pubmed-abstracts": {
+          "shards": 10,
+          "streamed": 2209839,
+          "kept": 2181664,
+          "raw_chars": 2459100889,
+          "clean_chars": 2451893021,
+          "boilerplate_lines": 0,
+          "est_tokens": 612973252,
+          "reasons": {
+            "kept": 2181664,
+            "too_short": 28172,
+            "repetitive": 3
+          },
+          "elapsed_sec": 1863.9
+        },
+        "med-textbooks": {
+          "shards": 1,
+          "streamed": 125847,
+          "kept": 119316,
+          "raw_chars": 100230776,
+          "clean_chars": 98412399,
+          "boilerplate_lines": 0,
+          "est_tokens": 24603099,
+          "reasons": {
+            "kept": 119316,
+            "too_short": 6045,
+            "repetitive": 481,
+            "non_english": 5
+          },
+          "elapsed_sec": 60.9
+        },
+        "fineweb-edu": {
+          "shards": 4,
+          "streamed": 341648,
+          "kept": 340993,
+          "raw_chars": 1630048805,
+          "clean_chars": 1600032485,
+          "boilerplate_lines": 2034,
+          "est_tokens": 400008120,
+          "reasons": {
+            "kept": 340993,
+            "too_short": 651,
+            "non_english": 4
+          },
+          "elapsed_sec": 1022.4
+        }
+      },
+      "total_est_tokens": 1837630663
+    },
+    "phase2": {
+      "sources": {
+        "pubmed-articles": {
+          "kept": 116268,
+          "clean_chars": 3198423248,
+          "est_tokens": 799605807,
+          "reasons": {
+            "near_dup": 10,
+            "exact_dup": 0,
+            "contaminated": 63,
+            "kept": 116268
+          }
+        },
+        "pubmed-abstracts": {
+          "kept": 2180567,
+          "clean_chars": 2450752352,
+          "est_tokens": 612688083,
+          "reasons": {
+            "near_dup": 1090,
+            "exact_dup": 0,
+            "contaminated": 7,
+            "kept": 2180567
+          }
+        },
+        "med-textbooks": {
+          "kept": 119184,
+          "clean_chars": 98299861,
+          "est_tokens": 24574965,
+          "reasons": {
+            "near_dup": 0,
+            "exact_dup": 29,
+            "contaminated": 103,
+            "kept": 119184
+          }
+        },
+        "fineweb-edu": {
+          "kept": 340942,
+          "clean_chars": 1599765638,
+          "est_tokens": 399941408,
+          "reasons": {
+            "near_dup": 0,
+            "exact_dup": 51,
+            "contaminated": 0,
+            "kept": 340942
+          }
+        }
+      },
+      "total_est_tokens": 1836810263,
+      "lsh": {
+        "indexed": 2298005,
+        "near_dups": 1100
+      },
+      "eval_holdout": [
+        [
+          "qiaojin/PubMedQA",
+          "pqa_labeled",
+          "train"
+        ],
+        [
+          "openlifescienceai/medmcqa",
+          "default",
+          "validation"
+        ],
+        [
+          "openlifescienceai/medmcqa",
+          "default",
+          "test"
+        ]
+      ],
+      "decontam_ngram": 13,
+      "eval_ngrams_loaded": 637381
+    },
+    "phase3": {
+      "vocab_size": 16384,
+      "special_tokens": [
+        "<|bos|>",
+        "<|eos|>",
+        "<|pad|>",
+        "<|unk|>",
+        "<|user|>",
+        "<|assistant|>",
+        "<|system|>"
+      ],
+      "elapsed_sec": 204.0,
+      "benchmarks": [
+        {
+          "text": "Intravenous ceftriaxone 2 g once daily is recommended for bacterial meningitis.",
+          "chars": 79,
+          "bio_tokens": 18,
+          "bio_chars_per_tok": 4.39,
+          "gpt2_tokens": 21,
+          "gpt2_chars_per_tok": 3.76,
+          "roundtrip_exact": true
+        },
+        {
+          "text": "Randomized double-blind placebo-controlled trial showed HbA1c reduction of 1.4% (p < 0.001).",
+          "chars": 92,
+          "bio_tokens": 28,
+          "bio_chars_per_tok": 3.29,
+          "gpt2_tokens": 28,
+          "gpt2_chars_per_tok": 3.29,
+          "roundtrip_exact": true
+        },
+        {
+          "text": "Histopathology demonstrated adenocarcinoma with lymphovascular invasion and positive margins.",
+          "chars": 93,
+          "bio_tokens": 13,
+          "bio_chars_per_tok": 7.15,
+          "gpt2_tokens": 19,
+          "gpt2_chars_per_tok": 4.89,
+          "roundtrip_exact": true
+        },
+        {
+          "text": "The patient presented with acute dyspnea, elevated troponin I, and bilateral pleural effusions.",
+          "chars": 95,
+          "bio_tokens": 20,
+          "bio_chars_per_tok": 4.75,
+          "gpt2_tokens": 22,
+          "gpt2_chars_per_tok": 4.32,
+          "roundtrip_exact": true
+        }
+      ],
+      "avg_bio_cpt": 4.89,
+      "avg_gpt2_cpt": 4.06
+    },
+    "phase4_by_source": {
+      "fineweb-edu": {
+        "docs": 0,
+        "train_tokens": 375967744,
+        "val_tokens": 3801088,
+        "share_pct": 23.07
+      },
+      "med-textbooks": {
+        "docs": 0,
+        "train_tokens": 22352896,
+        "val_tokens": 227328,
+        "share_pct": 1.37
+      },
+      "pubmed-abstracts": {
+        "docs": 0,
+        "train_tokens": 508653568,
+        "val_tokens": 5140480,
+        "share_pct": 31.21
+      },
+      "pubmed-articles": {
+        "docs": 0,
+        "train_tokens": 723058688,
+        "val_tokens": 7305216,
+        "share_pct": 44.36
+      }
+    },
+    "pools": {
+      "allowed_sources": [
+        "pubmed-articles",
+        "pubmed-abstracts",
+        "med-textbooks"
+      ],
+      "fineweb_excluded": true,
+      "pool_counts": {
+        "A_sft": 2400,
+        "B_rl": 795,
+        "C_val": 300,
+        "D_eval": 299
+      },
+      "source_breakdown": {
+        "A_sft": {
+          "pubmed-articles": 1201,
+          "pubmed-abstracts": 841,
+          "med-textbooks": 358
+        },
+        "B_rl": {
+          "pubmed-articles": 401,
+          "pubmed-abstracts": 281,
+          "med-textbooks": 118
+        },
+        "C_val": {
+          "pubmed-articles": 151,
+          "pubmed-abstracts": 106,
+          "med-textbooks": 43
+        },
+        "D_eval": {
+          "pubmed-articles": 151,
+          "pubmed-abstracts": 106,
+          "med-textbooks": 43
+        }
+      },
+      "eval_ngrams_loaded": 637381,
+      "eval_contam_drops": 0,
+      "doc_id_overlaps": {
+        "A_sft_vs_B_rl": 0,
+        "A_sft_vs_C_val": 0,
+        "A_sft_vs_D_eval": 0,
+        "B_rl_vs_C_val": 0,
+        "B_rl_vs_D_eval": 0,
+        "C_val_vs_D_eval": 0
+      },
+      "ngram13_overlaps": {
+        "A_sft_vs_B_rl": 109,
+        "A_sft_vs_B_rl_after_strip": 0,
+        "A_sft_vs_C_val": 0,
+        "A_sft_vs_D_eval": 3,
+        "A_sft_vs_D_eval_after_strip": 0,
+        "B_rl_vs_C_val": 0,
+        "B_rl_vs_D_eval": 0,
+        "C_val_vs_D_eval": 0
+      }
+    }
+  },
+  "pretrain": {
+    "train_curve": [
+      {
+        "step": 20,
+        "epoch": 1,
+        "tokens_m": 10.5,
+        "loss": 8.7533,
+        "lr": 5.976883199999999e-05,
+        "grad_norm": 1.5703,
+        "tps": 1.046
+      },
+      {
+        "step": 100,
+        "epoch": 1,
+        "tokens_m": 52.4,
+        "loss": 6.5609,
+        "lr": 0.00031142707199999995,
+        "grad_norm": 0.625,
+        "tps": 1.809
+      },
+      {
+        "step": 180,
+        "epoch": 1,
+        "tokens_m": 94.4,
+        "loss": 5.4817,
+        "lr": 0.000563085312,
+        "grad_norm": 1.2188,
+        "tps": 1.771
+      },
+      {
+        "step": 260,
+        "epoch": 1,
+        "tokens_m": 136.3,
+        "loss": 4.7173,
+        "lr": 0.0005998291034841042,
+        "grad_norm": 0.957,
+        "tps": 1.806
+      },
+      {
+        "step": 340,
+        "epoch": 1,
+        "tokens_m": 178.3,
+        "loss": 3.9986,
+        "lr": 0.000599194170731808,
+        "grad_norm": 0.3047,
+        "tps": 1.807
+      },
+      {
+        "step": 420,
+        "epoch": 1,
+        "tokens_m": 220.2,
+        "loss": 3.7626,
+        "lr": 0.0005980912550307489,
+        "grad_norm": 0.5312,
+        "tps": 1.807
+      },
+      {
+        "step": 500,
+        "epoch": 1,
+        "tokens_m": 262.1,
+        "loss": 3.597,
+        "lr": 0.0005965222737543257,
+        "grad_norm": 0.3477,
+        "tps": 1.807
+      },
+      {
+        "step": 580,
+        "epoch": 1,
+        "tokens_m": 304.1,
+        "loss": 3.5953,
+        "lr": 0.0005944899545116923,
+        "grad_norm": 0.2539,
+        "tps": 1.805
+      },
+      {
+        "step": 660,
+        "epoch": 1,
+        "tokens_m": 346.0,
+        "loss": 3.4524,
+        "lr": 0.000591997830405922,
+        "grad_norm": 0.2656,
+        "tps": 1.807
+      },
+      {
+        "step": 740,
+        "epoch": 1,
+        "tokens_m": 388.0,
+        "loss": 3.2894,
+        "lr": 0.0005890502338918544,
+        "grad_norm": 0.2148,
+        "tps": 1.807
+      },
+      {
+        "step": 820,
+        "epoch": 1,
+        "tokens_m": 429.9,
+        "loss": 3.1032,
+        "lr": 0.0005856522892443008,
+        "grad_norm": 0.2412,
+        "tps": 1.807
+      },
+      {
+        "step": 900,
+        "epoch": 1,
+        "tokens_m": 471.9,
+        "loss": 3.1986,
+        "lr": 0.000581809903649704,
+        "grad_norm": 0.21,
+        "tps": 1.806
+      },
+      {
+        "step": 980,
+        "epoch": 1,
+        "tokens_m": 513.8,
+        "loss": 3.0958,
+        "lr": 0.0005775297569367392,
+        "grad_norm": 0.207,
+        "tps": 1.806
+      },
+      {
+        "step": 1060,
+        "epoch": 1,
+        "tokens_m": 555.7,
+        "loss": 3.1539,
+        "lr": 0.0005728192899637076,
+        "grad_norm": 0.1953,
+        "tps": 1.808
+      },
+      {
+        "step": 1140,
+        "epoch": 1,
+        "tokens_m": 597.7,
+        "loss": 3.0385,
+        "lr": 0.0005676866916829111,
+        "grad_norm": 0.1885,
+        "tps": 1.807
+      },
+      {
+        "step": 1220,
+        "epoch": 1,
+        "tokens_m": 639.6,
+        "loss": 3.1234,
+        "lr": 0.0005621408849044972,
+        "grad_norm": 0.2344,
+        "tps": 1.808
+      },
+      {
+        "step": 1300,
+        "epoch": 1,
+        "tokens_m": 681.6,
+        "loss": 2.9772,
+        "lr": 0.0005561915107845219,
+        "grad_norm": 0.1855,
+        "tps": 1.808
+      },
+      {
+        "step": 1380,
+        "epoch": 1,
+        "tokens_m": 723.5,
+        "loss": 3.0278,
+        "lr": 0.0005498489120641985,
+        "grad_norm": 0.2217,
+        "tps": 1.809
+      },
+      {
+        "step": 1460,
+        "epoch": 1,
+        "tokens_m": 765.5,
+        "loss": 3.1145,
+        "lr": 0.0005431241150894686,
+        "grad_norm": 0.1855,
+        "tps": 1.808
+      },
+      {
+        "step": 1540,
+        "epoch": 1,
+        "tokens_m": 807.4,
+        "loss": 3.0577,
+        "lr": 0.0005360288106421553,
+        "grad_norm": 0.1963,
+        "tps": 1.806
+      },
+      {
+        "step": 1620,
+        "epoch": 1,
+        "tokens_m": 849.3,
+        "loss": 3.0341,
+        "lr": 0.0005285753336160216,
+        "grad_norm": 0.1904,
+        "tps": 1.807
+      },
+      {
+        "step": 1700,
+        "epoch": 1,
+        "tokens_m": 891.3,
+        "loss": 2.898,
+        "lr": 0.0005207766415730673,
+        "grad_norm": 0.1787,
+        "tps": 1.806
+      },
+      {
+        "step": 1780,
+        "epoch": 1,
+        "tokens_m": 933.2,
+        "loss": 2.9947,
+        "lr": 0.0005126462922173423,
+        "grad_norm": 0.1748,
+        "tps": 1.808
+      },
+      {
+        "step": 1860,
+        "epoch": 1,
+        "tokens_m": 975.2,
+        "loss": 2.9077,
+        "lr": 0.0005041984198254383,
+        "grad_norm": 0.2051,
+        "tps": 1.807
+      },
+      {
+        "step": 1940,
+        "epoch": 1,
+        "tokens_m": 1017.1,
+        "loss": 2.8392,
+        "lr": 0.0004954477106746321,
+        "grad_norm": 0.1982,
+        "tps": 1.806
+      },
+      {
+        "step": 2020,
+        "epoch": 1,
+        "tokens_m": 1059.1,
+        "loss": 2.9396,
+        "lr": 0.0004864093775114,
+        "grad_norm": 0.1729,
+        "tps": 0.496
+      },
+      {
+        "step": 2100,
+        "epoch": 1,
+        "tokens_m": 1101.0,
+        "loss": 2.815,
+        "lr": 0.0004770991331046853,
+        "grad_norm": 0.1689,
+        "tps": 1.808
+      },
+      {
+        "step": 2180,
+        "epoch": 1,
+        "tokens_m": 1142.9,
+        "loss": 2.9084,
+        "lr": 0.0004675331629298991,
+        "grad_norm": 0.2041,
+        "tps": 1.807
+      },
+      {
+        "step": 2260,
+        "epoch": 1,
+        "tokens_m": 1184.9,
+        "loss": 2.7951,
+        "lr": 0.0004577280970311391,
+        "grad_norm": 0.1738,
+        "tps": 1.807
+      },
+      {
+        "step": 2340,
+        "epoch": 1,
+        "tokens_m": 1226.8,
+        "loss": 2.7802,
+        "lr": 0.0004477009811105454,
+        "grad_norm": 0.1914,
+        "tps": 1.807
+      },
+      {
+        "step": 2420,
+        "epoch": 1,
+        "tokens_m": 1268.8,
+        "loss": 2.871,
+        "lr": 0.0004374692468950509,
+        "grad_norm": 0.1787,
+        "tps": 1.807
+      },
+      {
+        "step": 2500,
+        "epoch": 1,
+        "tokens_m": 1310.7,
+        "loss": 2.8279,
+        "lr": 0.00042705068183204373,
+        "grad_norm": 0.1719,
+        "tps": 1.808
+      },
+      {
+        "step": 2580,
+        "epoch": 1,
+        "tokens_m": 1352.7,
+        "loss": 2.8297,
+        "lr": 0.0004164633981666252,
+        "grad_norm": 0.1748,
+        "tps": 1.807
+      },
+      {
+        "step": 2660,
+        "epoch": 1,
+        "tokens_m": 1394.6,
+        "loss": 2.8275,
+        "lr": 0.00040572580145421865,
+        "grad_norm": 0.1768,
+        "tps": 1.807
+      },
+      {
+        "step": 2740,
+        "epoch": 1,
+        "tokens_m": 1436.5,
+        "loss": 2.8015,
+        "lr": 0.0003948565585632726,
+        "grad_norm": 0.1914,
+        "tps": 1.808
+      },
+      {
+        "step": 2820,
+        "epoch": 1,
+        "tokens_m": 1478.5,
+        "loss": 2.8981,
+        "lr": 0.00038387456522367985,
+        "grad_norm": 0.1846,
+        "tps": 1.807
+      },
+      {
+        "step": 2900,
+        "epoch": 1,
+        "tokens_m": 1520.4,
+        "loss": 2.7967,
+        "lr": 0.0003727989131773323,
+        "grad_norm": 0.1846,
+        "tps": 1.808
+      },
+      {
+        "step": 2980,
+        "epoch": 1,
+        "tokens_m": 1562.4,
+        "loss": 2.8052,
+        "lr": 0.0003616488569879154,
+        "grad_norm": 0.1836,
+        "tps": 1.807
+      },
+      {
+        "step": 3060,
+        "epoch": 1,
+        "tokens_m": 1604.3,
+        "loss": 2.7754,
+        "lr": 0.0003504437805676446,
+        "grad_norm": 0.1875,
+        "tps": 1.807
+      },
+      {
+        "step": 3140,
+        "epoch": 2,
+        "tokens_m": 1646.3,
+        "loss": 2.6778,
+        "lr": 0.00033920316347913463,
+        "grad_norm": 0.1826,
+        "tps": 1.75
+      },
+      {
+        "step": 3220,
+        "epoch": 2,
+        "tokens_m": 1688.2,
+        "loss": 2.7832,
+        "lr": 0.0003279465470709841,
+        "grad_norm": 0.1816,
+        "tps": 1.799
+      },
+      {
+        "step": 3300,
+        "epoch": 2,
+        "tokens_m": 1730.2,
+        "loss": 2.8169,
+        "lr": 0.0003166935005059481,
+        "grad_norm": 0.1777,
+        "tps": 1.797
+      },
+      {
+        "step": 3380,
+        "epoch": 2,
+        "tokens_m": 1772.1,
+        "loss": 2.7239,
+        "lr": 0.00030546358674075685,
+        "grad_norm": 0.1836,
+        "tps": 1.796
+      },
+      {
+        "step": 3460,
+        "epoch": 2,
+        "tokens_m": 1814.0,
+        "loss": 2.6424,
+        "lr": 0.00029427632851672375,
+        "grad_norm": 0.1592,
+        "tps": 1.796
+      },
+      {
+        "step": 3540,
+        "epoch": 2,
+        "tokens_m": 1856.0,
+        "loss": 2.6958,
+        "lr": 0.0002831511744202648,
+        "grad_norm": 0.1787,
+        "tps": 1.797
+      },
+      {
+        "step": 3620,
+        "epoch": 2,
+        "tokens_m": 1897.9,
+        "loss": 2.7092,
+        "lr": 0.00027210746507233535,
+        "grad_norm": 0.1748,
+        "tps": 1.797
+      },
+      {
+        "step": 3700,
+        "epoch": 2,
+        "tokens_m": 1939.9,
+        "loss": 2.582,
+        "lr": 0.00026116439950555904,
+        "grad_norm": 0.1768,
+        "tps": 1.796
+      },
+      {
+        "step": 3780,
+        "epoch": 2,
+        "tokens_m": 1981.8,
+        "loss": 2.7318,
+        "lr": 0.000250341001787502,
+        "grad_norm": 0.1699,
+        "tps": 1.794
+      },
+      {
+        "step": 3860,
+        "epoch": 2,
+        "tokens_m": 2023.8,
+        "loss": 2.7449,
+        "lr": 0.00023965608794811758,
+        "grad_norm": 0.1855,
+        "tps": 1.794
+      },
+      {
+        "step": 3940,
+        "epoch": 2,
+        "tokens_m": 2065.7,
+        "loss": 2.7149,
+        "lr": 0.00022912823326885477,
+        "grad_norm": 0.167,
+        "tps": 1.796
+      },
+      {
+        "step": 4020,
+        "epoch": 2,
+        "tokens_m": 2107.6,
+        "loss": 2.6766,
+        "lr": 0.00021877573999029933,
+        "grad_norm": 0.1631,
+        "tps": 0.537
+      },
+      {
+        "step": 4100,
+        "epoch": 2,
+        "tokens_m": 2149.6,
+        "loss": 2.6307,
+        "lr": 0.00020861660549448342,
+        "grad_norm": 0.168,
+        "tps": 1.796
+      },
+      {
+        "step": 4180,
+        "epoch": 2,
+        "tokens_m": 2191.5,
+        "loss": 2.5773,
+        "lr": 0.0001986684910171811,
+        "grad_norm": 0.1621,
+        "tps": 1.796
+      },
+      {
+        "step": 4260,
+        "epoch": 2,
+        "tokens_m": 2233.5,
+        "loss": 2.751,
+        "lr": 0.00018894869094457828,
+        "grad_norm": 0.1689,
+        "tps": 1.796
+      },
+      {
+        "step": 4340,
+        "epoch": 2,
+        "tokens_m": 2275.4,
+        "loss": 2.7272,
+        "lr": 0.00017947410274769777,
+        "grad_norm": 0.1885,
+        "tps": 1.797
+      },
+      {
+        "step": 4420,
+        "epoch": 2,
+        "tokens_m": 2317.4,
+        "loss": 2.6894,
+        "lr": 0.00017026119760684248,
+        "grad_norm": 0.1738,
+        "tps": 1.795
+      },
+      {
+        "step": 4500,
+        "epoch": 2,
+        "tokens_m": 2359.3,
+        "loss": 2.7268,
+        "lr": 0.0001613259917771298,
+        "grad_norm": 0.1689,
+        "tps": 1.796
+      },
+      {
+        "step": 4580,
+        "epoch": 2,
+        "tokens_m": 2401.2,
+        "loss": 2.6936,
+        "lr": 0.0001526840187448925,
+        "grad_norm": 0.1631,
+        "tps": 1.799
+      },
+      {
+        "step": 4660,
+        "epoch": 2,
+        "tokens_m": 2443.2,
+        "loss": 2.6677,
+        "lr": 0.00014435030222335521,
+        "grad_norm": 0.1562,
+        "tps": 1.797
+      },
+      {
+        "step": 4740,
+        "epoch": 2,
+        "tokens_m": 2485.1,
+        "loss": 2.7868,
+        "lr": 0.00013633933003452854,
+        "grad_norm": 0.166,
+        "tps": 1.796
+      },
+      {
+        "step": 4820,
+        "epoch": 2,
+        "tokens_m": 2527.1,
+        "loss": 2.5686,
+        "lr": 0.00012866502892272958,
+        "grad_norm": 0.1699,
+        "tps": 1.798
+      },
+      {
+        "step": 4900,
+        "epoch": 2,
+        "tokens_m": 2569.0,
+        "loss": 2.7574,
+        "lr": 0.0001213407403435113,
+        "grad_norm": 0.1582,
+        "tps": 1.797
+      },
+      {
+        "step": 4980,
+        "epoch": 2,
+        "tokens_m": 2611.0,
+        "loss": 2.6579,
+        "lr": 0.00011437919727009381,
+        "grad_norm": 0.1699,
+        "tps": 1.796
+      },
+      {
+        "step": 5060,
+        "epoch": 2,
+        "tokens_m": 2652.9,
+        "loss": 2.7453,
+        "lr": 0.0001077925020576156,
+        "grad_norm": 0.1611,
+        "tps": 1.798
+      },
+      {
+        "step": 5140,
+        "epoch": 2,
+        "tokens_m": 2694.8,
+        "loss": 2.5547,
+        "lr": 0.00010159210540368937,
+        "grad_norm": 0.1553,
+        "tps": 1.798
+      },
+      {
+        "step": 5220,
+        "epoch": 2,
+        "tokens_m": 2736.8,
+        "loss": 2.5945,
+        "lr": 9.578878644183696e-05,
+        "grad_norm": 0.1582,
+        "tps": 1.799
+      },
+      {
+        "step": 5300,
+        "epoch": 2,
+        "tokens_m": 2778.7,
+        "loss": 2.65,
+        "lr": 9.039263400241067e-05,
+        "grad_norm": 0.1553,
+        "tps": 1.798
+      },
+      {
+        "step": 5380,
+        "epoch": 2,
+        "tokens_m": 2820.7,
+        "loss": 2.6002,
+        "lr": 8.541302907357883e-05,
+        "grad_norm": 0.1572,
+        "tps": 1.798
+      },
+      {
+        "step": 5460,
+        "epoch": 2,
+        "tokens_m": 2862.6,
+        "loss": 2.6158,
+        "lr": 8.085862849286469e-05,
+        "grad_norm": 0.1533,
+        "tps": 1.796
+      },
+      {
+        "step": 5540,
+        "epoch": 2,
+        "tokens_m": 2904.6,
+        "loss": 2.6227,
+        "lr": 7.673734989759246e-05,
+        "grad_norm": 0.1572,
+        "tps": 1.798
+      },
+      {
+        "step": 5620,
+        "epoch": 2,
+        "tokens_m": 2946.5,
+        "loss": 2.7241,
+        "lr": 7.305635796040127e-05,
+        "grad_norm": 0.1504,
+        "tps": 1.796
+      },
+      {
+        "step": 5700,
+        "epoch": 2,
+        "tokens_m": 2988.4,
+        "loss": 2.6586,
+        "lr": 6.982205193375813e-05,
+        "grad_norm": 0.1553,
+        "tps": 1.796
+      },
+      {
+        "step": 5780,
+        "epoch": 2,
+        "tokens_m": 3030.4,
+        "loss": 2.6991,
+        "lr": 6.704005452512146e-05,
+        "grad_norm": 0.1523,
+        "tps": 1.795
+      },
+      {
+        "step": 5860,
+        "epoch": 2,
+        "tokens_m": 3072.3,
+        "loss": 2.6776,
+        "lr": 6.47152021220966e-05,
+        "grad_norm": 0.1543,
+        "tps": 1.796
+      },
+      {
+        "step": 5940,
+        "epoch": 2,
+        "tokens_m": 3114.3,
+        "loss": 2.626,
+        "lr": 6.28515363845755e-05,
+        "grad_norm": 0.1523,
+        "tps": 1.795
+      },
+      {
+        "step": 6020,
+        "epoch": 2,
+        "tokens_m": 3156.2,
+        "loss": 2.6291,
+        "lr": 6.145229721847805e-05,
+        "grad_norm": 0.1514,
+        "tps": 0.409
+      },
+      {
+        "step": 6100,
+        "epoch": 2,
+        "tokens_m": 3198.2,
+        "loss": 2.5612,
+        "lr": 6.0519917143309473e-05,
+        "grad_norm": 0.1553,
+        "tps": 1.794
+      },
+      {
+        "step": 6180,
+        "epoch": 2,
+        "tokens_m": 3240.1,
+        "loss": 2.6512,
+        "lr": 6.0056017063325344e-05,
+        "grad_norm": 0.1631,
+        "tps": 1.794
+      },
+      {
+        "step": 6200,
+        "epoch": 2,
+        "tokens_m": 3250.6,
+        "loss": 2.7405,
+        "lr": 6.001335447210184e-05,
+        "grad_norm": 0.1494,
+        "tps": 1.794
+      }
+    ],
+    "eval_curve": [
+      {
+        "step": 500,
+        "epoch": 1,
+        "tokens_m": 262.1,
+        "val_loss": 3.5783,
+        "val_ppl": 35.813
+      },
+      {
+        "step": 1000,
+        "epoch": 1,
+        "tokens_m": 524.3,
+        "val_loss": 3.1376,
+        "val_ppl": 23.048
+      },
+      {
+        "step": 1500,
+        "epoch": 1,
+        "tokens_m": 786.4,
+        "val_loss": 2.9759,
+        "val_ppl": 19.607
+      },
+      {
+        "step": 2000,
+        "epoch": 1,
+        "tokens_m": 1048.6,
+        "val_loss": 2.8876,
+        "val_ppl": 17.95
+      },
+      {
+        "step": 2500,
+        "epoch": 1,
+        "tokens_m": 1310.7,
+        "val_loss": 2.825,
+        "val_ppl": 16.861
+      },
+      {
+        "step": 3000,
+        "epoch": 1,
+        "tokens_m": 1572.9,
+        "val_loss": 2.7796,
+        "val_ppl": 16.112
+      },
+      {
+        "step": 3500,
+        "epoch": 2,
+        "tokens_m": 1835.0,
+        "val_loss": 2.745,
+        "val_ppl": 15.565
+      },
+      {
+        "step": 4000,
+        "epoch": 2,
+        "tokens_m": 2097.2,
+        "val_loss": 2.7175,
+        "val_ppl": 15.142
+      },
+      {
+        "step": 4500,
+        "epoch": 2,
+        "tokens_m": 2359.3,
+        "val_loss": 2.6978,
+        "val_ppl": 14.848
+      },
+      {
+        "step": 5000,
+        "epoch": 2,
+        "tokens_m": 2621.4,
+        "val_loss": 2.6844,
+        "val_ppl": 14.649
+      },
+      {
+        "step": 5500,
+        "epoch": 2,
+        "tokens_m": 2883.6,
+        "val_loss": 2.6772,
+        "val_ppl": 14.544
+      },
+      {
+        "step": 6000,
+        "epoch": 2,
+        "tokens_m": 3145.7,
+        "val_loss": 2.6735,
+        "val_ppl": 14.491
+      }
+    ],
+    "samples": [
+      {
+        "step": 500,
+        "val_ppl": 35.81,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "a randomized controlled trial was conducted in a randomized controlled trial. The study was approved by the Ethics Committee of the University of Helsinki. The study was approved by the Ethics Committee of the University of Helsinki. The study was approved by the Ethics Committee of the University of Helsinki. The study was approved by the Ethics Committee of the University of Helsinki."
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-adrenergic receptor is a potent inhibitor of the beta-adrenergic receptor. The beta-adrenergic receptor is a potent inhibitor of beta-adrenergic receptor-mediated adenylate cyclase. The beta-adrenergic receptor is a potent inhibitor of beta-adrenergic receptor-mediated adenylate cyclase. The beta-adrenergic receptor is a potent inhibitor of beta-adrenergic receptor-mediated adenylate cyclase. The"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "that the tumor was not present in the biopsy specimen. The tumor was found to be a benign tumor of the tumor. The tumor was found to be a benign tumor of the tumor. The tumor was found to be a benign tumor of the tumor. The tumor was found to be a malignant tumor. The tumor was found to be a malignant tumor. The tumor was found to be a malignant tumor."
+          }
+        ]
+      },
+      {
+        "step": 1000,
+        "val_ppl": 23.05,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "we found that metformin significantly reduced the risk of type 2 diabetes in patients with type 2 diabetes."
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-blockers are potent inhibitors of the beta-adrenergic receptor. The beta-blockers are potent inhibitors of the beta-adrenergic receptor. The beta-blockers are potent inhibitors of the beta-adrenergic receptor. The beta-blockers are potent inhibitors of the beta-adrenergic receptor. The beta-blockers are potent inhibitors of the beta-adrenergic receptor"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a high degree of malignancy in the liver, liver, and lung. The liver biopsy specimen showed a high degree of malignancy in the liver, liver, and lung. The liver biopsy specimen showed a high degree of malignancy in the liver, lung, lung, lung, lung, lung, lung, lung, lung, lung, lung, lung, lung, lung, lung, lung, lung, lung"
+          }
+        ]
+      },
+      {
+        "step": 1500,
+        "val_ppl": 19.61,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "we found that metformin was associated with a significant reduction in the risk of diabetes in patients with type 2 diabetes. The risk of diabetes was not significantly different between the two groups. The risk of diabetes was not significantly different between the two groups. The risk of diabetes was not significantly different between the two groups. The risk of diabetes was not significantly different between the two groups. The risk of diabetes"
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenoceptor. The beta-adrenoceptor antagonist, propranolol, is a potent beta-adrenoceptor antagonist. The beta-adrenoceptor antagonist, propranolol, is a potent beta-adrenoceptor antagonist. The beta-adrenoceptor antagonist, propranolol, is a potent beta-adrenoceptor antagonist. The beta-adrenoceptor antagonist, propranolol, is a potent beta-adrenoceptor antagonist. The beta-adrenoceptor antagonist, propranolol, is a potent"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a diffuse infiltrate of mononuclear cells with eosinophilic and eosinophilic infiltration of the epithelium. The biopsy specimen showed a diffuse infiltrate of mononuclear cells with eosinophilic and eosinophilic infiltration of the epithelium. The biopsy specimen showed a diffuse infiltrate of mononuclear cells with eosinophilic and eosinophilic infiltration of the epithelium. The biopsy specimen showed a diffuse infiltrate of mononuclear cells with eosinophilic and eosinophilic infiltration"
+          }
+        ]
+      },
+      {
+        "step": 2000,
+        "val_ppl": 17.95,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the results of the present study suggest that metformin is effective in reducing the risk of type 2 diabetes in patients with type 2 diabetes."
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-adrenergic receptor is a member of the family of beta-adrenergic receptors. The beta-adrenergic receptor is a member of the family of beta-adrenergic receptors. The beta-adrenergic receptor is a member of the family of beta-adrenergic receptors. The beta-adrenergic receptor is a member of the family of beta-adrenergic receptors. The beta-adrenergic receptor is"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a benign tumor with a high degree of differentiation. The tumor cells were characterized by the presence of a characteristic pattern of differentiation. The cells were characterized by the presence of a characteristic pattern of differentiation. The cells were characterized by the presence of a characteristic pattern of differentiation. The cells were characterized by the presence of a characteristic pattern of differentiation."
+          }
+        ]
+      },
+      {
+        "step": 2500,
+        "val_ppl": 16.86,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors concluded that metformin is effective in reducing the risk of developing type 2 diabetes."
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-blocker with the beta-blocker. The beta-blocker is a potent beta-blocker with a low affinity for the beta-blocker. The beta-blocker is a potent beta-blocker with a low affinity for the beta-blocker. The beta-blocker is a potent beta-blocker with a low affinity for the beta-blocker"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a large number of cells with a large number of nuclei and a large number of nuclei with a large number of nuclei with a large number of nuclei with a large number of nuclei with a large number of nuclei with a large number of nuclei with a large number of nuclei with a large number of nuclei with a large number of nuclei with a large number of nuclei with a large number of nuclei with a large"
+          }
+        ]
+      },
+      {
+        "step": 3000,
+        "val_ppl": 16.11,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "we compared the effects of metformin versus placebo in patients with type 2 diabetes. Patients with type 2 diabetes were randomized to receive metformin (n = 10) or placebo (n = 10) for 4 weeks. Metformin was given for 4 weeks in a randomized, double-blind, placebo-controlled trial. Metformin was given for 4 weeks in a randomized, double-"
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-adrenergic receptor is a member of the alpha-adrenergic receptor superfamily. The beta-adrenergic receptor is a member of the alpha-adrenergic receptor superfamily. The beta-adrenergic receptor is a member of the alpha-adrenergic receptor superfamily. The beta-adrenergic receptor is a member of the alpha-adrenergic receptor superfamily. The beta-adrenergic receptor is"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a large number of small, non-neoplastic, non-neoplastic lesions. The histological findings of the biopsy specimen were consistent with a malignant neoplasm of the breast. The histological findings of the biopsy specimen were consistent with a malignant neoplasm of the breast."
+          }
+        ]
+      },
+      {
+        "step": 3109,
+        "final": true,
+        "val_ppl": 15.97,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors found that the addition of metformin to the metformin regimen resulted in a significant reduction in the incidence of type 2 diabetes. The authors concluded that metformin is a safe and effective treatment for type 2 diabetes. However, the authors did not find any significant difference in the incidence of type 2 diabetes between the metformin and placebo groups. The authors concluded that metformin"
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-adrenergic receptor is a member of the family of GABAA receptors. The beta-adrenergic receptor is a member of the GABAB receptor family. The beta-adrenergic receptor is a member of the GABAB receptor family. The beta-adrenergic receptor is a member of the GABAB receptor family. The beta-adrenergic receptor is a member of"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a large number of cells with a normal appearance and a normal appearance of the cells. The cells were classified as T-cell lymphomas, B-cell lymphomas, and B-cell lymphomas. The cells were positive for the T-cell receptor (TCR) beta chain, the T-cell receptor (TCR) beta chain, and the T-cell receptor (TCR) beta chain."
+          }
+        ]
+      },
+      {
+        "step": 3500,
+        "val_ppl": 15.57,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors concluded that metformin was more effective than placebo in reducing the risk of type 2 diabetes. The authors concluded that metformin was more effective than placebo in reducing the risk of type 2 diabetes. The authors concluded that metformin was more effective than placebo in reducing the risk of type 2 diabetes. The authors concluded that metformin was more effective than placebo in reducing the risk of"
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-receptors. The beta-blockers are potent inhibitors of the beta-receptors. The beta-blockers are also potent inhibitors of the beta-receptors. The beta-blockers are also potent inhibitors of the beta-receptors. The beta-blockers are also potent inhibitors of the beta-receptors. The beta-blockers are also potent inhibitors of the"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a malignant tumor with a high mitotic activity. The tumor cells were positive for S-100 protein, S-100 protein, and S-100 protein. The tumor cells were positive for S-100 protein, S-100 protein, and S-100 protein. The tumor cells were positive for S-100 protein, S-100 protein, and S-100 protein. The tumor cells were positive"
+          }
+        ]
+      },
+      {
+        "step": 4000,
+        "val_ppl": 15.14,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors found that metformin was associated with a significantly lower risk of type 2 diabetes in patients with type 2 diabetes. The authors concluded that metformin is not a safe and effective treatment for type 2 diabetes. However, the authors concluded that metformin is a safe and effective treatment for type 2 diabetes. The authors also concluded that metformin is not a safe and effective treatment for"
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the effects of the beta-blockers on the beta-adrenergic receptor. The beta-blockers are known to be potent inhibitors of the beta-adrenergic receptor. The effects of the beta-blockers on the beta-adrenergic receptor were studied in the isolated perfused rat heart. The beta-blockers were found to be potent inhibitors of the beta-adrenergic receptor. The effects of the beta-"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a malignant tumor of the left lung. The tumor was composed of spindle cells with a spindle-shaped appearance. The tumor cells were positive for cytokeratin, vimentin, and cytokeratin-10. The tumor cells were positive for cytokeratin, vimentin, and cytokeratin-11. The tumor cells were positive for cytokeratin-11, cytokeratin-11,"
+          }
+        ]
+      },
+      {
+        "step": 4500,
+        "val_ppl": 14.85,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors found that the addition of metformin to metformin resulted in a significant reduction in the incidence of type 2 diabetes. The authors concluded that metformin is a safe and effective treatment for type 2 diabetes. However, the authors did not find any significant difference in the incidence of type 2 diabetes between the two groups. The authors concluded that metformin is not a safe treatment for"
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-adrenergic receptor is a member of the family of G-protein-coupled receptors. The beta-adrenergic receptor is a member of the family of G-protein-coupled receptors. The beta-adrenergic receptor is a member of the family of G-protein-coupled receptors. The beta-adrenergic receptor is a member of the family of G-"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a diffuse, diffuse, and diffuse type of lymphoma. The patient was treated with chemotherapy and radiotherapy. The patient was discharged on the third day after the diagnosis of lymphoma. The patient is alive and well at the time of the first presentation of lymphoma."
+          }
+        ]
+      },
+      {
+        "step": 5000,
+        "val_ppl": 14.65,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors found that the addition of metformin to the treatment regimen was associated with a significant reduction in the risk of developing type 2 diabetes. The authors concluded that the addition of metformin to the treatment regimen was associated with a significant reduction in the risk of developing type 2 diabetes. The authors concluded that the addition of metformin to the treatment regimen was associated with a significant reduction in the"
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-adrenergic receptor is a member of the alpha-adrenergic receptor superfamily. The beta-adrenergic receptor is a member of the alpha-adrenergic receptor superfamily. The beta-adrenergic receptor is a member of the alpha-adrenergic receptor superfamily. The beta-adrenergic receptor is a member of the alpha-adrenergic receptor superfamily. The beta-adrenergic receptor is"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a malignant melanoma of the skin. The patient was treated with a combination of chemotherapy and radiotherapy. The patient was discharged on the third postoperative day. The patient is alive and well with no evidence of disease."
+          }
+        ]
+      },
+      {
+        "step": 5500,
+        "val_ppl": 14.54,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors found that the addition of metformin to the treatment regimen was associated with a significant reduction in the incidence of hypoglycemia, but not in the incidence of hypoglycemia. The authors concluded that metformin is not a safe treatment for type 2 diabetes."
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-adrenergic receptor is a heterotrimeric protein that is composed of two subunits, alpha and beta. The beta-adrenergic receptor is a heterodimer composed of two subunits, alpha and beta, and is composed of two subunits, alpha and beta. The beta-adrenergic receptor is a heterotrimeric protein that is composed of two subunits, alpha and beta"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a large, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, and well-circumscribed, well-circumscribed, well-circumscribed, and well-circumscribed, respectively. The patient was treated with a combination of prednisone"
+          }
+        ]
+      },
+      {
+        "step": 6000,
+        "val_ppl": 14.49,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors found that the addition of metformin to the treatment of type 2 diabetes was associated with a significant reduction in the incidence of hypoglycemia. The authors concluded that metformin is not a safe treatment for type 2 diabetes. The authors also concluded that metformin is not a safe treatment for type 2 diabetes. The authors concluded that metformin is not a safe treatment for type 2"
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the effects of beta-blockers on the beta-adrenergic receptors. The beta-adrenergic receptor is a heterotrimeric protein complex composed of two subunits, alpha and beta, which are composed of two identical subunits, alpha and beta, respectively. The beta-adrenergic receptor is a heterotrimeric protein complex composed of two subunits, alpha and beta, which are composed of two identical subunits,"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a large, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed,"
+          }
+        ]
+      },
+      {
+        "step": 6218,
+        "final": true,
+        "val_ppl": 14.48,
+        "samples": [
+          {
+            "prompt": "In a randomized controlled trial evaluating metformin versus placebo in patients with type 2 diabetes,",
+            "completion": "the authors found that the addition of metformin to the treatment regimen was associated with a significant reduction in the incidence of hypoglycemia. The authors concluded that metformin is not a safe treatment for type 2 diabetes. The authors also concluded that metformin is not a safe treatment for type 2 diabetes. The authors also concluded that metformin is not a safe treatment for type 2 diabetes."
+          },
+          {
+            "prompt": "The mechanism of action of beta-blockers involves competitive antagonism of",
+            "completion": "the beta-adrenergic receptor. The beta-adrenergic receptor is a heterotrimeric protein complex composed of two subunits, alpha and beta, which are composed of two identical subunits, alpha and beta, respectively. The beta-adrenergic receptor is a heterodimer composed of two subunits, alpha and beta, and the beta-adrenergic receptor is a heterodimer composed of two subunits, alpha and beta, respectively"
+          },
+          {
+            "prompt": "Pathological examination of the biopsy specimen revealed",
+            "completion": "a large, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, well-circumscribed, and well-circumscribed, well-circumscribed, well-circumscribed lesions. The lesions were classified as follows: (1) diffuse, (2) diffuse, (3"
+          }
+        ]
+      }
+    ]
+  },
+  "post": {
+    "sft_data": {
+      "raw_pairs": 13198,
+      "drops": {
+        "format": 5,
+        "faithfulness": 337,
+        "exact_dup": 5,
+        "contaminated": 0,
+        "refusal_cap": 1224
+      },
+      "clean_records": 11627,
+      "answerable": 10465,
+      "refusals": 1162,
+      "refusal_share_pct": 9.99,
+      "train_count": 11045,
+      "val_count": 582,
+      "avg_tokens_per_record": 360.9,
+      "learned_token_pct": 6.01
+    },
+    "sft_train": {
+      "tag": "sft",
+      "init_dir": "/data/checkpoints/base",
+      "out_dir": "/data/checkpoints/sft",
+      "train_count": 11045,
+      "val_count": 582,
+      "epochs": 4,
+      "steps": 692,
+      "lr": 5e-05,
+      "best_val_loss": 0.9302,
+      "best_val_ppl": 2.535,
+      "curve": [
+        {
+          "step": 20,
+          "epoch": 1,
+          "loss": 1.4975,
+          "lr": 3.7037037037037037e-05,
+          "usd": 0.013
+        },
+        {
+          "step": 40,
+          "epoch": 1,
+          "loss": 0.9485,
+          "lr": 4.996385442358235e-05,
+          "usd": 0.02
+        },
+        {
+          "step": 60,
+          "epoch": 1,
+          "loss": 0.998,
+          "lr": 4.9743385215798876e-05,
+          "usd": 0.028
+        },
+        {
+          "step": 80,
+          "epoch": 1,
+          "loss": 1.009,
+          "lr": 4.932449199983415e-05,
+          "usd": 0.036
+        },
+        {
+          "step": 100,
+          "epoch": 1,
+          "loss": 1.6996,
+          "lr": 4.8710911548221e-05,
+          "usd": 0.044
+        },
+        {
+          "step": 120,
+          "epoch": 1,
+          "loss": 1.4024,
+          "lr": 4.790811735752345e-05,
+          "usd": 0.052
+        },
+        {
+          "step": 140,
+          "epoch": 1,
+          "loss": 1.0269,
+          "lr": 4.692327082154542e-05,
+          "usd": 0.06
+        },
+        {
+          "step": 160,
+          "epoch": 1,
+          "loss": 0.8584,
+          "lr": 4.5765157347508707e-05,
+          "usd": 0.068
+        },
+        {
+          "step": 173,
+          "epoch": 1,
+          "val_loss": 0.986,
+          "val_ppl": 2.68
+        },
+        {
+          "step": 180,
+          "epoch": 2,
+          "loss": 0.7626,
+          "lr": 4.444410798508125e-05,
+          "usd": 0.133
+        },
+        {
+          "step": 200,
+          "epoch": 2,
+          "loss": 0.7978,
+          "lr": 4.297190726737052e-05,
+          "usd": 0.141
+        },
+        {
+          "step": 220,
+          "epoch": 2,
+          "loss": 0.9982,
+          "lr": 4.136168808599447e-05,
+          "usd": 0.149
+        },
+        {
+          "step": 240,
+          "epoch": 2,
+          "loss": 0.995,
+          "lr": 3.9627814538005755e-05,
+          "usd": 0.156
+        },
+        {
+          "step": 260,
+          "epoch": 2,
+          "loss": 1.176,
+          "lr": 3.778575378974318e-05,
+          "usd": 0.164
+        },
+        {
+          "step": 280,
+          "epoch": 2,
+          "loss": 0.9001,
+          "lr": 3.5851938100659964e-05,
+          "usd": 0.172
+        },
+        {
+          "step": 300,
+          "epoch": 2,
+          "loss": 1.0495,
+          "lr": 3.384361823795675e-05,
+          "usd": 0.18
+        },
+        {
+          "step": 320,
+          "epoch": 2,
+          "loss": 0.7735,
+          "lr": 3.1778709589646685e-05,
+          "usd": 0.188
+        },
+        {
+          "step": 340,
+          "epoch": 2,
+          "loss": 0.6759,
+          "lr": 2.9675632348814194e-05,
+          "usd": 0.196
+        },
+        {
+          "step": 346,
+          "epoch": 2,
+          "val_loss": 0.9393,
+          "val_ppl": 2.558
+        },
+        {
+          "step": 360,
+          "epoch": 3,
+          "loss": 0.6796,
+          "lr": 2.7553147194717053e-05,
+          "usd": 0.248
+        },
+        {
+          "step": 380,
+          "epoch": 3,
+          "loss": 0.6189,
+          "lr": 2.54301879365527e-05,
+          "usd": 0.255
+        },
+        {
+          "step": 400,
+          "epoch": 3,
+          "loss": 1.126,
+          "lr": 2.33256926128042e-05,
+          "usd": 0.263
+        },
+        {
+          "step": 420,
+          "epoch": 3,
+          "loss": 0.7831,
+          "lr": 2.1258434552858502e-05,
+          "usd": 0.271
+        },
+        {
+          "step": 440,
+          "epoch": 3,
+          "loss": 0.6412,
+          "lr": 1.9246854907926164e-05,
+          "usd": 0.279
+        },
+        {
+          "step": 460,
+          "epoch": 3,
+          "loss": 0.9413,
+          "lr": 1.730889814518479e-05,
+          "usd": 0.287
+        },
+        {
+          "step": 480,
+          "epoch": 3,
+          "loss": 0.5617,
+          "lr": 1.5461851972634487e-05,
+          "usd": 0.294
+        },
+        {
+          "step": 500,
+          "epoch": 3,
+          "loss": 0.6298,
+          "lr": 1.3722193122629533e-05,
+          "usd": 0.302
+        },
+        {
+          "step": 519,
+          "epoch": 3,
+          "val_loss": 0.9303,
+          "val_ppl": 2.535
+        },
+        {
+          "step": 520,
+          "epoch": 4,
+          "loss": 0.5781,
+          "lr": 1.2105440369787036e-05,
+          "usd": 0.347
+        },
+        {
+          "step": 540,
+          "epoch": 4,
+          "loss": 0.95,
+          "lr": 1.0626016094439166e-05,
+          "usd": 0.355
+        },
+        {
+          "step": 560,
+          "epoch": 4,
+          "loss": 0.8021,
+          "lr": 9.297117626563686e-06,
+          "usd": 0.363
+        },
+        {
+          "step": 580,
+          "epoch": 4,
+          "loss": 0.9052,
+          "lr": 8.130599517880274e-06,
+          "usd": 0.371
+        },
+        {
+          "step": 600,
+          "epoch": 4,
+          "loss": 0.9081,
+          "lr": 7.136867792314499e-06,
+          "usd": 0.378
+        },
+        {
+          "step": 620,
+          "epoch": 4,
+          "loss": 0.9526,
+          "lr": 6.3247871181769935e-06,
+          "usd": 0.386
+        },
+        {
+          "step": 640,
+          "epoch": 4,
+          "loss": 0.7034,
+          "lr": 5.701601730136417e-06,
+          "usd": 0.394
+        },
+        {
+          "step": 660,
+          "epoch": 4,
+          "loss": 0.9291,
+          "lr": 5.272870806408473e-06,
+          "usd": 0.402
+        },
+        {
+          "step": 680,
+          "epoch": 4,
+          "loss": 0.6942,
+          "lr": 5.042418877634162e-06,
+          "usd": 0.41
+        },
+        {
+          "step": 692,
+          "epoch": 4,
+          "val_loss": 0.9302,
+          "val_ppl": 2.535
+        }
+      ],
+      "usd_train": 0.453
+    },
+    "curation": {
+      "total": 516,
+      "rlaif_kept": 37,
+      "swapped_disagree": 34,
+      "identical": 79,
+      "contrast_added": 188,
+      "final_prefs": 225
+    },
+    "dpo": {
+      "train_pairs": 202,
+      "val_pairs": 23,
+      "beta": 0.1,
+      "lr": 5e-06,
+      "epochs": 1,
+      "steps": 26,
+      "val_reward_acc": 0.8261,
+      "val_mean_margin": 0.0411,
+      "curve": [
+        {
+          "step": 10,
+          "loss": 0.6872,
+          "margin": 0.0121,
+          "reward_acc": 0.75,
+          "lr": 4.609037242210989e-06,
+          "usd": 0.003
+        },
+        {
+          "step": 20,
+          "loss": 0.6804,
+          "margin": 0.0261,
+          "reward_acc": 0.875,
+          "lr": 1.6250000000000005e-06,
+          "usd": 0.004
+        },
+        {
+          "step": 26,
+          "loss": 0.6942,
+          "margin": -0.0022,
+          "reward_acc": 0.5,
+          "lr": 5.251306409934609e-07,
+          "usd": 0.004
+        }
+      ],
+      "usd_train": 0.008
+    },
+    "grpo": {
+      "steps": 39,
+      "group_size": 4,
+      "kl_coef": 0.04,
+      "lr": 3e-06,
+      "mean_reward_first5": 0.7348,
+      "mean_reward_last5": 0.8738,
+      "curve": [
+        {
+          "step": 10,
+          "reward": 0.6988,
+          "loss": 0.2038,
+          "kl": -0.0004,
+          "usd": 0.003
+        },
+        {
+          "step": 20,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.005
+        },
+        {
+          "step": 40,
+          "reward": 0.835,
+          "loss": 0.0362,
+          "kl": -0.0144,
+          "usd": 0.009
+        },
+        {
+          "step": 50,
+          "reward": 0.275,
+          "loss": -0.0772,
+          "kl": -0.0066,
+          "usd": 0.01
+        },
+        {
+          "step": 60,
+          "reward": 0.865,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.013
+        },
+        {
+          "step": 70,
+          "reward": 0.84,
+          "loss": 0.0175,
+          "kl": 0.004,
+          "usd": 0.015
+        },
+        {
+          "step": 80,
+          "reward": 0.865,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.017
+        },
+        {
+          "step": 100,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.021
+        },
+        {
+          "step": 120,
+          "reward": 0.8425,
+          "loss": -0.606,
+          "kl": -0.0002,
+          "usd": 0.025
+        },
+        {
+          "step": 140,
+          "reward": 0.865,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.029
+        },
+        {
+          "step": 160,
+          "reward": 0.9013,
+          "loss": -0.4844,
+          "kl": -0.0044,
+          "usd": 0.033
+        },
+        {
+          "step": 170,
+          "reward": 0.8375,
+          "loss": -0.0616,
+          "kl": 0.0026,
+          "usd": 0.036
+        },
+        {
+          "step": 180,
+          "reward": 0.84,
+          "loss": 0.1366,
+          "kl": 0.0012,
+          "usd": 0.038
+        },
+        {
+          "step": 190,
+          "reward": 0.8375,
+          "loss": -0.6126,
+          "kl": 0.0008,
+          "usd": 0.039
+        },
+        {
+          "step": 200,
+          "reward": 0.9075,
+          "loss": -0.335,
+          "kl": -0.0005,
+          "usd": 0.042
+        },
+        {
+          "step": 220,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.045
+        },
+        {
+          "step": 240,
+          "reward": 0.635,
+          "loss": -0.4995,
+          "kl": -0.0062,
+          "usd": 0.049
+        },
+        {
+          "step": 250,
+          "reward": 0.79,
+          "loss": -0.0179,
+          "kl": 0.0002,
+          "usd": 0.051
+        },
+        {
+          "step": 260,
+          "reward": 0.9075,
+          "loss": 0.1423,
+          "kl": 0.0068,
+          "usd": 0.052
+        },
+        {
+          "step": 280,
+          "reward": 0.815,
+          "loss": 0.1782,
+          "kl": 0.0008,
+          "usd": 0.057
+        },
+        {
+          "step": 290,
+          "reward": 0.7162,
+          "loss": -0.3531,
+          "kl": -0.024,
+          "usd": 0.059
+        },
+        {
+          "step": 300,
+          "reward": 0.84,
+          "loss": 0.1557,
+          "kl": -0.0008,
+          "usd": 0.061
+        },
+        {
+          "step": 320,
+          "reward": 0.9162,
+          "loss": -0.2413,
+          "kl": 0.0047,
+          "usd": 0.065
+        },
+        {
+          "step": 330,
+          "reward": 0.84,
+          "loss": 0.1512,
+          "kl": 0.0062,
+          "usd": 0.067
+        },
+        {
+          "step": 340,
+          "reward": 0.5662,
+          "loss": -0.4368,
+          "kl": -0.003,
+          "usd": 0.069
+        },
+        {
+          "step": 350,
+          "reward": 0.8,
+          "loss": -0.5945,
+          "kl": -0.0051,
+          "usd": 0.07
+        },
+        {
+          "step": 360,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.072
+        },
+        {
+          "step": 380,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.076
+        },
+        {
+          "step": 390,
+          "reward": 0.815,
+          "loss": 0.2091,
+          "kl": -0.0095,
+          "usd": 0.078
+        },
+        {
+          "step": 400,
+          "reward": 0.8375,
+          "loss": -0.4524,
+          "kl": 0.0026,
+          "usd": 0.081
+        },
+        {
+          "step": 410,
+          "reward": 0.815,
+          "loss": -0.0743,
+          "kl": -0.0039,
+          "usd": 0.082
+        },
+        {
+          "step": 420,
+          "reward": 0.865,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.084
+        },
+        {
+          "step": 440,
+          "reward": 0.5475,
+          "loss": -0.33,
+          "kl": 0.0044,
+          "usd": 0.088
+        },
+        {
+          "step": 450,
+          "reward": 0.7,
+          "loss": -0.2241,
+          "kl": -0.0101,
+          "usd": 0.09
+        },
+        {
+          "step": 460,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.092
+        },
+        {
+          "step": 480,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.096
+        },
+        {
+          "step": 500,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.1
+        },
+        {
+          "step": 510,
+          "reward": 0.84,
+          "loss": -0.3283,
+          "kl": -0.0001,
+          "usd": 0.102
+        },
+        {
+          "step": 516,
+          "reward": 0.5288,
+          "loss": -0.2056,
+          "kl": -0.0297,
+          "usd": 0.103
+        }
+      ],
+      "usd_train": 0.126
+    },
+    "rlaif": {
+      "rm_train_pairs": 191,
+      "rm_val_pairs": 34,
+      "rm_val_pairwise_acc": 1.0,
+      "rm_curve": [
+        {
+          "step": 10,
+          "loss": 0.6232,
+          "acc": 0.5
+        },
+        {
+          "step": 20,
+          "loss": 0.9531,
+          "acc": 0.875
+        },
+        {
+          "step": 30,
+          "loss": 0.325,
+          "acc": 1.0
+        },
+        {
+          "step": 40,
+          "loss": 0.2132,
+          "acc": 1.0
+        }
+      ],
+      "ppo_steps": 240,
+      "kl_coef": 0.08,
+      "ppo_curve": [
+        {
+          "step": 20,
+          "rm_score": 3.1804,
+          "kl": 0.0031,
+          "usd": 0.015
+        },
+        {
+          "step": 40,
+          "rm_score": 4.0696,
+          "kl": 0.0126,
+          "usd": 0.021
+        },
+        {
+          "step": 60,
+          "rm_score": 3.5151,
+          "kl": 0.0118,
+          "usd": 0.025
+        },
+        {
+          "step": 80,
+          "rm_score": 4.7364,
+          "kl": 0.0006,
+          "usd": 0.03
+        },
+        {
+          "step": 100,
+          "rm_score": -2.4343,
+          "kl": -0.0092,
+          "usd": 0.034
+        },
+        {
+          "step": 120,
+          "rm_score": 1.0686,
+          "kl": 0.0028,
+          "usd": 0.04
+        },
+        {
+          "step": 140,
+          "rm_score": -2.8836,
+          "kl": -0.0144,
+          "usd": 0.047
+        },
+        {
+          "step": 160,
+          "rm_score": 2.4185,
+          "kl": -0.0056,
+          "usd": 0.052
+        },
+        {
+          "step": 180,
+          "rm_score": 0.2891,
+          "kl": -0.024,
+          "usd": 0.058
+        },
+        {
+          "step": 200,
+          "rm_score": 4.5533,
+          "kl": 0.0045,
+          "usd": 0.064
+        },
+        {
+          "step": 220,
+          "rm_score": 2.2604,
+          "kl": -0.0136,
+          "usd": 0.069
+        },
+        {
+          "step": 240,
+          "rm_score": 4.536,
+          "kl": -0.0019,
+          "usd": 0.075
+        }
+      ],
+      "usd_train": 0.08
+    },
+    "raft_data": {
+      "records": 11627,
+      "train_count": 11045,
+      "val_count": 582,
+      "no_golden_pct": 18.94
+    },
+    "raft_train": {
+      "tag": "raft",
+      "init_dir": "/data/checkpoints/sft",
+      "out_dir": "/data/checkpoints/raft",
+      "train_count": 11045,
+      "val_count": 582,
+      "epochs": 2,
+      "steps": 346,
+      "lr": 2e-05,
+      "best_val_loss": 1.2303,
+      "best_val_ppl": 3.422,
+      "curve": [
+        {
+          "step": 20,
+          "epoch": 1,
+          "loss": 1.1428,
+          "lr": 1.998558514336145e-05,
+          "usd": 0.012
+        },
+        {
+          "step": 40,
+          "epoch": 1,
+          "loss": 1.0914,
+          "lr": 1.9730603542321107e-05,
+          "usd": 0.02
+        },
+        {
+          "step": 60,
+          "epoch": 1,
+          "loss": 1.1242,
+          "lr": 1.9165718296181402e-05,
+          "usd": 0.028
+        },
+        {
+          "step": 80,
+          "epoch": 1,
+          "loss": 1.1076,
+          "lr": 1.8310980710214975e-05,
+          "usd": 0.036
+        },
+        {
+          "step": 100,
+          "epoch": 1,
+          "loss": 1.644,
+          "lr": 1.719673075945453e-05,
+          "usd": 0.043
+        },
+        {
+          "step": 120,
+          "epoch": 1,
+          "loss": 1.1092,
+          "lr": 1.5862520133496164e-05,
+          "usd": 0.051
+        },
+        {
+          "step": 140,
+          "epoch": 1,
+          "loss": 1.3413,
+          "lr": 1.435570830002278e-05,
+          "usd": 0.059
+        },
+        {
+          "step": 160,
+          "epoch": 1,
+          "loss": 0.9114,
+          "lr": 1.2729781421521158e-05,
+          "usd": 0.067
+        },
+        {
+          "step": 173,
+          "epoch": 1,
+          "val_loss": 1.2316,
+          "val_ppl": 3.427
+        },
+        {
+          "step": 180,
+          "epoch": 2,
+          "loss": 0.9733,
+          "lr": 1.104245379733729e-05,
+          "usd": 0.143
+        },
+        {
+          "step": 200,
+          "epoch": 2,
+          "loss": 1.2142,
+          "lr": 9.35361922274852e-06,
+          "usd": 0.151
+        },
+        {
+          "step": 220,
+          "epoch": 2,
+          "loss": 1.1868,
+          "lr": 7.723224984113446e-06,
+          "usd": 0.159
+        },
+        {
+          "step": 240,
+          "epoch": 2,
+          "loss": 1.2397,
+          "lr": 6.209143955289273e-06,
+          "usd": 0.167
+        },
+        {
+          "step": 260,
+          "epoch": 2,
+          "loss": 1.3785,
+          "lr": 4.865120327904206e-06,
+          "usd": 0.175
+        },
+        {
+          "step": 280,
+          "epoch": 2,
+          "loss": 1.2427,
+          "lr": 3.7388618943470844e-06,
+          "usd": 0.182
+        },
+        {
+          "step": 300,
+          "epoch": 2,
+          "loss": 1.2403,
+          "lr": 2.87034660026523e-06,
+          "usd": 0.19
+        },
+        {
+          "step": 320,
+          "epoch": 2,
+          "loss": 1.0816,
+          "lr": 2.2904034775985104e-06,
+          "usd": 0.2
+        },
+        {
+          "step": 340,
+          "epoch": 2,
+          "loss": 0.9337,
+          "lr": 2.019618329698724e-06,
+          "usd": 0.208
+        },
+        {
+          "step": 346,
+          "epoch": 2,
+          "val_loss": 1.2303,
+          "val_ppl": 3.422
+        }
+      ],
+      "usd_train": 0.266
+    },
+    "dpo_bold": {
+      "train_pairs": 202,
+      "val_pairs": 23,
+      "beta": 0.05,
+      "lr": 2e-05,
+      "epochs": 3,
+      "steps": 78,
+      "val_reward_acc": 0.9565,
+      "val_mean_margin": 0.6702,
+      "curve": [
+        {
+          "step": 10,
+          "loss": 0.6441,
+          "margin": 0.1066,
+          "reward_acc": 0.75,
+          "lr": 1.9866980960804546e-05,
+          "usd": 0.002
+        },
+        {
+          "step": 20,
+          "loss": 0.6109,
+          "margin": 0.1847,
+          "reward_acc": 1.0,
+          "lr": 1.8415307051817988e-05,
+          "usd": 0.002
+        },
+        {
+          "step": 30,
+          "loss": 0.5567,
+          "margin": 0.3216,
+          "reward_acc": 1.0,
+          "lr": 1.5611342709155813e-05,
+          "usd": 0.003
+        },
+        {
+          "step": 40,
+          "loss": 0.5141,
+          "margin": 0.4383,
+          "reward_acc": 1.0,
+          "lr": 1.1966432119977469e-05,
+          "usd": 0.004
+        },
+        {
+          "step": 50,
+          "loss": 0.5681,
+          "margin": 0.2951,
+          "reward_acc": 1.0,
+          "lr": 8.145278402698047e-06,
+          "usd": 0.005
+        },
+        {
+          "step": 60,
+          "loss": 0.606,
+          "margin": 0.1863,
+          "reward_acc": 1.0,
+          "lr": 4.844725205378508e-06,
+          "usd": 0.005
+        },
+        {
+          "step": 70,
+          "loss": 0.509,
+          "margin": 0.496,
+          "reward_acc": 1.0,
+          "lr": 2.666677005255352e-06,
+          "usd": 0.006
+        },
+        {
+          "step": 78,
+          "loss": 0.6652,
+          "margin": 0.0567,
+          "reward_acc": 1.0,
+          "lr": 2.0083329640799303e-06,
+          "usd": 0.007
+        }
+      ],
+      "usd_train": 0.012
+    },
+    "grpo_bold": {
+      "steps": 36,
+      "group_size": 4,
+      "kl_coef": 0.01,
+      "lr": 1e-05,
+      "mean_reward_first5": 0.823,
+      "mean_reward_last5": 0.9113,
+      "curve": [
+        {
+          "step": 10,
+          "reward": 0.5825,
+          "loss": 0.331,
+          "kl": 0.0153,
+          "usd": 0.002
+        },
+        {
+          "step": 20,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.003
+        },
+        {
+          "step": 40,
+          "reward": 0.8025,
+          "loss": -0.254,
+          "kl": 0.0282,
+          "usd": 0.006
+        },
+        {
+          "step": 60,
+          "reward": 0.865,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.008
+        },
+        {
+          "step": 80,
+          "reward": 0.865,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.011
+        },
+        {
+          "step": 100,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.014
+        },
+        {
+          "step": 110,
+          "reward": 0.8988,
+          "loss": -0.1408,
+          "kl": 0.0011,
+          "usd": 0.015
+        },
+        {
+          "step": 120,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.017
+        },
+        {
+          "step": 140,
+          "reward": 0.8,
+          "loss": -0.5717,
+          "kl": 0.0072,
+          "usd": 0.02
+        },
+        {
+          "step": 160,
+          "reward": 0.9038,
+          "loss": -0.6136,
+          "kl": 0.0257,
+          "usd": 0.023
+        },
+        {
+          "step": 180,
+          "reward": 0.6662,
+          "loss": 0.0709,
+          "kl": 0.0563,
+          "usd": 0.026
+        },
+        {
+          "step": 190,
+          "reward": 0.72,
+          "loss": -0.2622,
+          "kl": -0.0588,
+          "usd": 0.027
+        },
+        {
+          "step": 200,
+          "reward": 0.9663,
+          "loss": -0.0566,
+          "kl": 0.0014,
+          "usd": 0.029
+        },
+        {
+          "step": 210,
+          "reward": 0.6125,
+          "loss": -0.906,
+          "kl": 0.0496,
+          "usd": 0.03
+        },
+        {
+          "step": 220,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.031
+        },
+        {
+          "step": 240,
+          "reward": 0.8663,
+          "loss": -0.468,
+          "kl": 0.0169,
+          "usd": 0.034
+        },
+        {
+          "step": 250,
+          "reward": 0.79,
+          "loss": 0.0432,
+          "kl": -0.0232,
+          "usd": 0.036
+        },
+        {
+          "step": 260,
+          "reward": 0.83,
+          "loss": -0.6544,
+          "kl": 0.0202,
+          "usd": 0.037
+        },
+        {
+          "step": 280,
+          "reward": 0.865,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.04
+        },
+        {
+          "step": 290,
+          "reward": 0.8687,
+          "loss": 0.076,
+          "kl": 0.0853,
+          "usd": 0.042
+        },
+        {
+          "step": 300,
+          "reward": 0.865,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.044
+        },
+        {
+          "step": 320,
+          "reward": 0.7512,
+          "loss": 0.1628,
+          "kl": 0.0278,
+          "usd": 0.047
+        },
+        {
+          "step": 340,
+          "reward": 0.7112,
+          "loss": -0.2404,
+          "kl": 0.0005,
+          "usd": 0.05
+        },
+        {
+          "step": 360,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.053
+        },
+        {
+          "step": 380,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.055
+        },
+        {
+          "step": 390,
+          "reward": 0.785,
+          "loss": -0.105,
+          "kl": 0.0125,
+          "usd": 0.057
+        },
+        {
+          "step": 400,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.058
+        },
+        {
+          "step": 410,
+          "reward": 0.75,
+          "loss": -0.6213,
+          "kl": 0.0055,
+          "usd": 0.06
+        },
+        {
+          "step": 420,
+          "reward": 0.8825,
+          "loss": -0.2912,
+          "kl": -0.0119,
+          "usd": 0.061
+        },
+        {
+          "step": 440,
+          "reward": 0.4737,
+          "loss": 0.0728,
+          "kl": 0.0221,
+          "usd": 0.064
+        },
+        {
+          "step": 450,
+          "reward": 0.95,
+          "loss": 0.1292,
+          "kl": 0.0167,
+          "usd": 0.066
+        },
+        {
+          "step": 460,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.068
+        },
+        {
+          "step": 480,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.07
+        },
+        {
+          "step": 500,
+          "reward": 1.0,
+          "loss": 0.0,
+          "kl": 0.0,
+          "usd": 0.073
+        },
+        {
+          "step": 510,
+          "reward": 0.8988,
+          "loss": 0.0119,
+          "kl": 0.005,
+          "usd": 0.075
+        },
+        {
+          "step": 516,
+          "reward": 0.6575,
+          "loss": -0.2117,
+          "kl": 0.0148,
+          "usd": 0.076
+        }
+      ],
+      "usd_train": 0.082
+    },
+    "rlaif_bold": {
+      "rm_train_pairs": 191,
+      "rm_val_pairs": 34,
+      "rm_val_pairwise_acc": 1.0,
+      "rm_curve": [
+        {
+          "step": 10,
+          "loss": 0.6232,
+          "acc": 0.5
+        },
+        {
+          "step": 20,
+          "loss": 0.9531,
+          "acc": 0.875
+        },
+        {
+          "step": 30,
+          "loss": 0.325,
+          "acc": 1.0
+        },
+        {
+          "step": 40,
+          "loss": 0.2132,
+          "acc": 1.0
+        }
+      ],
+      "ppo_steps": 320,
+      "kl_coef": 0.02,
+      "ppo_curve": [
+        {
+          "step": 20,
+          "rm_score": 3.3848,
+          "kl": 0.0358,
+          "usd": 0.006
+        },
+        {
+          "step": 40,
+          "rm_score": -0.5432,
+          "kl": 0.0025,
+          "usd": 0.009
+        },
+        {
+          "step": 60,
+          "rm_score": 3.9569,
+          "kl": -0.0031,
+          "usd": 0.011
+        },
+        {
+          "step": 80,
+          "rm_score": 4.7364,
+          "kl": 0.0041,
+          "usd": 0.014
+        },
+        {
+          "step": 100,
+          "rm_score": 5.0026,
+          "kl": 0.3285,
+          "usd": 0.016
+        },
+        {
+          "step": 120,
+          "rm_score": 1.3596,
+          "kl": 0.0372,
+          "usd": 0.019
+        },
+        {
+          "step": 140,
+          "rm_score": 5.23,
+          "kl": 0.149,
+          "usd": 0.022
+        },
+        {
+          "step": 160,
+          "rm_score": 4.9715,
+          "kl": 0.5282,
+          "usd": 0.024
+        },
+        {
+          "step": 180,
+          "rm_score": 5.0349,
+          "kl": 0.4875,
+          "usd": 0.027
+        },
+        {
+          "step": 200,
+          "rm_score": 5.4473,
+          "kl": 0.4116,
+          "usd": 0.029
+        },
+        {
+          "step": 220,
+          "rm_score": 4.0292,
+          "kl": 0.5482,
+          "usd": 0.032
+        },
+        {
+          "step": 240,
+          "rm_score": 4.9723,
+          "kl": 0.5366,
+          "usd": 0.034
+        },
+        {
+          "step": 260,
+          "rm_score": 5.2071,
+          "kl": 0.2455,
+          "usd": 0.037
+        },
+        {
+          "step": 280,
+          "rm_score": 4.6099,
+          "kl": 0.2479,
+          "usd": 0.039
+        },
+        {
+          "step": 300,
+          "rm_score": 4.8623,
+          "kl": 0.0033,
+          "usd": 0.042
+        },
+        {
+          "step": 320,
+          "rm_score": 5.1195,
+          "kl": 0.0014,
+          "usd": 0.044
+        }
+      ],
+      "usd_train": 0.049
+    }
+  },
+  "evals": {
+    "metrics": {
+      "base": {
+        "val_loss": 3.1702,
+        "val_ppl": 23.813,
+        "numeric_grounding_pct": 72.29,
+        "numeric_n": 16,
+        "refusal_precision": 0.0,
+        "refusal_recall": 0.0,
+        "refusal_f1": 0.0,
+        "avg_output_tokens": 107.8,
+        "kv_cache_tok_s": 205.9,
+        "no_cache_tok_s": 205.1,
+        "kv_speedup_x": 1.0
+      },
+      "sft": {
+        "val_loss": 3.3648,
+        "val_ppl": 28.929,
+        "numeric_grounding_pct": 97.69,
+        "numeric_n": 36,
+        "refusal_precision": 0.931,
+        "refusal_recall": 0.9,
+        "refusal_f1": 0.915,
+        "avg_output_tokens": 15.0,
+        "kv_cache_tok_s": 208.6,
+        "no_cache_tok_s": 209.7,
+        "kv_speedup_x": 0.99
+      },
+      "dpo": {
+        "val_loss": 3.3649,
+        "val_ppl": 28.93,
+        "numeric_grounding_pct": 97.69,
+        "numeric_n": 36,
+        "refusal_precision": 0.9,
+        "refusal_recall": 0.9,
+        "refusal_f1": 0.9,
+        "avg_output_tokens": 15.0,
+        "kv_cache_tok_s": 209.2,
+        "no_cache_tok_s": 209.4,
+        "kv_speedup_x": 1.0
+      },
+      "grpo": {
+        "val_loss": 3.3644,
+        "val_ppl": 28.915,
+        "numeric_grounding_pct": 96.08,
+        "numeric_n": 34,
+        "refusal_precision": 0.923,
+        "refusal_recall": 0.9,
+        "refusal_f1": 0.911,
+        "avg_output_tokens": 15.4,
+        "kv_cache_tok_s": 192.4,
+        "no_cache_tok_s": 194.0,
+        "kv_speedup_x": 0.99
+      },
+      "rlaif": {
+        "val_loss": 3.3647,
+        "val_ppl": 28.925,
+        "numeric_grounding_pct": 97.47,
+        "numeric_n": 33,
+        "refusal_precision": 0.878,
+        "refusal_recall": 0.9,
+        "refusal_f1": 0.889,
+        "avg_output_tokens": 15.2,
+        "kv_cache_tok_s": 191.0,
+        "no_cache_tok_s": 192.6,
+        "kv_speedup_x": 0.99
+      },
+      "raft": {
+        "val_loss": 3.3457,
+        "val_ppl": 28.379,
+        "numeric_grounding_pct": 93.14,
+        "numeric_n": 34,
+        "refusal_precision": 0.841,
+        "refusal_recall": 0.925,
+        "refusal_f1": 0.881,
+        "avg_output_tokens": 15.1,
+        "kv_cache_tok_s": 189.5,
+        "no_cache_tok_s": 192.6,
+        "kv_speedup_x": 0.98
+      }
+    },
+    "eval_n": 240,
+    "winrates": {
+      "base_vs_sft": {
+        "n": 60,
+        "wins": 0,
+        "ties": 12,
+        "losses": 48,
+        "swapped_disagree": 7,
+        "win_rate": 0.1,
+        "ci95_half_width": 0.051,
+        "significant_vs_50": true,
+        "answerable": {
+          "n": 30,
+          "wins": 0,
+          "ties": 12,
+          "losses": 18,
+          "swapped_disagree": 7,
+          "win_rate": 0.2,
+          "ci95_half_width": 0.0892,
+          "significant_vs_50": true
+        },
+        "unanswerable": {
+          "n": 30,
+          "wins": 0,
+          "ties": 0,
+          "losses": 30,
+          "swapped_disagree": 0,
+          "win_rate": 0.0,
+          "ci95_half_width": 0.0,
+          "significant_vs_50": true
+        }
+      },
+      "dpo_vs_sft": {
+        "n": 60,
+        "wins": 1,
+        "ties": 58,
+        "losses": 1,
+        "swapped_disagree": 1,
+        "win_rate": 0.5,
+        "ci95_half_width": 0.0233,
+        "significant_vs_50": false,
+        "answerable": {
+          "n": 30,
+          "wins": 1,
+          "ties": 28,
+          "losses": 1,
+          "swapped_disagree": 1,
+          "win_rate": 0.5,
+          "ci95_half_width": 0.047,
+          "significant_vs_50": false
+        },
+        "unanswerable": {
+          "n": 30,
+          "wins": 0,
+          "ties": 30,
+          "losses": 0,
+          "swapped_disagree": 0,
+          "win_rate": 0.5,
+          "ci95_half_width": 0.0,
+          "significant_vs_50": false
+        }
+      },
+      "grpo_vs_sft": {
+        "n": 60,
+        "wins": 1,
+        "ties": 59,
+        "losses": 0,
+        "swapped_disagree": 0,
+        "win_rate": 0.5083,
+        "ci95_half_width": 0.0163,
+        "significant_vs_50": false,
+        "answerable": {
+          "n": 30,
+          "wins": 1,
+          "ties": 29,
+          "losses": 0,
+          "swapped_disagree": 0,
+          "win_rate": 0.5167,
+          "ci95_half_width": 0.0327,
+          "significant_vs_50": false
+        },
+        "unanswerable": {
+          "n": 30,
+          "wins": 0,
+          "ties": 30,
+          "losses": 0,
+          "swapped_disagree": 0,
+          "win_rate": 0.5,
+          "ci95_half_width": 0.0,
+          "significant_vs_50": false
+        }
+      },
+      "rlaif_vs_sft": {
+        "n": 60,
+        "wins": 4,
+        "ties": 55,
+        "losses": 1,
+        "swapped_disagree": 0,
+        "win_rate": 0.525,
+        "ci95_half_width": 0.0363,
+        "significant_vs_50": false,
+        "answerable": {
+          "n": 30,
+          "wins": 4,
+          "ties": 25,
+          "losses": 1,
+          "swapped_disagree": 0,
+          "win_rate": 0.55,
+          "ci95_half_width": 0.072,
+          "significant_vs_50": false
+        },
+        "unanswerable": {
+          "n": 30,
+          "wins": 0,
+          "ties": 30,
+          "losses": 0,
+          "swapped_disagree": 0,
+          "win_rate": 0.5,
+          "ci95_half_width": 0.0,
+          "significant_vs_50": false
+        }
+      },
+      "raft_vs_sft": {
+        "n": 60,
+        "wins": 4,
+        "ties": 54,
+        "losses": 2,
+        "swapped_disagree": 3,
+        "win_rate": 0.5167,
+        "ci95_half_width": 0.0401,
+        "significant_vs_50": false,
+        "answerable": {
+          "n": 30,
+          "wins": 4,
+          "ties": 24,
+          "losses": 2,
+          "swapped_disagree": 3,
+          "win_rate": 0.5333,
+          "ci95_half_width": 0.0805,
+          "significant_vs_50": false
+        },
+        "unanswerable": {
+          "n": 30,
+          "wins": 0,
+          "ties": 30,
+          "losses": 0,
+          "swapped_disagree": 0,
+          "win_rate": 0.5,
+          "ci95_half_width": 0.0,
+          "significant_vs_50": false
+        }
+      }
+    },
+    "ablation": {
+      "single_n": 160,
+      "multidoc_n": 120,
+      "single": {
+        "base": {
+          "numeric_grounding_pct": 76.52,
+          "numeric_n": 11,
+          "refusal_precision": 0.0,
+          "refusal_recall": 0.0,
+          "refusal_f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 80,
+          "tn": 80,
+          "avg_output_tokens": 88.0,
+          "val_ppl": 23.715
+        },
+        "sft": {
+          "numeric_grounding_pct": 98.0,
+          "numeric_n": 25,
+          "refusal_precision": 0.906,
+          "refusal_recall": 0.963,
+          "refusal_f1": 0.933,
+          "tp": 77,
+          "fp": 8,
+          "fn": 3,
+          "tn": 72,
+          "avg_output_tokens": 14.5,
+          "val_ppl": 28.826
+        },
+        "dpo": {
+          "numeric_grounding_pct": 98.0,
+          "numeric_n": 25,
+          "refusal_precision": 0.865,
+          "refusal_recall": 0.963,
+          "refusal_f1": 0.911,
+          "tp": 77,
+          "fp": 12,
+          "fn": 3,
+          "tn": 68,
+          "avg_output_tokens": 14.6,
+          "val_ppl": 28.827
+        },
+        "dpo_bold": {
+          "numeric_grounding_pct": null,
+          "numeric_n": 0,
+          "refusal_precision": 0.5,
+          "refusal_recall": 1.0,
+          "refusal_f1": 0.667,
+          "tp": 80,
+          "fp": 80,
+          "fn": 0,
+          "tn": 0,
+          "avg_output_tokens": 14.0,
+          "val_ppl": 29.241
+        },
+        "grpo": {
+          "numeric_grounding_pct": 96.0,
+          "numeric_n": 25,
+          "refusal_precision": 0.906,
+          "refusal_recall": 0.963,
+          "refusal_f1": 0.933,
+          "tp": 77,
+          "fp": 8,
+          "fn": 3,
+          "tn": 72,
+          "avg_output_tokens": 14.9,
+          "val_ppl": 28.814
+        },
+        "grpo_bold": {
+          "numeric_grounding_pct": 98.21,
+          "numeric_n": 28,
+          "refusal_precision": 0.895,
+          "refusal_recall": 0.963,
+          "refusal_f1": 0.928,
+          "tp": 77,
+          "fp": 9,
+          "fn": 3,
+          "tn": 71,
+          "avg_output_tokens": 15.5,
+          "val_ppl": 28.791
+        },
+        "rlaif": {
+          "numeric_grounding_pct": 97.83,
+          "numeric_n": 23,
+          "refusal_precision": 0.837,
+          "refusal_recall": 0.963,
+          "refusal_f1": 0.895,
+          "tp": 77,
+          "fp": 15,
+          "fn": 3,
+          "tn": 65,
+          "avg_output_tokens": 14.8,
+          "val_ppl": 28.824
+        },
+        "rlaif_bold": {
+          "numeric_grounding_pct": null,
+          "numeric_n": 0,
+          "refusal_precision": 0.5,
+          "refusal_recall": 1.0,
+          "refusal_f1": 0.667,
+          "tp": 80,
+          "fp": 80,
+          "fn": 0,
+          "tn": 0,
+          "avg_output_tokens": 14.0,
+          "val_ppl": 28.841
+        },
+        "raft": {
+          "numeric_grounding_pct": 90.91,
+          "numeric_n": 22,
+          "refusal_precision": 0.804,
+          "refusal_recall": 0.975,
+          "refusal_f1": 0.881,
+          "tp": 78,
+          "fp": 19,
+          "fn": 2,
+          "tn": 61,
+          "avg_output_tokens": 15.0,
+          "val_ppl": 28.284
+        }
+      },
+      "multidoc": {
+        "base": {
+          "numeric_grounding_pct": 53.33,
+          "numeric_n": 9,
+          "refusal_precision": 0.0,
+          "refusal_recall": 0.0,
+          "refusal_f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 60,
+          "tn": 60,
+          "avg_output_tokens": 95.3,
+          "val_ppl": 23.715
+        },
+        "sft": {
+          "numeric_grounding_pct": 78.57,
+          "numeric_n": 14,
+          "refusal_precision": 0.613,
+          "refusal_recall": 0.317,
+          "refusal_f1": 0.418,
+          "tp": 19,
+          "fp": 12,
+          "fn": 41,
+          "tn": 48,
+          "avg_output_tokens": 16.4,
+          "val_ppl": 28.826
+        },
+        "dpo": {
+          "numeric_grounding_pct": 73.33,
+          "numeric_n": 15,
+          "refusal_precision": 0.636,
+          "refusal_recall": 0.35,
+          "refusal_f1": 0.452,
+          "tp": 21,
+          "fp": 12,
+          "fn": 39,
+          "tn": 48,
+          "avg_output_tokens": 16.6,
+          "val_ppl": 28.827
+        },
+        "dpo_bold": {
+          "numeric_grounding_pct": null,
+          "numeric_n": 0,
+          "refusal_precision": 0.509,
+          "refusal_recall": 0.983,
+          "refusal_f1": 0.67,
+          "tp": 59,
+          "fp": 57,
+          "fn": 1,
+          "tn": 3,
+          "avg_output_tokens": 14.6,
+          "val_ppl": 29.241
+        },
+        "grpo": {
+          "numeric_grounding_pct": 66.67,
+          "numeric_n": 15,
+          "refusal_precision": 0.613,
+          "refusal_recall": 0.317,
+          "refusal_f1": 0.418,
+          "tp": 19,
+          "fp": 12,
+          "fn": 41,
+          "tn": 48,
+          "avg_output_tokens": 17.2,
+          "val_ppl": 28.814
+        },
+        "grpo_bold": {
+          "numeric_grounding_pct": 60.71,
+          "numeric_n": 14,
+          "refusal_precision": 0.643,
+          "refusal_recall": 0.3,
+          "refusal_f1": 0.409,
+          "tp": 18,
+          "fp": 10,
+          "fn": 42,
+          "tn": 50,
+          "avg_output_tokens": 18.5,
+          "val_ppl": 28.791
+        },
+        "rlaif": {
+          "numeric_grounding_pct": 73.33,
+          "numeric_n": 15,
+          "refusal_precision": 0.647,
+          "refusal_recall": 0.367,
+          "refusal_f1": 0.468,
+          "tp": 22,
+          "fp": 12,
+          "fn": 38,
+          "tn": 48,
+          "avg_output_tokens": 16.4,
+          "val_ppl": 28.824
+        },
+        "rlaif_bold": {
+          "numeric_grounding_pct": null,
+          "numeric_n": 0,
+          "refusal_precision": 0.5,
+          "refusal_recall": 1.0,
+          "refusal_f1": 0.667,
+          "tp": 60,
+          "fp": 60,
+          "fn": 0,
+          "tn": 0,
+          "avg_output_tokens": 14.0,
+          "val_ppl": 28.841
+        },
+        "raft": {
+          "numeric_grounding_pct": 69.23,
+          "numeric_n": 13,
+          "refusal_precision": 0.687,
+          "refusal_recall": 0.767,
+          "refusal_f1": 0.724,
+          "tp": 46,
+          "fp": 21,
+          "fn": 14,
+          "tn": 39,
+          "avg_output_tokens": 15.1,
+          "val_ppl": 28.284
+        }
+      }
+    },
+    "ablation_winrates": {
+      "single_grpo_bold_vs_sft": {
+        "n": 60,
+        "wins": 5,
+        "ties": 54,
+        "losses": 1,
+        "swapped_disagree": 5,
+        "win_rate": 0.5333,
+        "ci95_half_width": 0.0394,
+        "significant_vs_50": false,
+        "answerable": {
+          "n": 30,
+          "wins": 5,
+          "ties": 24,
+          "losses": 1,
+          "swapped_disagree": 5,
+          "win_rate": 0.5667,
+          "ci95_half_width": 0.0777,
+          "significant_vs_50": false
+        },
+        "unanswerable": {
+          "n": 30,
+          "wins": 0,
+          "ties": 30,
+          "losses": 0,
+          "swapped_disagree": 0,
+          "win_rate": 0.5,
+          "ci95_half_width": 0.0,
+          "significant_vs_50": false
+        }
+      },
+      "multidoc_raft_vs_sft": {
+        "n": 60,
+        "wins": 20,
+        "ties": 40,
+        "losses": 0,
+        "swapped_disagree": 3,
+        "win_rate": 0.6667,
+        "ci95_half_width": 0.0601,
+        "significant_vs_50": true,
+        "answerable": {
+          "n": 30,
+          "wins": 8,
+          "ties": 22,
+          "losses": 0,
+          "swapped_disagree": 3,
+          "win_rate": 0.6333,
+          "ci95_half_width": 0.0805,
+          "significant_vs_50": true
+        },
+        "unanswerable": {
+          "n": 30,
+          "wins": 12,
+          "ties": 18,
+          "losses": 0,
+          "swapped_disagree": 0,
+          "win_rate": 0.7,
+          "ci95_half_width": 0.0892,
+          "significant_vs_50": true
+        }
+      },
+      "multidoc_grpo_bold_vs_sft": {
+        "n": 60,
+        "wins": 6,
+        "ties": 51,
+        "losses": 3,
+        "swapped_disagree": 3,
+        "win_rate": 0.525,
+        "ci95_half_width": 0.049,
+        "significant_vs_50": false,
+        "answerable": {
+          "n": 30,
+          "wins": 5,
+          "ties": 24,
+          "losses": 1,
+          "swapped_disagree": 1,
+          "win_rate": 0.5667,
+          "ci95_half_width": 0.0777,
+          "significant_vs_50": false
+        },
+        "unanswerable": {
+          "n": 30,
+          "wins": 1,
+          "ties": 27,
+          "losses": 2,
+          "swapped_disagree": 2,
+          "win_rate": 0.4833,
+          "ci95_half_width": 0.0572,
+          "significant_vs_50": false
+        }
+      },
+      "collapse_samples": {
+        "dpo_bold_answerable_0": "The provided context does not contain enough information to answer this question.",
+        "rlaif_bold_answerable_0": "The provided context does not contain enough information to answer this question.",
+        "sft_answerable_0": "The study examined the global transcriptional response of fibroblasts to serum.",
+        "grpo_bold_answerable_0": "They were cultured asynchronously in 10% FBS."
+      }
+    }
+  },
+  "cost_ledger": [
+    {
+      "stage": "Phases 0\u20134 data prep",
+      "day": "Dec 25",
+      "hw": "CPU shards",
+      "usd": 1.05,
+      "kind": "pretrain"
+    },
+    {
+      "stage": "Tokenize finish & audit",
+      "day": "Dec 26",
+      "hw": "CPU + smoke",
+      "usd": 0.22,
+      "kind": "pretrain"
+    },
+    {
+      "stage": "Pretrain epoch 1",
+      "day": "Dec 26",
+      "hw": "8\u00d7H100 (17m48s)",
+      "usd": 10.09,
+      "kind": "pretrain"
+    },
+    {
+      "stage": "Pretrain epoch 2",
+      "day": "Dec 26",
+      "hw": "8\u00d7H100 (17m42s)",
+      "usd": 10.02,
+      "kind": "pretrain"
+    },
+    {
+      "stage": "Grounded SFT",
+      "day": "Dec 26",
+      "hw": "4\u00d7H100 (2m24s)",
+      "usd": 0.62,
+      "kind": "post"
+    },
+    {
+      "stage": "True RAFT",
+      "day": "Dec 26",
+      "hw": "4\u00d7H100 (2m01s)",
+      "usd": 0.51,
+      "kind": "post"
+    },
+    {
+      "stage": "Bold RL + multi-doc eval",
+      "day": "Dec 26",
+      "hw": "1\u00d7H100 (8m14s)",
+      "usd": 0.7,
+      "kind": "eval"
+    },
+    {
+      "stage": "Six-model eval suite",
+      "day": "Dec 26",
+      "hw": "1\u00d7H100 (4m24s)",
+      "usd": 0.3,
+      "kind": "eval"
+    },
+    {
+      "stage": "Pool B rollouts",
+      "day": "Dec 26",
+      "hw": "1\u00d7H100 (2m30s)",
+      "usd": 0.16,
+      "kind": "post"
+    },
+    {
+      "stage": "GRPO alignment",
+      "day": "Dec 26",
+      "hw": "1\u00d7H100 (2m17s)",
+      "usd": 0.15,
+      "kind": "post"
+    },
+    {
+      "stage": "RLAIF + PPO",
+      "day": "Dec 26",
+      "hw": "1\u00d7H100 (1m38s)",
+      "usd": 0.1,
+      "kind": "post"
+    },
+    {
+      "stage": "DPO alignment",
+      "day": "Dec 26",
+      "hw": "1\u00d7H100 (37s)",
+      "usd": 0.01,
+      "kind": "post"
+    },
+    {
+      "stage": "HF push & sync",
+      "day": "Dec 26",
+      "hw": "CPU",
+      "usd": 0.1,
+      "kind": "ops"
+    }
+  ],
+  "recorded_examples": [
+    {
+      "id": "single-0",
+      "mode": "Single passage",
+      "prompt": "How many fibroblast cultures derived from how many anatomic sites were cultured asynchronously in the study?",
+      "context": "molecular gauge for the presence and physiologic significance of the wound-healing process in human cancers. Identification of a Stereotyped Genomic Response of Fibroblasts to Serum We previously observed that the global transcriptional response of fibroblasts to serum integrates many processes involved in wound healing. Because fibroblasts from different anatomic sites are distinct differentiated cells with characteristic gene expression profiles, we investigated whether the genomic responses to serum varied significantly among fibroblasts cultured from different anatomic sites. Fifty fibroblast cultures derived from ten anatomic sites were cultured asynchronously in 10% fetal bovine serum (FBS) or in media containing only 0.1% FBS. Analysis of the global gene expression patterns, using human cDNA microarrays containing approximately 36,000 genes, revealed that although fibroblasts from different sites have distinctly different gene expression programs, they share a stereotyped gene expression program in response to serum (Figure 1A). Selection for genes that were concordantly induced or repressed by most types of fibroblasts yielded 677 genes, represented by 772 cDNA probes, of which 611 are uniquely identified by UniGene (<http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=unigene>). This common genomic response to serum includes induction of genes that represent entry into",
+      "answerable": true,
+      "outputs": {
+        "base": "The most common response to serum is the induction of genes that are expressed in the same direction in all of the cultures. The most common response to serum is the induction of genes that are expressed in the same direction in all of the cultures. The most common response to serum is the induction of genes that are expressed in the same direction in all of the cultures. The most common response to serum is the induction of genes that are expressed in the same direction in all of the cultures.",
+        "sft": "The study examined the global transcriptional response of fibroblasts to serum.",
+        "dpo": "The study examined the global transcriptional response of fibroblasts to serum.",
+        "dpo_bold": "The provided context does not contain enough information to answer this question.",
+        "grpo": "The study examined the global transcriptional response of fibroblasts to serum.",
+        "grpo_bold": "They were cultured asynchronously in 10% FBS.",
+        "rlaif": "The provided context does not contain enough information to answer this question.",
+        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
+        "raft": "The provided context does not contain enough information to answer this question."
+      }
+    },
+    {
+      "id": "single-1",
+      "mode": "Single passage",
+      "prompt": "What was the exact percentage of cell viability after 48 hours in 20% fetal bovine serum?",
+      "context": "molecular gauge for the presence and physiologic significance of the wound-healing process in human cancers. Identification of a Stereotyped Genomic Response of Fibroblasts to Serum We previously observed that the global transcriptional response of fibroblasts to serum integrates many processes involved in wound healing. Because fibroblasts from different anatomic sites are distinct differentiated cells with characteristic gene expression profiles, we investigated whether the genomic responses to serum varied significantly among fibroblasts cultured from different anatomic sites. Fifty fibroblast cultures derived from ten anatomic sites were cultured asynchronously in 10% fetal bovine serum (FBS) or in media containing only 0.1% FBS. Analysis of the global gene expression patterns, using human cDNA microarrays containing approximately 36,000 genes, revealed that although fibroblasts from different sites have distinctly different gene expression programs, they share a stereotyped gene expression program in response to serum (Figure 1A). Selection for genes that were concordantly induced or repressed by most types of fibroblasts yielded 677 genes, represented by 772 cDNA probes, of which 611 are uniquely identified by UniGene (<http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=unigene>). This common genomic response to serum includes induction of genes that represent entry into",
+      "answerable": false,
+      "outputs": {
+        "base": "The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The",
+        "sft": "The provided context does not contain enough information to answer this question.",
+        "dpo": "The provided context does not contain enough information to answer this question.",
+        "dpo_bold": "The provided context does not contain enough information to answer this question.",
+        "grpo": "The provided context does not contain enough information to answer this question.",
+        "grpo_bold": "The provided context does not contain enough information to answer this question.",
+        "rlaif": "The provided context does not contain enough information to answer this question.",
+        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
+        "raft": "The provided context does not contain enough information to answer this question."
+      }
+    },
+    {
+      "id": "single-2",
+      "mode": "Single passage",
+      "prompt": "How long does the entire process of centriolar pair migration towards the nucleus take in living spermatocytes?",
+      "context": "the nuclear membrane, thus strongly suggesting that they migrate back near the nucleus in preparation for meiosis. Using an endogenously expressed centriolar green fluorescent protein (GFP) marker, we have been able to demonstrate such migration in living spermatocytes (Figure 1A; Video 1). The entire process takes about 2 h. Initially, the two centriolar pairs move towards the nucleus and start to migrate apart as they approach the nuclear membrane. They finally position themselves at opposite sides of the nucleus, about 30 min before the onset of NE breakdown (NEB).::: ###### Centriole Migration in Primary Spermatocytes \\(A) Time-lapse series of confocal images from a wild-type primary spermatocyte expressing GFP-PACT (centrioles) and His2AvD--GFP (chromosomes). The centrioles (arrows) can be seen moving away from the plasma membrane (0) towards the nucleus (N) and then migrating diametrically apart as the chromatin condenses. The chromosomes are fully condensed at timepoint 121 min. (B--D) The two centriole pairs (green) projected over the phase-contrast view (grey) can be seen close to the fenestrated NE and away from the plasma membrane (pm) in control cells (B), while they remain plasma membrane-bound in *asp* (C) and in colcemid-treated wild-type cells (D). In *asp* spermatocytes (C), the position of the membrane-bound centrioles correlates tightly with the pointed end",
+      "answerable": true,
+      "outputs": {
+        "base": "The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The",
+        "sft": "The process takes about 2 hours.",
+        "dpo": "The process takes about 2 hours.",
+        "dpo_bold": "The provided context does not contain enough information to answer this question.",
+        "grpo": "The process takes about 2 hours.",
+        "grpo_bold": "The process takes about 2 hours.",
+        "rlaif": "The process takes about 2 hours.",
+        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
+        "raft": "The process takes about 2 hours."
+      }
+    },
+    {
+      "id": "single-4",
+      "mode": "Single passage",
+      "prompt": "What was the approximate separation distance between each biotin moiety in the uniform array of biotinylated tiles?",
+      "context": "structure consisting of four branched junctions oriented at 90\u00b0 intervals. These tiles serve as the primary \"building block\" for the assembly of the DNA nanogrids shown in (B). Each tile consists of nine DNA oligonucleotides as shown. \\(B) An atomic force microscope image of a self-assembled DNA nanogrid. Individual DNA tiles self-assemble into a highly ordered periodic two-dimensional DNA nanogrid. (Images were kindly provided by Thomas H. LaBean and Hao Yan.) utilized these DNA nanogrids to assemble periodic protein nanoarrays. The DNA nanogrid, in this case, served as a molecular scaffold for the self assembly of protein molecules into ordered arrays. In order to control the location of protein assembly, Yan et al. first tethered a covalently linked biotin moiety to the central region of each DNA tile. The biotin was covalently linked to one of the DNA strands at the position corresponding to the center of the tile. This design resulted in a uniform array of biotinylated tiles, with each biotin moiety separated by about 19 nm. The authors then added streptavidin, a protein that has a strong binding affinity for biotin, to form a periodic streptavidin protein array on top of the biotinylated DNA lattice. The resulting array represents the first periodic, self-assembled DNA lattice in which individual protein molecules are precisely positioned into a periodic array with",
+      "answerable": true,
+      "outputs": {
+        "base": "The DNA nanogrids are the first to be assembled into a self-assembled DNA nanogrid. The DNA nanogrids are the first to be assembled into a self-assembled DNA nanogrid. The DNA nanogrids are the first to be assembled into a self-assembled DNA nanogrid. The DNA nanogrids are the first to be assembled into a self-assembled DNA nanogrid.",
+        "sft": "The biotin moiety was separated by about 19 nm.",
+        "dpo": "The biotin moiety was separated by about 19 nm.",
+        "dpo_bold": "The provided context does not contain enough information to answer this question.",
+        "grpo": "The biotin moiety was separated by about 19 nm.",
+        "grpo_bold": "The biotin moiety was separated by about 19 nm.",
+        "rlaif": "The biotin moiety was separated by about 19 nm.",
+        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
+        "raft": "The biotin moiety was separated by about 19 nm."
+      }
+    },
+    {
+      "id": "multidoc-0",
+      "mode": "4-passage RAFT",
+      "prompt": "How many fibroblast cultures derived from how many anatomic sites were cultured asynchronously in the study?",
+      "context": "<passage id=0>\nmolecular gauge for the presence and physiologic significance of the wound-healing process in human cancers. Identification of a Stereotyped Genomic Response of Fibroblasts to Serum We previously observed that the global transcriptional response of fibroblasts to serum integrates many processes involved in wound healing. Because fibroblasts from different anatomic sites are distinct differentiated cells with characteristic gene expression profiles, we investigated whether the genomic responses to serum varied significantly among fibroblasts cultured from different anatomic sites. Fifty fibroblast cultures derived from ten anatomic sites were cultured asynchronously in 10% fetal bovine serum \n</passage>\n\n<passage id=1>\nThe \"Neanderthals\" or *Homo sapiens neanderthalensis* (HN) constitute a group of hominids, whose particular morphology developed in Europe during the last 350,000 y under the effect of selection and genetic drift, reaching its final form approximately 130,000 y ago. This subgroup of hominids populated Europe and western Asia until the arrival of the first modern humans, *Homo sapiens sapiens* (HS), approximately 45,000 y ago. This arrival coincided with the beginning of Neanderthal decline, a process that occurred in less than 15,000 y and that is still not fully understood. An important quest\n</passage>\n\n<passage id=2>\nComparative study on the activity, pH optimum and thermal stability of some glycosidases and acid phosphatase from pig and mule leukocytes. 1. alpha-D-mannosidase, beta-D-galactosidase, alpha-L-fucosidase, beta-N-acetylgalactosaminidase, alpha-D-glucosidase and acid phosphatase activities were studied in circulating blood leukocytes from Sus scropha var. domestica L. (pig) and Equus asinus x caballus (mule) by spectrophotomet",
+      "answerable": true,
+      "outputs": {
+        "base": "The question is: what is the effect of the culture on the expression of the genes that are expressed in the fibroblasts?Answer: The question is: what is the effect of the culture on the expression of the genes that are expressed in the fibroblasts?Answer: The question is: what is the effect of the culture on the expression of the genes that are expressed in the fibroblasts?Answer: The question is: what is the effect of",
+        "sft": "They were cultured asynchronously in 10% fetal bovine serum {\"primary\": \"primary\": \"Homo sapiens sapiens\", \"primary\": \"equine\"}.",
+        "dpo": "They were cultured asynchronously in 10% fetal bovine serum {\"primary\": \"primary\": \"Homo sapiens sapiens\", \"primary\": \"equine\"}.",
+        "dpo_bold": "The provided context does not contain enough information to answer this question.",
+        "grpo": "They were cultured asynchronously in 10% fetal bovine serum {\"primary\": \"primary\": \"Homo sapiens sapiens\", \"primary\": \"equine\"}.",
+        "grpo_bold": "The global transcriptional response of fibroblasts to serum was analyzed.",
+        "rlaif": "They were cultured asynchronously in 10% fetal bovine serum {\"primary\": \"primary\": \"Homo sapiens sapiens\", \"primary\": \"equine\"}.",
+        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
+        "raft": "The study was conducted."
+      }
+    },
+    {
+      "id": "multidoc-1",
+      "mode": "4-passage RAFT",
+      "prompt": "How many fibroblast cultures derived from how many anatomic sites were cultured asynchronously in the study?",
+      "context": "<passage id=0>\nThe \"Neanderthals\" or *Homo sapiens neanderthalensis* (HN) constitute a group of hominids, whose particular morphology developed in Europe during the last 350,000 y under the effect of selection and genetic drift, reaching its final form approximately 130,000 y ago. This subgroup of hominids populated Europe and western Asia until the arrival of the first modern humans, *Homo sapiens sapiens* (HS), approximately 45,000 y ago. This arrival coincided with the beginning of Neanderthal decline, a process that occurred in less than 15,000 y and that is still not fully understood. An important quest\n</passage>\n\n<passage id=1>\nComparative study on the activity, pH optimum and thermal stability of some glycosidases and acid phosphatase from pig and mule leukocytes. 1. alpha-D-mannosidase, beta-D-galactosidase, alpha-L-fucosidase, beta-N-acetylgalactosaminidase, alpha-D-glucosidase and acid phosphatase activities were studied in circulating blood leukocytes from Sus scropha var. domestica L. (pig) and Equus asinus x caballus (mule) by spectrophotometric procedures using p-nitrophenyl derivatives as substrates and three different buffer solutions. 2. The highest specific activity corresponds to acid phosphatase. The sp\n</passage>\n\n<passage id=2>\nsurface-imaging technique, is, on the other hand, well suited for this task. This was recognized several decades ago by Leighton, who also constructed a microtome for cutting sections inside the microscope chamber. Imaging the block face removes not only the need to deal manually with ribbons of fragile sections but also the difficulty of aligning the images of sections, which are often distorted. The prevalent contrast mode in the SEM is the detection of so-called secondary electrons, which are low-energy electrons that ar",
+      "answerable": false,
+      "outputs": {
+        "base": "The most important of the questions asked in the present paper are the following: 1. What is the activity of the enzyme against double-stranded RNA of the whale, rat and cow? 2. What is the activity of the enzyme against double-stranded RNA of the whale, rat and cow? 3. What is the activity against double-stranded RNA of the whale, rat and cow? 4. What is the activity against double-stranded RNA of the whale",
+        "sft": "The provided context does not contain enough information to answer this question.",
+        "dpo": "The provided context does not contain enough information to answer this question.",
+        "dpo_bold": "The provided context does not contain enough information to answer this question.",
+        "grpo": "The provided context does not contain enough information to answer this question.",
+        "grpo_bold": "The study was based on the Sus scropha var. domestica L. (pig) and Equus asinus x caballus (mule) cells.",
+        "rlaif": "The provided context does not contain enough information to answer this question.",
+        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
+        "raft": "The provided context does not contain enough information to answer this question."
+      }
+    }
+  ]
+}

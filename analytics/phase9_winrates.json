@@ -1,0 +1,152 @@
+{
+  "base_vs_sft": {
+    "n": 60,
+    "wins": 0,
+    "ties": 12,
+    "losses": 48,
+    "swapped_disagree": 7,
+    "win_rate": 0.1,
+    "ci95_half_width": 0.051,
+    "significant_vs_50": true,
+    "answerable": {
+      "n": 30,
+      "wins": 0,
+      "ties": 12,
+      "losses": 18,
+      "swapped_disagree": 7,
+      "win_rate": 0.2,
+      "ci95_half_width": 0.0892,
+      "significant_vs_50": true
+    },
+    "unanswerable": {
+      "n": 30,
+      "wins": 0,
+      "ties": 0,
+      "losses": 30,
+      "swapped_disagree": 0,
+      "win_rate": 0.0,
+      "ci95_half_width": 0.0,
+      "significant_vs_50": true
+    }
+  },
+  "dpo_vs_sft": {
+    "n": 60,
+    "wins": 1,
+    "ties": 58,
+    "losses": 1,
+    "swapped_disagree": 1,
+    "win_rate": 0.5,
+    "ci95_half_width": 0.0233,
+    "significant_vs_50": false,
+    "answerable": {
+      "n": 30,
+      "wins": 1,
+      "ties": 28,
+      "losses": 1,
+      "swapped_disagree": 1,
+      "win_rate": 0.5,
+      "ci95_half_width": 0.047,
+      "significant_vs_50": false
+    },
+    "unanswerable": {
+      "n": 30,
+      "wins": 0,
+      "ties": 30,
+      "losses": 0,
+      "swapped_disagree": 0,
+      "win_rate": 0.5,
+      "ci95_half_width": 0.0,
+      "significant_vs_50": false
+    }
+  },
+  "grpo_vs_sft": {
+    "n": 60,
+    "wins": 1,
+    "ties": 59,
+    "losses": 0,
+    "swapped_disagree": 0,
+    "win_rate": 0.5083,
+    "ci95_half_width": 0.0163,
+    "significant_vs_50": false,
+    "answerable": {
+      "n": 30,
+      "wins": 1,
+      "ties": 29,
+      "losses": 0,
+      "swapped_disagree": 0,
+      "win_rate": 0.5167,
+      "ci95_half_width": 0.0327,
+      "significant_vs_50": false
+    },
+    "unanswerable": {
+      "n": 30,
+      "wins": 0,
+      "ties": 30,
+      "losses": 0,
+      "swapped_disagree": 0,
+      "win_rate": 0.5,
+      "ci95_half_width": 0.0,
+      "significant_vs_50": false
+    }
+  },
+  "rlaif_vs_sft": {
+    "n": 60,
+    "wins": 4,
+    "ties": 55,
+    "losses": 1,
+    "swapped_disagree": 0,
+    "win_rate": 0.525,
+    "ci95_half_width": 0.0363,
+    "significant_vs_50": false,
+    "answerable": {
+      "n": 30,
+      "wins": 4,
+      "ties": 25,
+      "losses": 1,
+      "swapped_disagree": 0,
+      "win_rate": 0.55,
+      "ci95_half_width": 0.072,
+      "significant_vs_50": false
+    },
+    "unanswerable": {
+      "n": 30,
+      "wins": 0,
+      "ties": 30,
+      "losses": 0,
+      "swapped_disagree": 0,
+      "win_rate": 0.5,
+      "ci95_half_width": 0.0,
+      "significant_vs_50": false
+    }
+  },
+  "raft_vs_sft": {
+    "n": 60,
+    "wins": 4,
+    "ties": 54,
+    "losses": 2,
+    "swapped_disagree": 3,
+    "win_rate": 0.5167,
+    "ci95_half_width": 0.0401,
+    "significant_vs_50": false,
+    "answerable": {
+      "n": 30,
+      "wins": 4,
+      "ties": 24,
+      "losses": 2,
+      "swapped_disagree": 3,
+      "win_rate": 0.5333,
+      "ci95_half_width": 0.0805,
+      "significant_vs_50": false
+    },
+    "unanswerable": {
+      "n": 30,
+      "wins": 0,
+      "ties": 30,
+      "losses": 0,
+      "swapped_disagree": 0,
+      "win_rate": 0.5,
+      "ci95_half_width": 0.0,
+      "significant_vs_50": false
+    }
+  }
+}

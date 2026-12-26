@@ -1,0 +1,6 @@
+{
+  "records": 11627,
+  "train_count": 11045,
+  "val_count": 582,
+  "no_golden_pct": 18.94
+}

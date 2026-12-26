@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "pubmed-articles": {
+      "shards": 10,
+      "streamed": 123391,
+      "kept": 116341,
+      "raw_chars": 3705570183,
+      "clean_chars": 3200184784,
+      "boilerplate_lines": 4,
+      "est_tokens": 800046192,
+      "reasons": {
+        "kept": 116341,
+        "too_short": 7050
+      },
+      "elapsed_sec": 1855.3
+    },
+    "pubmed-abstracts": {
+      "shards": 10,
+      "streamed": 2209839,
+      "kept": 2181664,
+      "raw_chars": 2459100889,
+      "clean_chars": 2451893021,
+      "boilerplate_lines": 0,
+      "est_tokens": 612973252,
+      "reasons": {
+        "kept": 2181664,
+        "too_short": 28172,
+        "repetitive": 3
+      },
+      "elapsed_sec": 1863.9
+    },
+    "med-textbooks": {
+      "shards": 1,
+      "streamed": 125847,
+      "kept": 119316,
+      "raw_chars": 100230776,
+      "clean_chars": 98412399,
+      "boilerplate_lines": 0,
+      "est_tokens": 24603099,
+      "reasons": {
+        "kept": 119316,
+        "too_short": 6045,
+        "repetitive": 481,
+        "non_english": 5
+      },
+      "elapsed_sec": 60.9
+    },
+    "fineweb-edu": {
+      "shards": 4,
+      "streamed": 341648,
+      "kept": 340993,
+      "raw_chars": 1630048805,
+      "clean_chars": 1600032485,
+      "boilerplate_lines": 2034,
+      "est_tokens": 400008120,
+      "reasons": {
+        "kept": 340993,
+        "too_short": 651,
+        "non_english": 4
+      },
+      "elapsed_sec": 1022.4
+    }
+  },
+  "total_est_tokens": 1837630663
+}

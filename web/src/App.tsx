@@ -1,0 +1,150 @@
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { ArchitectureView } from "./components/ArchitectureView";
+import { DataView } from "./components/DataView";
+import { OverviewView } from "./components/OverviewView";
+import { PlaygroundView } from "./components/PlaygroundView";
+import { TrainingView } from "./components/TrainingView";
+import type { SlmData, ViewKey } from "./types";
+
+const NAV_ITEMS: Array<{ key: ViewKey; label: string }> = [
+  { key: "overview", label: "Overview" },
+  { key: "playground", label: "Playground" },
+  { key: "data", label: "Data" },
+  { key: "training", label: "Training" },
+  { key: "architecture", label: "Architecture" },
+];
+
+export default function App() {
+  const [view, setView] = useState<ViewKey>("overview");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [data, setData] = useState<SlmData | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const syncHash = () => {
+      const h = window.location.hash.replace("#", "") as ViewKey;
+      if (NAV_ITEMS.some((n) => n.key === h)) setView(h);
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  useEffect(() => {
+    fetch("/data/slm_data.json")
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((json: SlmData) => setData(json))
+      .catch((e) => setError(`Could not load metrics bundle: ${String(e)}`));
+  }, []);
+
+  const navigate = (next: ViewKey) => {
+    setView(next);
+    setMenuOpen(false);
+    window.location.hash = next;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <>
+      <header className="topbar">
+        <div className="shell topbar-inner">
+          <a
+            href="#overview"
+            className="wordmark"
+            aria-label="SLM-125M-Bio home"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("overview");
+            }}
+          >
+            <svg className="wordmark-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20V7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M12 13C7.5 13 5 9.8 5 5.5C9.2 5.5 12 8.2 12 13Z" fill="var(--tint-moss)" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M12 10.5C16.2 10.5 19 7.8 19 4C15.2 4 12 6.5 12 10.5Z" fill="var(--tint-moss)" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+            SLM-125M-Bio
+          </a>
+
+          <nav className={`nav-links${menuOpen ? " is-open" : ""}`} aria-label="Primary navigation">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className="nav-btn"
+                aria-current={view === item.key ? "page" : undefined}
+                onClick={() => navigate(item.key)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="nav-ext">
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-sft" target="_blank" rel="noreferrer">
+              Hugging Face
+            </a>
+          </div>
+
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </header>
+
+      <main>
+        {error && (
+          <section className="section section--open">
+            <div className="shell">
+              <p>{error}</p>
+            </div>
+          </section>
+        )}
+
+        {!data && !error && (
+          <section className="section section--open">
+            <div className="shell">
+              <p>Loading measured analytics bundle...</p>
+            </div>
+          </section>
+        )}
+
+        {data && view === "overview" && <OverviewView data={data} onNavigate={navigate} />}
+        {data && view === "playground" && <PlaygroundView data={data} />}
+        {data && view === "data" && <DataView data={data} />}
+        {data && view === "training" && <TrainingView data={data} />}
+        {data && view === "architecture" && <ArchitectureView data={data} />}
+      </main>
+
+      <footer className="footer">
+        <div className="shell footer-grid">
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-xs)" }}>
+            <span style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem", fontWeight: 600, color: "var(--color-ink)" }}>
+              SLM-125M-Bio
+            </span>
+            <p className="disclaimer-note">
+              Built 100% from scratch for research and engineering study. Not medical advice.
+            </p>
+          </div>
+          <div className="footer-links">
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-base" target="_blank" rel="noreferrer">Base</a>
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-sft" target="_blank" rel="noreferrer">SFT</a>
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-dpo" target="_blank" rel="noreferrer">DPO</a>
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-grpo" target="_blank" rel="noreferrer">GRPO</a>
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-rlaif" target="_blank" rel="noreferrer">RLAIF</a>
+            <a href="https://huggingface.co/Sunny8804/slm-125m-bio-raft" target="_blank" rel="noreferrer">RAFT</a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}

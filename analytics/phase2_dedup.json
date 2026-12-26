@@ -1,0 +1,72 @@
+{
+  "sources": {
+    "pubmed-articles": {
+      "kept": 116268,
+      "clean_chars": 3198423248,
+      "est_tokens": 799605807,
+      "reasons": {
+        "near_dup": 10,
+        "exact_dup": 0,
+        "contaminated": 63,
+        "kept": 116268
+      }
+    },
+    "pubmed-abstracts": {
+      "kept": 2180567,
+      "clean_chars": 2450752352,
+      "est_tokens": 612688083,
+      "reasons": {
+        "near_dup": 1090,
+        "exact_dup": 0,
+        "contaminated": 7,
+        "kept": 2180567
+      }
+    },
+    "med-textbooks": {
+      "kept": 119184,
+      "clean_chars": 98299861,
+      "est_tokens": 24574965,
+      "reasons": {
+        "near_dup": 0,
+        "exact_dup": 29,
+        "contaminated": 103,
+        "kept": 119184
+      }
+    },
+    "fineweb-edu": {
+      "kept": 340942,
+      "clean_chars": 1599765638,
+      "est_tokens": 399941408,
+      "reasons": {
+        "near_dup": 0,
+        "exact_dup": 51,
+        "contaminated": 0,
+        "kept": 340942
+      }
+    }
+  },
+  "total_est_tokens": 1836810263,
+  "lsh": {
+    "indexed": 2298005,
+    "near_dups": 1100
+  },
+  "eval_holdout": [
+    [
+      "qiaojin/PubMedQA",
+      "pqa_labeled",
+      "train"
+    ],
+    [
+      "openlifescienceai/medmcqa",
+      "default",
+      "validation"
+    ],
+    [
+      "openlifescienceai/medmcqa",
+      "default",
+      "test"
+    ]
+  ],
+  "decontam_ngram": 13,
+  "eval_ngrams_loaded": 637381
+}

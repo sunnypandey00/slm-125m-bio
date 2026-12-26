@@ -1,0 +1,196 @@
+{
+  "seq_len": 1024,
+  "dtype": "uint16",
+  "train_windows": 1591829,
+  "val_windows": 16088,
+  "train_tokens": 1630032896,
+  "val_tokens": 16474112,
+  "by_source": {
+    "fineweb-edu": {
+      "docs": 0,
+      "train_tokens": 375967744,
+      "val_tokens": 3801088,
+      "share_pct": 23.07
+    },
+    "med-textbooks": {
+      "docs": 0,
+      "train_tokens": 22352896,
+      "val_tokens": 227328,
+      "share_pct": 1.37
+    },
+    "pubmed-abstracts": {
+      "docs": 0,
+      "train_tokens": 508653568,
+      "val_tokens": 5140480,
+      "share_pct": 31.21
+    },
+    "pubmed-articles": {
+      "docs": 0,
+      "train_tokens": 723058688,
+      "val_tokens": 7305216,
+      "share_pct": 44.36
+    }
+  },
+  "shards": [
+    {
+      "source": "fineweb-edu",
+      "shard": 0,
+      "train_windows": 91121,
+      "val_windows": 921,
+      "train_tokens": 93307904,
+      "val_tokens": 943104,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "fineweb-edu",
+      "shard": 1,
+      "train_windows": 92572,
+      "val_windows": 936,
+      "train_tokens": 94793728,
+      "val_tokens": 958464,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "fineweb-edu",
+      "shard": 2,
+      "train_windows": 92183,
+      "val_windows": 932,
+      "train_tokens": 94395392,
+      "val_tokens": 954368,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "fineweb-edu",
+      "shard": 3,
+      "train_windows": 91280,
+      "val_windows": 923,
+      "train_tokens": 93470720,
+      "val_tokens": 945152,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "med-textbooks",
+      "shard": 0,
+      "train_windows": 10919,
+      "val_windows": 111,
+      "train_tokens": 11181056,
+      "val_tokens": 113664,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "med-textbooks",
+      "shard": 1,
+      "train_windows": 10910,
+      "val_windows": 111,
+      "train_tokens": 11171840,
+      "val_tokens": 113664,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-abstracts",
+      "shard": 0,
+      "train_windows": 82870,
+      "val_windows": 838,
+      "train_tokens": 84858880,
+      "val_tokens": 858112,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-abstracts",
+      "shard": 1,
+      "train_windows": 82753,
+      "val_windows": 836,
+      "train_tokens": 84739072,
+      "val_tokens": 856064,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-abstracts",
+      "shard": 2,
+      "train_windows": 82785,
+      "val_windows": 837,
+      "train_tokens": 84771840,
+      "val_tokens": 857088,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-abstracts",
+      "shard": 3,
+      "train_windows": 82822,
+      "val_windows": 837,
+      "train_tokens": 84809728,
+      "val_tokens": 857088,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-abstracts",
+      "shard": 4,
+      "train_windows": 82747,
+      "val_windows": 836,
+      "train_tokens": 84732928,
+      "val_tokens": 856064,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-abstracts",
+      "shard": 5,
+      "train_windows": 82755,
+      "val_windows": 836,
+      "train_tokens": 84741120,
+      "val_tokens": 856064,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-articles",
+      "shard": 0,
+      "train_windows": 177022,
+      "val_windows": 1789,
+      "train_tokens": 181270528,
+      "val_tokens": 1831936,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-articles",
+      "shard": 1,
+      "train_windows": 175426,
+      "val_windows": 1772,
+      "train_tokens": 179636224,
+      "val_tokens": 1814528,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-articles",
+      "shard": 2,
+      "train_windows": 177010,
+      "val_windows": 1788,
+      "train_tokens": 181258240,
+      "val_tokens": 1830912,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    },
+    {
+      "source": "pubmed-articles",
+      "shard": 3,
+      "train_windows": 176654,
+      "val_windows": 1785,
+      "train_tokens": 180893696,
+      "val_tokens": 1827840,
+      "tr_bytes_rem": 0,
+      "va_bytes_rem": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "pubmed-articles": {
+    "streamed": 10,
+    "kept": 10,
+    "reasons": {
+      "kept": 10
+    }
+  },
+  "pubmed-abstracts": {
+    "streamed": 10,
+    "kept": 10,
+    "reasons": {
+      "kept": 10
+    }
+  },
+  "med-textbooks": {
+    "streamed": 10,
+    "kept": 10,
+    "reasons": {
+      "kept": 10
+    }
+  },
+  "fineweb-edu": {
+    "streamed": 10,
+    "kept": 10,
+    "reasons": {
+      "kept": 10
+    }
+  }
+}

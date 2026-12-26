@@ -1,0 +1,53 @@
+{
+  "vocab_size": 16384,
+  "special_tokens": [
+    "<|bos|>",
+    "<|eos|>",
+    "<|pad|>",
+    "<|unk|>",
+    "<|user|>",
+    "<|assistant|>",
+    "<|system|>"
+  ],
+  "elapsed_sec": 204.0,
+  "benchmarks": [
+    {
+      "text": "Intravenous ceftriaxone 2 g once daily is recommended for bacterial meningitis.",
+      "chars": 79,
+      "bio_tokens": 18,
+      "bio_chars_per_tok": 4.39,
+      "gpt2_tokens": 21,
+      "gpt2_chars_per_tok": 3.76,
+      "roundtrip_exact": true
+    },
+    {
+      "text": "Randomized double-blind placebo-controlled trial showed HbA1c reduction of 1.4% (p < 0.001).",
+      "chars": 92,
+      "bio_tokens": 28,
+      "bio_chars_per_tok": 3.29,
+      "gpt2_tokens": 28,
+      "gpt2_chars_per_tok": 3.29,
+      "roundtrip_exact": true
+    },
+    {
+      "text": "Histopathology demonstrated adenocarcinoma with lymphovascular invasion and positive margins.",
+      "chars": 93,
+      "bio_tokens": 13,
+      "bio_chars_per_tok": 7.15,
+      "gpt2_tokens": 19,
+      "gpt2_chars_per_tok": 4.89,
+      "roundtrip_exact": true
+    },
+    {
+      "text": "The patient presented with acute dyspnea, elevated troponin I, and bilateral pleural effusions.",
+      "chars": 95,
+      "bio_tokens": 20,
+      "bio_chars_per_tok": 4.75,
+      "gpt2_tokens": 22,
+      "gpt2_chars_per_tok": 4.32,
+      "roundtrip_exact": true
+    }
+  ],
+  "avg_bio_cpt": 4.89,
+  "avg_gpt2_cpt": 4.06
+}

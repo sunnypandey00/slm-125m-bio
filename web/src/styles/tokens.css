@@ -1,0 +1,68 @@
+:root {
+  /* Palette tokens */
+  --color-paper: oklch(95.8% 0.024 90);
+  --color-paper-2: oklch(92.6% 0.030 90);
+  --color-paper-3: oklch(89.0% 0.034 90);
+  --color-ink: oklch(23.0% 0.050 152);
+  --color-ink-2: oklch(33.0% 0.048 150);
+  --color-muted: oklch(46.0% 0.034 142);
+  --color-rule: oklch(83.0% 0.024 112);
+  --color-rule-2: oklch(68.0% 0.042 138);
+  --color-accent: oklch(46.0% 0.135 142);
+  --color-accent-dark: oklch(38.0% 0.120 142);
+  --color-accent-2: oklch(86.0% 0.075 128);
+  --color-accent-ink: oklch(97.0% 0.015 95);
+  --color-focus: oklch(46.0% 0.135 142);
+  --color-clay: oklch(54.0% 0.140 46);
+  --tint-moss: oklch(46.0% 0.135 142 / 0.11);
+  --tint-clay: oklch(54.0% 0.140 46 / 0.10);
+  --chart-1: oklch(46.0% 0.135 142);
+  --chart-2: oklch(59.0% 0.115 142);
+  --chart-3: oklch(72.0% 0.085 138);
+  --chart-ref: oklch(58.0% 0.032 132);
+
+  /* Typography tokens */
+  --font-display: "Vollkorn", ui-serif, Georgia, serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Newsreader", ui-serif, Georgia, serif;
+  --display-weight: 600;
+  --tracking-display: -0.015em;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-title: clamp(1.35rem, 2vw, 1.75rem);
+  --text-section: clamp(2.15rem, 3.6vw, 3.1rem);
+  --text-display: clamp(2.9rem, 5.2vw, 4.75rem);
+
+  /* Spacing tokens */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 136px;
+
+  /* Geometry tokens */
+  --radius-card: 4px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --container-max: 1400px;
+  --nav-height: 68px;
+
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 520ms;
+
+  /* Layer tokens */
+  --z-base: 1;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-modal: 400;
+}

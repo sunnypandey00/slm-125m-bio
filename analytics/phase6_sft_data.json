@@ -1,0 +1,18 @@
+{
+  "raw_pairs": 13198,
+  "drops": {
+    "format": 5,
+    "faithfulness": 337,
+    "exact_dup": 5,
+    "contaminated": 0,
+    "refusal_cap": 1224
+  },
+  "clean_records": 11627,
+  "answerable": 10465,
+  "refusals": 1162,
+  "refusal_share_pct": 9.99,
+  "train_count": 11045,
+  "val_count": 582,
+  "avg_tokens_per_record": 360.9,
+  "learned_token_pct": 6.01
+}

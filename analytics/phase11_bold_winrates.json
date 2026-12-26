@@ -1,0 +1,98 @@
+{
+  "single_grpo_bold_vs_sft": {
+    "n": 60,
+    "wins": 5,
+    "ties": 54,
+    "losses": 1,
+    "swapped_disagree": 5,
+    "win_rate": 0.5333,
+    "ci95_half_width": 0.0394,
+    "significant_vs_50": false,
+    "answerable": {
+      "n": 30,
+      "wins": 5,
+      "ties": 24,
+      "losses": 1,
+      "swapped_disagree": 5,
+      "win_rate": 0.5667,
+      "ci95_half_width": 0.0777,
+      "significant_vs_50": false
+    },
+    "unanswerable": {
+      "n": 30,
+      "wins": 0,
+      "ties": 30,
+      "losses": 0,
+      "swapped_disagree": 0,
+      "win_rate": 0.5,
+      "ci95_half_width": 0.0,
+      "significant_vs_50": false
+    }
+  },
+  "multidoc_raft_vs_sft": {
+    "n": 60,
+    "wins": 20,
+    "ties": 40,
+    "losses": 0,
+    "swapped_disagree": 3,
+    "win_rate": 0.6667,
+    "ci95_half_width": 0.0601,
+    "significant_vs_50": true,
+    "answerable": {
+      "n": 30,
+      "wins": 8,
+      "ties": 22,
+      "losses": 0,
+      "swapped_disagree": 3,
+      "win_rate": 0.6333,
+      "ci95_half_width": 0.0805,
+      "significant_vs_50": true
+    },
+    "unanswerable": {
+      "n": 30,
+      "wins": 12,
+      "ties": 18,
+      "losses": 0,
+      "swapped_disagree": 0,
+      "win_rate": 0.7,
+      "ci95_half_width": 0.0892,
+      "significant_vs_50": true
+    }
+  },
+  "multidoc_grpo_bold_vs_sft": {
+    "n": 60,
+    "wins": 6,
+    "ties": 51,
+    "losses": 3,
+    "swapped_disagree": 3,
+    "win_rate": 0.525,
+    "ci95_half_width": 0.049,
+    "significant_vs_50": false,
+    "answerable": {
+      "n": 30,
+      "wins": 5,
+      "ties": 24,
+      "losses": 1,
+      "swapped_disagree": 1,
+      "win_rate": 0.5667,
+      "ci95_half_width": 0.0777,
+      "significant_vs_50": false
+    },
+    "unanswerable": {
+      "n": 30,
+      "wins": 1,
+      "ties": 27,
+      "losses": 2,
+      "swapped_disagree": 2,
+      "win_rate": 0.4833,
+      "ci95_half_width": 0.0572,
+      "significant_vs_50": false
+    }
+  },
+  "collapse_samples": {
+    "dpo_bold_answerable_0": "The provided context does not contain enough information to answer this question.",
+    "rlaif_bold_answerable_0": "The provided context does not contain enough information to answer this question.",
+    "sft_answerable_0": "The study examined the global transcriptional response of fibroblasts to serum.",
+    "grpo_bold_answerable_0": "They were cultured asynchronously in 10% FBS."
+  }
+}

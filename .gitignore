@@ -1,0 +1,11 @@
+.env.local
+__pycache__/
+*.pyc
+*.pt
+*.safetensors
+*.bin
+.venv/
+modal_profile/
+web/node_modules/
+web/dist/
+post_data/

@@ -1,0 +1,83 @@
+{
+  "metrics": {
+    "base": {
+      "val_loss": 3.1702,
+      "val_ppl": 23.813,
+      "numeric_grounding_pct": 72.29,
+      "numeric_n": 16,
+      "refusal_precision": 0.0,
+      "refusal_recall": 0.0,
+      "refusal_f1": 0.0,
+      "avg_output_tokens": 107.8,
+      "kv_cache_tok_s": 205.9,
+      "no_cache_tok_s": 205.1,
+      "kv_speedup_x": 1.0
+    },
+    "sft": {
+      "val_loss": 3.3648,
+      "val_ppl": 28.929,
+      "numeric_grounding_pct": 97.69,
+      "numeric_n": 36,
+      "refusal_precision": 0.931,
+      "refusal_recall": 0.9,
+      "refusal_f1": 0.915,
+      "avg_output_tokens": 15.0,
+      "kv_cache_tok_s": 208.6,
+      "no_cache_tok_s": 209.7,
+      "kv_speedup_x": 0.99
+    },
+    "dpo": {
+      "val_loss": 3.3649,
+      "val_ppl": 28.93,
+      "numeric_grounding_pct": 97.69,
+      "numeric_n": 36,
+      "refusal_precision": 0.9,
+      "refusal_recall": 0.9,
+      "refusal_f1": 0.9,
+      "avg_output_tokens": 15.0,
+      "kv_cache_tok_s": 209.2,
+      "no_cache_tok_s": 209.4,
+      "kv_speedup_x": 1.0
+    },
+    "grpo": {
+      "val_loss": 3.3644,
+      "val_ppl": 28.915,
+      "numeric_grounding_pct": 96.08,
+      "numeric_n": 34,
+      "refusal_precision": 0.923,
+      "refusal_recall": 0.9,
+      "refusal_f1": 0.911,
+      "avg_output_tokens": 15.4,
+      "kv_cache_tok_s": 192.4,
+      "no_cache_tok_s": 194.0,
+      "kv_speedup_x": 0.99
+    },
+    "rlaif": {
+      "val_loss": 3.3647,
+      "val_ppl": 28.925,
+      "numeric_grounding_pct": 97.47,
+      "numeric_n": 33,
+      "refusal_precision": 0.878,
+      "refusal_recall": 0.9,
+      "refusal_f1": 0.889,
+      "avg_output_tokens": 15.2,
+      "kv_cache_tok_s": 191.0,
+      "no_cache_tok_s": 192.6,
+      "kv_speedup_x": 0.99
+    },
+    "raft": {
+      "val_loss": 3.3457,
+      "val_ppl": 28.379,
+      "numeric_grounding_pct": 93.14,
+      "numeric_n": 34,
+      "refusal_precision": 0.841,
+      "refusal_recall": 0.925,
+      "refusal_f1": 0.881,
+      "avg_output_tokens": 15.1,
+      "kv_cache_tok_s": 189.5,
+      "no_cache_tok_s": 192.6,
+      "kv_speedup_x": 0.98
+    }
+  },
+  "eval_n": 240
+}
