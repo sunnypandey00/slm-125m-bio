@@ -116,11 +116,23 @@ export function PipelineSvg() {
           );
         })}
 
-        {/* Small decorative sprig */}
-        <g transform="translate(492, 270)" aria-hidden="true" className="botanical-drift">
-          <path d="M 28 56 C 28 32, 30 16, 46 6" fill="none" stroke="var(--color-accent)" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M 30 38 C 14 34, 8 20, 22 18 C 28 18, 30 28, 30 38 Z" fill="var(--tint-moss)" stroke="var(--color-accent)" strokeWidth="1.1" />
-          <path d="M 34 24 C 48 22, 56 10, 44 6 C 38 4, 34 14, 34 24 Z" fill="var(--tint-moss)" stroke="var(--color-accent)" strokeWidth="1.1" />
+        {/* Causal attention mask glyph */}
+        <g transform="translate(492, 278)" aria-hidden="true" className="botanical-drift">
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3].map((c) => (
+              <rect
+                key={`${r}-${c}`}
+                x={c * 13}
+                y={r * 13}
+                width="10"
+                height="10"
+                rx="2"
+                fill={c <= r ? (c === r ? "var(--chart-1)" : "var(--tint-moss)") : "var(--color-paper)"}
+                stroke={c <= r ? "var(--chart-1)" : "var(--color-rule)"}
+                strokeWidth="1"
+              />
+            ))
+          )}
         </g>
       </svg>
 

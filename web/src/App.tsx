@@ -62,9 +62,14 @@ export default function App() {
             }}
           >
             <svg className="wordmark-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 20V7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              <path d="M12 13C7.5 13 5 9.8 5 5.5C9.2 5.5 12 8.2 12 13Z" fill="var(--tint-moss)" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M12 10.5C16.2 10.5 19 7.8 19 4C15.2 4 12 6.5 12 10.5Z" fill="var(--tint-moss)" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M5 7L12 5L19 12L12 19L5 17L12 12L5 7Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+              <path d="M5 7V17M12 5V19" stroke="currentColor" strokeWidth="1.2" opacity="0.55" />
+              <circle cx="5" cy="7" r="2.2" fill="var(--color-paper)" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="5" cy="17" r="2.2" fill="var(--color-paper)" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="12" cy="5" r="2.2" fill="var(--tint-moss)" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="12" cy="12" r="2.4" fill="var(--color-accent)" stroke="currentColor" strokeWidth="1.3" />
+              <circle cx="12" cy="19" r="2.2" fill="var(--tint-moss)" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="19" cy="12" r="2.3" fill="var(--color-paper)" stroke="currentColor" strokeWidth="1.5" />
             </svg>
             SLM-125M-Bio
           </a>
