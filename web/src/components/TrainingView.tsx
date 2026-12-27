@@ -1,13 +1,8 @@
-import { useState } from "react";
 import { PretrainChart } from "./PretrainChart";
 import { SparkCard } from "./SparkCard";
 import { ALL_MODELS, MODEL_META, type SlmData } from "../types";
 
 export function TrainingView({ data }: { data: SlmData }) {
-  const samples = data.pretrain.samples;
-  const [stepIdx, setStepIdx] = useState(Math.max(0, samples.length - 1));
-  const curSample = samples[stepIdx];
-
   const sftLosses = data.post.sft_train.curve.filter((c) => typeof c.loss === "number").map((c) => c.loss as number);
   const grpoRewards = data.post.grpo.curve.map((c) => c.reward);
   const rlaifScores = data.post.rlaif.ppo_curve.map((c) => c.rm_score);
@@ -30,36 +25,6 @@ export function TrainingView({ data }: { data: SlmData }) {
       </section>
 
       <section className="section section--moss">
-        <div className="shell">
-          <div className="section-head">
-            <h2>Qualitative evolution across pretraining</h2>
-            <p>Scrub from step 500 to step 6,218 to inspect the same three raw biomedical probe completions.</p>
-          </div>
-          <div className="field" style={{ maxWidth: "460px", marginBottom: "var(--space-lg)" }}>
-            <label htmlFor="evo-slider">
-              Checkpoint step {curSample?.step.toLocaleString()} (val PPL {curSample?.val_ppl})
-            </label>
-            <input
-              id="evo-slider"
-              type="range"
-              min={0}
-              max={Math.max(0, samples.length - 1)}
-              value={stepIdx}
-              onChange={(e) => setStepIdx(Number(e.target.value))}
-            />
-          </div>
-          <div className="output-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
-            {curSample?.samples.map((s, i) => (
-              <div className="output-well" style={{ background: "var(--color-paper)" }} key={i}>
-                <span style={{ fontSize: "var(--text-sm)", fontWeight: 500, color: "var(--color-muted)" }}>{s.prompt}</span>
-                <p style={{ fontSize: "var(--text-sm)", color: "var(--color-ink)", lineHeight: 1.55 }}>{s.completion}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
         <div className="shell">
           <div className="section-head">
             <h2>Five post-training methods on disjoint data</h2>
