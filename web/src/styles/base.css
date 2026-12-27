@@ -14,7 +14,7 @@ html, body {
   line-height: 1.58;
   letter-spacing: -0.004em;
   font-optical-sizing: auto;
-  font-variant-numeric: oldstyle-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   text-rendering: optimizeLegibility;
   scroll-padding-top: var(--nav-height);
   caret-color: var(--color-accent);
@@ -90,6 +90,7 @@ button, input, select, textarea {
 }
 
 table, .num {
+  font-family: var(--font-body);
   font-variant-numeric: lining-nums tabular-nums;
 }
 

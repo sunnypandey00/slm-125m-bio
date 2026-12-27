@@ -29,7 +29,7 @@ export function SparkCard({
     <figure className="specimen specimen--paper" style={{ margin: 0 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "var(--space-sm)", marginBottom: "var(--space-xs)" }}>
         <span style={{ fontWeight: 600, color: "var(--color-ink)" }}>{title}</span>
-        <span className="num" style={{ fontFamily: "var(--font-display)", fontSize: "1.55rem", fontWeight: 600, color: "var(--color-ink)" }}>
+        <span className="num" style={{ fontFamily: "var(--font-body)", fontSize: "1.3rem", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--color-ink)", fontVariantNumeric: "lining-nums tabular-nums" }}>
           {headline}
         </span>
       </div>

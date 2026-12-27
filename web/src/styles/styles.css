@@ -267,7 +267,7 @@
 
 /* Section rhythm */
 .section {
-  padding-block: var(--space-3xl);
+  padding-block: var(--space-2xl);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
@@ -341,13 +341,13 @@
 }
 
 .figure-num {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-size: clamp(3.5rem, 6.2vw, 5.4rem);
-  line-height: 0.92;
-  letter-spacing: -0.025em;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 4.1vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   color: var(--color-ink);
-  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .figure-label {
@@ -806,10 +806,11 @@
 }
 
 .findings-num {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-size: 1.75rem;
-  line-height: 1;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--color-accent-2);
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
