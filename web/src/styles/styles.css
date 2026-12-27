@@ -363,13 +363,14 @@
 /* Specimen SVG wells */
 .specimen {
   background: var(--color-paper-2);
-  border-radius: var(--radius-card);
+  border-radius: 6px;
   border: var(--rule-hair) solid var(--color-rule);
+  box-shadow: var(--shadow-soft);
   padding: var(--space-lg);
 }
 
 .specimen--paper {
-  background: var(--color-paper);
+  background: var(--color-paper-hi);
 }
 
 .specimen-caption {
@@ -454,8 +455,8 @@
   text-align: left;
   padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
   font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-muted);
+  font-weight: 600;
+  color: var(--color-ink-2);
   border-top: var(--rule-hair) solid var(--color-rule-2);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   white-space: nowrap;
@@ -470,7 +471,7 @@
 }
 
 .data-table tr:hover td {
-  background: color-mix(in oklab, var(--color-paper-2) 60%, transparent);
+  background: color-mix(in oklab, var(--color-paper-2) 72%, transparent);
 }
 
 .data-table .num-col {
@@ -521,12 +522,20 @@
 .field select,
 .field textarea {
   width: 100%;
-  border: var(--rule-hair) solid var(--color-muted);
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: 5px;
+  background: var(--color-paper-hi);
+  box-shadow: var(--shadow-soft);
   padding: var(--space-xs) var(--space-sm);
   font-size: var(--text-base);
   color: var(--color-ink);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--color-ink-2);
 }
 
 .field textarea {
@@ -555,9 +564,10 @@
 }
 
 .output-well {
-  background: var(--color-paper-2);
-  border-radius: var(--radius-card);
+  background: var(--color-paper-hi);
+  border-radius: 6px;
   border: var(--rule-hair) solid var(--color-rule);
+  box-shadow: var(--shadow-soft);
   padding: var(--space-lg);
   display: flex;
   flex-direction: column;
@@ -654,7 +664,8 @@
 
 .chat-msg--bot {
   align-self: flex-start;
-  background: var(--color-paper);
+  background: var(--color-paper-hi);
+  box-shadow: var(--shadow-soft);
 }
 
 .chat-meta {
@@ -695,12 +706,18 @@
 .chat-compose input {
   flex: 1 1 260px;
   min-height: 46px;
-  border: var(--rule-hair) solid var(--color-muted);
+  border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-pill);
-  background: var(--color-paper);
+  background: var(--color-paper-hi);
+  box-shadow: var(--shadow-soft);
   padding: var(--space-xs) var(--space-md);
   font-size: var(--text-base);
   color: var(--color-ink);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.chat-compose input:hover {
+  border-color: var(--color-ink-2);
 }
 
 .all-grid-wrap {

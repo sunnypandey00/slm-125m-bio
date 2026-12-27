@@ -11,12 +11,19 @@ html, body {
   color: var(--color-ink-2);
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.55;
+  line-height: 1.58;
+  letter-spacing: -0.004em;
+  font-optical-sizing: auto;
   font-variant-numeric: oldstyle-nums;
   text-rendering: optimizeLegibility;
   scroll-padding-top: var(--nav-height);
   caret-color: var(--color-accent);
   scrollbar-color: var(--color-rule-2) var(--color-paper);
+}
+
+svg {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
 }
 
 ::selection {
@@ -79,7 +86,7 @@ button, input, select, textarea {
 
 :focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 table, .num {

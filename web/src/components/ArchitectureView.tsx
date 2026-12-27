@@ -30,7 +30,7 @@ export function ArchitectureView({ data }: { data: SlmData }) {
                 const w = Math.max(3, (c.usd / maxCost) * 440);
                 return (
                   <g key={c.stage}>
-                    <text x="208" y={y + 13} textAnchor="end" fill="var(--color-ink)" fontSize="13" fontFamily="var(--font-body)">
+                    <text x="208" y={y + 14} textAnchor="end" fill="var(--color-ink)" fontSize="13.5" fontFamily="var(--font-body)">
                       {c.stage}
                     </text>
                     <rect
@@ -38,11 +38,11 @@ export function ArchitectureView({ data }: { data: SlmData }) {
                       x="220"
                       y={y + 2}
                       width={w}
-                      height="14"
+                      height="15"
                       rx="2"
                       fill={c.kind === "pretrain" ? "var(--chart-1)" : c.kind === "post" ? "var(--chart-2)" : "var(--chart-ref)"}
                     />
-                    <text x={228 + w} y={y + 13} fill="var(--color-ink)" fontSize="12" fontFamily="var(--font-body)" style={{ fontVariantNumeric: "lining-nums tabular-nums" }}>
+                    <text x={228 + w} y={y + 14} fill="var(--color-ink)" fontSize="13" fontWeight="500" fontFamily="var(--font-body)" style={{ fontVariantNumeric: "lining-nums tabular-nums" }}>
                       ${c.usd.toFixed(2)}
                     </text>
                   </g>
