@@ -7,13 +7,22 @@ import { PlaygroundView } from "./components/PlaygroundView";
 import { TrainingView } from "./components/TrainingView";
 import type { SlmData, ViewKey } from "./types";
 
-const NAV_ITEMS: Array<{ key: ViewKey; label: string }> = [
-  { key: "overview", label: "Overview" },
-  { key: "playground", label: "Playground" },
-  { key: "data", label: "Data" },
-  { key: "training", label: "Training" },
-  { key: "architecture", label: "Architecture" },
+const NAV_ITEMS: Array<{ key: ViewKey; label: string; path: string; title: string }> = [
+  { key: "overview", label: "Overview", path: "/", title: "SLM-125M-Bio" },
+  { key: "playground", label: "Playground", path: "/playground", title: "Playground - SLM-125M-Bio" },
+  { key: "data", label: "Data", path: "/data", title: "Data - SLM-125M-Bio" },
+  { key: "training", label: "Training", path: "/training", title: "Training - SLM-125M-Bio" },
+  { key: "architecture", label: "Architecture", path: "/architecture", title: "Architecture - SLM-125M-Bio" },
 ];
+
+function resolveViewFromUrl(): ViewKey {
+  const cleanPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  const byPath = NAV_ITEMS.find((n) => n.path === cleanPath);
+  if (byPath) return byPath.key;
+  const legacyHash = window.location.hash.replace("#", "") as ViewKey;
+  const byHash = NAV_ITEMS.find((n) => n.key === legacyHash);
+  return byHash ? byHash.key : "overview";
+}
 
 export default function App() {
   const [view, setView] = useState<ViewKey>("overview");
@@ -22,13 +31,19 @@ export default function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const syncHash = () => {
-      const h = window.location.hash.replace("#", "") as ViewKey;
-      if (NAV_ITEMS.some((n) => n.key === h)) setView(h);
+    const syncRoute = () => {
+      const next = resolveViewFromUrl();
+      setView(next);
+      const meta = NAV_ITEMS.find((n) => n.key === next);
+      if (meta) document.title = meta.title;
+      if (window.location.hash) {
+        const targetPath = meta?.path ?? "/";
+        window.history.replaceState({}, "", targetPath);
+      }
     };
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
+    syncRoute();
+    window.addEventListener("popstate", syncRoute);
+    return () => window.removeEventListener("popstate", syncRoute);
   }, []);
 
   useEffect(() => {
@@ -42,9 +57,13 @@ export default function App() {
   }, []);
 
   const navigate = (next: ViewKey) => {
+    const meta = NAV_ITEMS.find((n) => n.key === next) ?? NAV_ITEMS[0];
     setView(next);
     setMenuOpen(false);
-    window.location.hash = next;
+    document.title = meta.title;
+    if (window.location.pathname !== meta.path) {
+      window.history.pushState({}, "", meta.path);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -53,7 +72,7 @@ export default function App() {
       <header className="topbar">
         <div className="shell topbar-inner">
           <a
-            href="#overview"
+            href="/"
             className="wordmark"
             aria-label="SLM-125M-Bio home"
             onClick={(e) => {
