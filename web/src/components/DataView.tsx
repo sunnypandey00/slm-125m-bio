@@ -20,9 +20,9 @@ export function DataView({ data }: { data: SlmData }) {
   });
 
   const funnel = [
-    { label: "Streamed docs", val: 2800725, note: "25 parallel shards" },
+    { label: "Streamed documents", val: 2800725, note: "Raw public parquet streams" },
     { label: "After deterministic cleaning", val: 2758314, note: "2,034 boilerplate lines stripped" },
-    { label: "After LSH + exact dedup", val: 2757134, note: "1,100 near-dups removed in 12.2 s" },
+    { label: "After LSH and exact dedup", val: 2757134, note: "1,100 near-dups removed in 12.2 s" },
     { label: "After 13-gram decontam", val: 2756961, note: "173 benchmark overlaps stripped" },
   ];
 
@@ -76,7 +76,7 @@ export function DataView({ data }: { data: SlmData }) {
           <div>
             <div className="section-head">
               <h2>Hygiene funnel</h2>
-              <p>637,381 evaluation 13-grams loaded from PubMedQA and MedMCQA. Four post-training pools hash-split with zero doc overlap.</p>
+              <p>637,381 evaluation 13-grams loaded from PubMedQA and MedMCQA. Training and evaluation splits remain strictly disjoint.</p>
             </div>
             <div className="table-wrap">
               <table className="data-table">
@@ -106,6 +106,16 @@ export function DataView({ data }: { data: SlmData }) {
               <p>4.89 chars/token versus GPT-2 50K at 4.06 chars/token (+20.4% tighter compression, exact round-trip verified).</p>
             </div>
             <figure className="specimen specimen--paper" aria-label="Tokenizer compression comparison chart">
+              <div style={{ display: "flex", gap: "var(--space-lg)", fontSize: "var(--text-sm)", marginBottom: "var(--space-xs)" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--color-ink)", fontWeight: 500 }}>
+                  <span style={{ width: 10, height: 10, borderRadius: 2, background: "var(--chart-1)", display: "inline-block" }} aria-hidden="true" />
+                  Custom 16K BPE
+                </span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--color-muted)" }}>
+                  <span style={{ width: 10, height: 10, borderRadius: 2, background: "var(--chart-ref)", display: "inline-block" }} aria-hidden="true" />
+                  GPT-2 50K
+                </span>
+              </div>
               <svg viewBox="0 0 460 220" width="100%" role="img" aria-label="Our 16K BPE versus GPT-2 50K chars per token">
                 {bpeRows.map((b, i) => {
                   const y = 20 + i * 48;
@@ -126,7 +136,7 @@ export function DataView({ data }: { data: SlmData }) {
                 })}
               </svg>
               <figcaption className="specimen-caption">
-                Green bars show custom 16K BPE chars/token; neutral bars show GPT-2 50K. Highest gain occurs on histopathology (7.15 vs 4.89).
+                Chars per token across four clinical benchmarks (higher is tighter). Highest gain occurs on histopathology (7.15 vs 4.89).
               </figcaption>
             </figure>
           </div>

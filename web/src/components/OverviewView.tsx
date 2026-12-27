@@ -56,7 +56,7 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
       <section className="section section--moss">
         <div className="shell">
           <div className="section-head">
-            <h2>Six checkpoints scored on unseen biomedical passages</h2>
+            <h2>How each training stage performs on unseen passages</h2>
             <p>
               Compare how each stage performs on multi-document retrieval, factual grounding, and safe abstention.
             </p>

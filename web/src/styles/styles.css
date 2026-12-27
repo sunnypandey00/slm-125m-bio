@@ -190,12 +190,14 @@
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-accent-ink);
+  box-shadow: var(--shadow-soft);
 }
 
 .btn--primary:hover {
   background: var(--color-accent-dark);
   border-color: var(--color-accent-dark);
   color: var(--color-accent-ink);
+  transform: translateY(-1px);
 }
 
 .btn--leaf {
@@ -639,6 +641,7 @@
   min-height: 280px;
   max-height: 460px;
   overflow-y: auto;
+  scrollbar-width: thin;
   padding: var(--space-sm) var(--space-2xs);
 }
 

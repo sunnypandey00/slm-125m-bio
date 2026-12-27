@@ -72,7 +72,7 @@ export function ArchitectureSvg() {
                 <text x="16" y={y + 12} fill="var(--color-ink)" fontFamily="var(--font-body)" fontSize="14" fontWeight="500">
                   {b.label}
                 </text>
-                <rect x="16" y={y + 22} width="340" height="22" rx="3" fill="var(--color-paper)" stroke="var(--color-rule)" strokeWidth="1" />
+                <rect x="16" y={y + 22} width="340" height="22" rx="3" fill="var(--color-paper-hi)" stroke="var(--color-rule)" strokeWidth="1" />
                 <rect
                   className="svg-bar"
                   x="16"
@@ -119,7 +119,7 @@ export function ArchitectureSvg() {
         </figcaption>
       </figure>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-md)" }}>
+      <div key={current.id} className="animate-view" style={{ display: "flex", flexDirection: "column", gap: "var(--space-md)" }}>
         <h3>{current.label}</h3>
         <p>{current.detail}</p>
         <dl className="meta-list">
