@@ -128,9 +128,9 @@ export function DataView({ data }: { data: SlmData }) {
                         {names[i] ?? `Sample ${i + 1}`}
                       </text>
                       <rect className="svg-bar" x="128" y={y + 1} width={bioW} height="13" rx="2" fill="var(--chart-1)" />
-                      <text x={134 + bioW} y={y + 12} fill="var(--color-ink)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-body)">{b.bio_chars_per_tok}</text>
+                      <text x={134 + bioW} y={y + 12} fill="var(--color-ink)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-metric)">{b.bio_chars_per_tok}</text>
                       <rect className="svg-bar" x="128" y={y + 17} width={gptW} height="11" rx="2" fill="var(--chart-ref)" />
-                      <text x={134 + gptW} y={y + 27} fill="var(--color-muted)" fontSize="12" fontFamily="var(--font-body)">{b.gpt2_chars_per_tok}</text>
+                      <text x={134 + gptW} y={y + 27} fill="var(--color-muted)" fontSize="12" fontFamily="var(--font-metric)">{b.gpt2_chars_per_tok}</text>
                     </g>
                   );
                 })}

@@ -3,9 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1b3a29" />
+    <meta name="theme-color" content="#fbfaf5" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>SLM-125M-Bio</title>
+    <script>
+      (function () {
+        var saved = localStorage.getItem("slm-mode");
+        var mode = saved === "dark" || saved === "light" ? saved : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.mode = mode;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", mode === "dark" ? "#0e1013" : "#fbfaf5");
+      })();
+    </script>
     <meta
       name="description"
       content="A 125.8M biomedical Llama-style small language model trained from scratch with five post-training stages, real evaluation intervals, and live Hugging Face Space inference."
@@ -13,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@600&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@600&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>

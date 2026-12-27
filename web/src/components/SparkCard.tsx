@@ -29,7 +29,7 @@ export function SparkCard({
     <figure className="specimen specimen--paper" style={{ margin: 0 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "var(--space-sm)", marginBottom: "var(--space-xs)" }}>
         <span style={{ fontWeight: 600, color: "var(--color-ink)" }}>{title}</span>
-        <span className="num" style={{ fontFamily: "var(--font-body)", fontSize: "1.3rem", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--color-ink)", fontVariantNumeric: "lining-nums tabular-nums" }}>
+        <span className="num" style={{ fontFamily: "var(--font-metric)", fontSize: "1.25rem", fontWeight: "var(--metric-weight)", letterSpacing: "var(--metric-tracking)", color: "var(--color-ink)", fontVariantNumeric: "var(--font-num-style)" }}>
           {headline}
         </span>
       </div>
@@ -42,7 +42,7 @@ export function SparkCard({
         </defs>
         <path d={fillD} fill={`url(#${gradId})`} />
         <path className="svg-draw" pathLength={1} d={d} fill="none" stroke="var(--chart-1)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        {last && <circle cx={last.x} cy={last.y} r="3.5" fill="var(--color-paper-hi)" stroke="var(--chart-1)" strokeWidth="2" />}
+        {last && <circle cx={last.x} cy={last.y} r="3.5" fill="var(--color-well)" stroke="var(--chart-1)" strokeWidth="2" />}
       </svg>
       <figcaption className="specimen-caption">{note}</figcaption>
     </figure>

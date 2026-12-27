@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { ArchitectureView } from "./components/ArchitectureView";
 import { ComputeView } from "./components/ComputeView";
 import { DataView } from "./components/DataView";
@@ -26,11 +26,48 @@ function resolveViewFromUrl(): ViewKey {
   return byHash ? byHash.key : "overview";
 }
 
+type ThemeMode = "light" | "dark";
+
+function resolveInitialMode(): ThemeMode {
+  const attr = document.documentElement.dataset.mode;
+  if (attr === "dark" || attr === "light") return attr;
+  const saved = window.localStorage.getItem("slm-mode");
+  if (saved === "dark" || saved === "light") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyModeDom(mode: ThemeMode) {
+  document.documentElement.dataset.mode = mode;
+  window.localStorage.setItem("slm-mode", mode);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", mode === "dark" ? "#0e1013" : "#fbfaf5");
+}
+
 export default function App() {
   const [view, setView] = useState<ViewKey>("overview");
+  const [mode, setMode] = useState<ThemeMode>(() => resolveInitialMode());
   const [menuOpen, setMenuOpen] = useState(false);
   const [data, setData] = useState<SlmData | null>(null);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    applyModeDom(mode);
+  }, [mode]);
+
+  const toggleMode = () => {
+    const next: ThemeMode = mode === "dark" ? "light" : "dark";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    if (!reduce && typeof doc.startViewTransition === "function") {
+      doc.startViewTransition(() => {
+        applyModeDom(next);
+        setMode(next);
+      });
+      return;
+    }
+    applyModeDom(next);
+    setMode(next);
+  };
 
   useEffect(() => {
     const syncRoute = () => {
@@ -109,24 +146,37 @@ export default function App() {
             ))}
           </nav>
 
-          <div className="nav-ext">
-            <a href="https://github.com/sunnypandey00/slm-125m-bio" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a href="https://huggingface.co/Sunny8804" target="_blank" rel="noreferrer">
-              Hugging Face
-            </a>
-          </div>
+          <div className="nav-right">
+            <div className="nav-ext">
+              <a href="https://github.com/sunnypandey00/slm-125m-bio" target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              <a href="https://huggingface.co/Sunny8804" target="_blank" rel="noreferrer">
+                Hugging Face
+              </a>
+            </div>
 
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-label="Toggle navigation menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleMode}
+              aria-label={mode === "dark" ? "Switch to Garden light mode" : "Switch to Console dark mode"}
+              title={mode === "dark" ? "Switch to Garden (light)" : "Switch to Console (dark)"}
+            >
+              {mode === "dark" ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+              <span className="theme-toggle-label">{mode === "dark" ? "Light" : "Dark"}</span>
+            </button>
+
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -158,7 +208,7 @@ export default function App() {
       <footer className="footer">
         <div className="shell footer-grid">
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-xs)" }}>
-            <span style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem", fontWeight: 600, color: "var(--color-ink)" }}>
+            <span style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem", fontWeight: "var(--display-weight)", color: "var(--color-ink)" }}>
               SLM-125M-Bio
             </span>
             <p className="disclaimer-note">

@@ -98,7 +98,7 @@ export function PretrainChart({ data }: { data: SlmData }) {
           {yTicks.map((t, i) => (
             <g key={i}>
               <line x1={padL} y1={sy(t)} x2={W - padR} y2={sy(t)} stroke="var(--color-rule)" strokeWidth="1" />
-              <text x={padL - 10} y={sy(t) + 4} textAnchor="end" fill="var(--color-muted)" fontSize="13" fontFamily="var(--font-body)">
+              <text x={padL - 10} y={sy(t) + 4} textAnchor="end" fill="var(--color-muted)" fontSize="12.5" fontFamily="var(--font-metric)">
                 {t.toFixed(metric === "val_ppl" ? 1 : 2)}
               </text>
             </g>
@@ -145,7 +145,7 @@ export function PretrainChart({ data }: { data: SlmData }) {
 
           {/* X-axis ticks */}
           {[0, 1500, 3109, 4500, 6218].map((s) => (
-            <text key={s} x={sx(s)} y={H - 12} textAnchor="middle" fill="var(--color-muted)" fontSize="12" fontFamily="var(--font-body)">
+            <text key={s} x={sx(s)} y={H - 12} textAnchor="middle" fill="var(--color-muted)" fontSize="11.5" fontFamily="var(--font-metric)">
               {s.toLocaleString()}
             </text>
           ))}
@@ -153,7 +153,7 @@ export function PretrainChart({ data }: { data: SlmData }) {
 
         <figcaption className="specimen-caption">
           Step <span className="num">{activePt.x.toLocaleString()}</span> ({(activePt.tok / 1000).toFixed(2)}B tokens seen):{" "}
-          <strong style={{ color: "var(--color-ink)", fontFamily: "var(--font-body)", fontWeight: 500 }} className="num">
+          <strong style={{ color: "var(--color-ink)", fontFamily: "var(--font-metric)", fontWeight: 500 }} className="num">
             {activePt.y.toFixed(metric === "val_ppl" ? 2 : 3)} {unitLabel}
           </strong>
           {metric === "val_ppl" ? " (y-axis starts at 12 to show epoch 2 flattening clearly)." : "."}

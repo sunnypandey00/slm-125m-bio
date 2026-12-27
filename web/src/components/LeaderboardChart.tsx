@@ -101,7 +101,7 @@ export function LeaderboardChart({ data }: { data: SlmData }) {
 
                 {mode !== "winrate" ? (
                   <>
-                    <rect x="116" y={y + 2} width="480" height="19" rx="3" fill="var(--color-paper-2)" />
+                    <rect x="116" y={y + 2} width="480" height="19" rx="3" fill="var(--color-track)" />
                     <rect
                       className="svg-bar"
                       x="116"
@@ -109,7 +109,7 @@ export function LeaderboardChart({ data }: { data: SlmData }) {
                       width={barW}
                       height="19"
                       rx="3"
-                      fill={isLead ? "var(--chart-1)" : key === "base" ? "var(--chart-ref)" : "var(--chart-2)"}
+                      fill={isLead ? "var(--color-selected-bar)" : key === "base" ? "var(--chart-ref)" : "var(--chart-1)"}
                       style={{ animationDelay: `${i * 45}ms` }}
                     />
                   </>
@@ -120,7 +120,7 @@ export function LeaderboardChart({ data }: { data: SlmData }) {
                         <line x1={ciLo} y1={y + 11} x2={ciHi} y2={y + 11} stroke="var(--color-ink)" strokeWidth="2" />
                         <line x1={ciLo} y1={y + 5} x2={ciLo} y2={y + 17} stroke="var(--color-ink)" strokeWidth="1.6" />
                         <line x1={ciHi} y1={y + 5} x2={ciHi} y2={y + 17} stroke="var(--color-ink)" strokeWidth="1.6" />
-                        <circle cx={116 + wr.win_rate * 480} cy={y + 11} r="6" fill={wr.significant_vs_50 ? "var(--color-ink)" : isLead ? "var(--chart-1)" : "var(--chart-2)"} />
+                        <circle cx={116 + wr.win_rate * 480} cy={y + 11} r="6" fill={wr.significant_vs_50 ? "var(--color-accent)" : isLead ? "var(--chart-1)" : "var(--chart-2)"} />
                       </>
                     ) : (
                       <circle cx={116 + 0.5 * 480} cy={y + 11} r="5" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="2" />
@@ -128,7 +128,7 @@ export function LeaderboardChart({ data }: { data: SlmData }) {
                   </g>
                 )}
 
-                <text x="610" y={y + 15} fill="var(--color-ink)" fontFamily="var(--font-body)" fontSize="13" fontWeight={isLead ? "500" : "400"} style={{ fontVariantNumeric: "lining-nums tabular-nums" }}>
+                <text x="610" y={y + 15} fill="var(--color-ink)" fontFamily="var(--font-metric)" fontSize="12.5" fontWeight={isLead ? "500" : "400"} style={{ fontVariantNumeric: "var(--font-num-style)" }}>
                   {formatVal(key)}
                 </text>
               </g>

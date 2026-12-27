@@ -94,27 +94,27 @@ export function PipelineSvg() {
               <rect
                 width={st.w}
                 height="58"
-                rx="5"
-                fill={isSel ? "var(--color-ink)" : "var(--color-paper-hi)"}
-                stroke={isSel ? "var(--color-ink)" : "var(--color-rule-2)"}
+                rx="6"
+                fill={isSel ? "var(--color-selected-bg)" : "var(--color-well)"}
+                stroke={isSel ? "var(--color-selected-border)" : "var(--color-rule-2)"}
                 strokeWidth={isSel ? "1.6" : "1"}
               />
               <text
                 x="12"
                 y="25"
-                fill={isSel ? "var(--color-paper)" : "var(--color-ink)"}
+                fill={isSel ? "var(--color-selected-fg)" : "var(--color-ink)"}
                 fontFamily="var(--font-display)"
                 fontSize="15.5"
-                fontWeight="600"
+                fontWeight="var(--display-weight)"
               >
                 {st.label}
               </text>
               <text
                 x="12"
                 y="43"
-                fill={isSel ? "var(--color-accent-2)" : "var(--color-muted)"}
-                fontFamily="var(--font-body)"
-                fontSize="12.5"
+                fill={isSel ? "var(--color-selected-sub)" : "var(--color-muted)"}
+                fontFamily="var(--font-metric)"
+                fontSize="12"
                 fontWeight="500"
               >
                 {st.sub}
@@ -135,7 +135,7 @@ export function PipelineSvg() {
                   width="10"
                   height="10"
                   rx="2"
-                  fill={c <= r ? (c === r ? "var(--chart-1)" : "var(--tint-moss)") : "var(--color-paper-hi)"}
+                  fill={c <= r ? (c === r ? "var(--chart-1)" : "var(--color-cool-soft)") : "var(--color-inset)"}
                   stroke={c <= r ? "var(--chart-1)" : "var(--color-rule)"}
                   strokeWidth="1"
                 />

@@ -42,15 +42,15 @@ export function TransformerBlockSvg() {
           y={y}
           width="272"
           height={h}
-          rx="5"
-          fill={sel ? "var(--color-ink)" : "var(--color-paper-hi)"}
-          stroke={sel ? "var(--color-ink)" : "var(--color-rule-2)"}
+          rx="6"
+          fill={sel ? "var(--color-selected-bg)" : "var(--color-well)"}
+          stroke={sel ? "var(--color-selected-border)" : "var(--color-rule-2)"}
           strokeWidth={sel ? "1.6" : "1"}
         />
-        <text x="210" y={y + 21} textAnchor="middle" fill={sel ? "var(--color-paper)" : "var(--color-ink)"} fontFamily="var(--font-display)" fontSize="14.5" fontWeight="600">
+        <text x="210" y={y + 21} textAnchor="middle" fill={sel ? "var(--color-selected-fg)" : "var(--color-ink)"} fontFamily="var(--font-display)" fontSize="14.5" fontWeight="var(--display-weight)">
           {title}
         </text>
-        <text x="210" y={y + 39} textAnchor="middle" fill={sel ? "var(--color-accent-2)" : "var(--color-muted)"} fontFamily="var(--font-body)" fontSize="12">
+        <text x="210" y={y + 39} textAnchor="middle" fill={sel ? "var(--color-selected-sub)" : "var(--color-muted)"} fontFamily="var(--font-metric)" fontSize="11.5">
           {sub}
         </text>
       </g>
@@ -74,9 +74,9 @@ export function TransformerBlockSvg() {
           {/* Residual skip rails */}
           <path d="M 210 112 L 58 112 L 58 240 L 203 240" fill="none" stroke="var(--color-accent)" strokeWidth="1.4" opacity="0.78" />
           <path d="M 210 249 L 58 249 L 58 368 L 203 368" fill="none" stroke="var(--color-accent)" strokeWidth="1.4" opacity="0.78" />
-          <circle cx="210" cy="240" r="7" fill="var(--color-paper-hi)" stroke="var(--color-accent)" strokeWidth="1.4" />
+          <circle cx="210" cy="240" r="7" fill="var(--color-well)" stroke="var(--color-accent)" strokeWidth="1.4" />
           <text x="210" y="244" textAnchor="middle" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="600">+</text>
-          <circle cx="210" cy="368" r="7" fill="var(--color-paper-hi)" stroke="var(--color-accent)" strokeWidth="1.4" />
+          <circle cx="210" cy="368" r="7" fill="var(--color-well)" stroke="var(--color-accent)" strokeWidth="1.4" />
           <text x="210" y="372" textAnchor="middle" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="600">+</text>
           <text x="52" y="180" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="500" textAnchor="end">skip</text>
           <text x="52" y="314" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="500" textAnchor="end">skip</text>

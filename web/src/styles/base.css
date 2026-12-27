@@ -3,6 +3,10 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: var(--scheme);
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -10,15 +14,24 @@ html, body {
   background: var(--color-paper);
   color: var(--color-ink-2);
   font-family: var(--font-body);
+  font-weight: var(--body-weight);
   font-size: var(--text-base);
   line-height: 1.58;
   letter-spacing: -0.004em;
   font-optical-sizing: auto;
-  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-numeric: var(--font-num-style);
   text-rendering: optimizeLegibility;
   scroll-padding-top: var(--nav-height);
   caret-color: var(--color-accent);
   scrollbar-color: var(--color-rule-2) var(--color-paper);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+/* View transition blend */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-out);
 }
 
 svg {
@@ -27,7 +40,7 @@ svg {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  background: color-mix(in oklab, var(--color-accent) 24%, transparent);
   color: var(--color-ink);
 }
 
@@ -90,8 +103,12 @@ button, input, select, textarea {
 }
 
 table, .num {
+  font-family: var(--font-metric);
+  font-variant-numeric: var(--font-num-style);
+}
+
+.data-table th {
   font-family: var(--font-body);
-  font-variant-numeric: lining-nums tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

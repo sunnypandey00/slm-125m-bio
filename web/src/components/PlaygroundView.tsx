@@ -451,7 +451,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                     {allResults.map((item) => {
                       const g = item.text ? checkNumericGrounding(item.text, allCtxShown) : null;
                       return (
-                        <div className="output-well" style={{ background: "var(--color-paper)", padding: "var(--space-md)" }} key={item.key}>
+                        <div className="output-well" style={{ background: "var(--color-inset)", padding: "var(--space-md)" }} key={item.key}>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-xs)" }}>
                             <span className="model-name" style={{ fontSize: "var(--text-sm)" }}>{MODEL_META[item.key].label}</span>
                             <span className={item.status === "done" ? "status-chip" : "status-chip status-chip--warn"} style={{ fontSize: "0.78rem" }}>

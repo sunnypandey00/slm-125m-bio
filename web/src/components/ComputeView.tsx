@@ -12,8 +12,8 @@ export function ComputeView({ data }: { data: SlmData }) {
 
   const groups = [
     { key: "pretrain", label: "Data & Pretraining", usd: totals.pretrain, fill: "var(--chart-1)" },
-    { key: "post", label: "Post-Training (SFT, RL, RAFT)", usd: totals.post, fill: "var(--chart-2)" },
-    { key: "eval", label: "Evals & KL Ablations", usd: totals.eval, fill: "var(--chart-3)" },
+    { key: "post", label: "Post-Training (SFT, RL, RAFT)", usd: totals.post, fill: "var(--chart-3)" },
+    { key: "eval", label: "Evals & KL Ablations", usd: totals.eval, fill: "var(--chart-ref)" },
   ];
 
   let cursor = 0;
@@ -101,7 +101,7 @@ export function ComputeView({ data }: { data: SlmData }) {
                     <text x="218" y={y + 14} textAnchor="end" fill="var(--color-ink)" fontSize="13.5" fontFamily="var(--font-body)">
                       {c.stage}
                     </text>
-                    <rect x="230" y={y + 2} width="430" height="15" rx="2" fill="var(--color-paper-2)" />
+                    <rect x="230" y={y + 2} width="430" height="15" rx="2" fill="var(--color-track)" />
                     <rect
                       className="svg-bar"
                       x="230"
@@ -109,9 +109,9 @@ export function ComputeView({ data }: { data: SlmData }) {
                       width={w}
                       height="15"
                       rx="2"
-                      fill={c.kind === "pretrain" ? "var(--chart-1)" : c.kind === "post" ? "var(--chart-2)" : "var(--chart-ref)"}
+                      fill={c.kind === "pretrain" ? "var(--chart-1)" : c.kind === "post" ? "var(--chart-3)" : "var(--chart-ref)"}
                     />
-                    <text x="670" y={y + 14} fill="var(--color-ink)" fontSize="13" fontWeight="500" fontFamily="var(--font-body)" style={{ fontVariantNumeric: "lining-nums tabular-nums" }}>
+                    <text x="670" y={y + 14} fill="var(--color-ink)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-metric)" style={{ fontVariantNumeric: "var(--font-num-style)" }}>
                       ${c.usd.toFixed(2)}
                     </text>
                   </g>

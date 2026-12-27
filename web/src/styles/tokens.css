@@ -1,5 +1,6 @@
 :root {
-  /* Palette tokens */
+  /* Light mode: Garden */
+  --scheme: light;
   --color-paper: oklch(98.2% 0.010 92);
   --color-paper-hi: oklch(99.2% 0.006 94);
   --color-paper-2: oklch(95.2% 0.014 96);
@@ -13,6 +14,13 @@
   --color-accent-dark: oklch(33.0% 0.125 144);
   --color-accent-2: oklch(88.0% 0.068 128);
   --color-accent-ink: oklch(98.8% 0.008 95);
+  --color-accent-soft: oklch(42.0% 0.125 144 / 0.10);
+  --color-cool: oklch(41.0% 0.142 144);
+  --color-cool-soft: oklch(42.0% 0.125 144 / 0.10);
+  --color-ok: oklch(41.0% 0.142 144);
+  --color-ok-soft: oklch(42.0% 0.125 144 / 0.10);
+  --color-bad: oklch(50.0% 0.138 46);
+  --color-bad-soft: oklch(52.0% 0.132 46 / 0.09);
   --color-focus: oklch(41.0% 0.142 144);
   --color-clay: oklch(50.0% 0.138 46);
   --tint-moss: oklch(42.0% 0.125 144 / 0.10);
@@ -23,12 +31,38 @@
   --chart-3: oklch(72.0% 0.085 138);
   --chart-ref: oklch(58.0% 0.032 132);
 
+  /* Semantic surface map */
+  --color-panel: var(--color-paper-2);
+  --color-panel-hi: var(--color-paper-hi);
+  --color-well: var(--color-paper-hi);
+  --color-input: var(--color-paper-hi);
+  --color-inset: var(--color-paper);
+  --color-track: var(--color-paper-2);
+  --color-selected-bg: var(--color-ink);
+  --color-selected-border: var(--color-ink);
+  --color-selected-fg: var(--color-paper);
+  --color-selected-sub: var(--color-accent-2);
+  --color-selected-bar: var(--color-ink);
+  --color-band-ink-bg: var(--color-ink);
+  --color-band-ink-fg: var(--color-paper);
+  --color-band-ink-sub: var(--color-paper-2);
+  --color-band-ink-rule: color-mix(in oklab, var(--color-paper) 20%, transparent);
+  --color-band-ink-num: var(--color-accent-2);
+  --color-band-ink-btn: var(--color-accent-2);
+
   /* Typography tokens */
   --font-display: "Vollkorn", ui-serif, Georgia, serif;
   --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "Newsreader", ui-serif, Georgia, serif;
+  --font-caption: var(--font-outlier);
+  --font-metric: var(--font-body);
   --display-weight: 600;
+  --body-weight: 400;
+  --label-weight: 500;
+  --metric-weight: 700;
   --tracking-display: -0.015em;
+  --metric-tracking: -0.025em;
+  --font-num-style: lining-nums tabular-nums;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.15rem;
@@ -50,7 +84,10 @@
 
   /* Geometry tokens */
   --radius-card: 4px;
+  --radius-panel: 6px;
   --radius-pill: 999px;
+  --radius-input: 5px;
+  --radius-chip: 999px;
   --rule-hair: 1px;
   --container-max: 1400px;
   --nav-height: 68px;
@@ -67,4 +104,147 @@
   --z-sticky: 200;
   --z-nav: 300;
   --z-modal: 400;
+}
+
+/* Dark mode: Console */
+[data-mode="dark"] {
+  --scheme: dark;
+  --color-paper: oklch(17% 0.008 250);
+  --color-paper-hi: oklch(21% 0.009 250);
+  --color-paper-2: oklch(21% 0.009 250);
+  --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250);
+  --color-ink-2: oklch(83% 0.008 250);
+  --color-muted: oklch(71% 0.01 250);
+  --color-rule: oklch(31% 0.01 250);
+  --color-rule-2: oklch(42% 0.012 250);
+  --color-accent: oklch(82% 0.15 80);
+  --color-accent-dark: oklch(75% 0.145 80);
+  --color-accent-2: oklch(77% 0.12 245);
+  --color-accent-ink: oklch(18% 0.04 75);
+  --color-accent-soft: oklch(29% 0.05 80);
+  --color-cool: oklch(77% 0.12 245);
+  --color-cool-soft: oklch(29% 0.05 245);
+  --color-ok: oklch(76% 0.15 150);
+  --color-ok-soft: oklch(24.5% 0.03 150);
+  --color-bad: oklch(70% 0.17 25);
+  --color-bad-soft: oklch(24.5% 0.035 25);
+  --color-focus: oklch(82% 0.15 80);
+  --color-clay: oklch(70% 0.17 25);
+  --tint-moss: oklch(20% 0.012 250);
+  --tint-clay: oklch(19.5% 0.018 25);
+  --shadow-soft: none;
+  --chart-1: oklch(77% 0.12 245);
+  --chart-2: oklch(61% 0.07 245);
+  --chart-3: oklch(82% 0.15 80);
+  --chart-ref: oklch(48% 0.015 250);
+
+  /* Semantic surface map */
+  --color-panel: var(--color-paper-2);
+  --color-panel-hi: var(--color-paper-2);
+  --color-well: var(--color-paper-2);
+  --color-input: var(--color-paper-3);
+  --color-inset: var(--color-paper-3);
+  --color-track: var(--color-paper-3);
+  --color-selected-bg: var(--color-cool-soft);
+  --color-selected-border: var(--color-cool);
+  --color-selected-fg: var(--color-ink);
+  --color-selected-sub: var(--color-cool);
+  --color-selected-bar: var(--color-accent);
+  --color-band-ink-bg: var(--color-paper-3);
+  --color-band-ink-fg: var(--color-ink);
+  --color-band-ink-sub: var(--color-ink-2);
+  --color-band-ink-rule: var(--color-rule);
+  --color-band-ink-num: var(--color-accent);
+  --color-band-ink-btn: var(--color-cool);
+
+  /* Console type system */
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --font-caption: var(--font-body);
+  --font-metric: var(--font-outlier);
+  --display-weight: 500;
+  --body-weight: 400;
+  --label-weight: 500;
+  --metric-weight: 400;
+  --tracking-display: -0.03em;
+  --metric-tracking: -0.04em;
+  --font-num-style: tabular-nums slashed-zero;
+
+  /* Console geometry tokens */
+  --radius-card: 10px;
+  --radius-panel: 10px;
+  --radius-pill: 6px;
+  --radius-input: 6px;
+  --radius-chip: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --scheme: dark;
+    --color-paper: oklch(17% 0.008 250);
+    --color-paper-hi: oklch(21% 0.009 250);
+    --color-paper-2: oklch(21% 0.009 250);
+    --color-paper-3: oklch(13.5% 0.007 250);
+    --color-ink: oklch(95% 0.005 250);
+    --color-ink-2: oklch(83% 0.008 250);
+    --color-muted: oklch(71% 0.01 250);
+    --color-rule: oklch(31% 0.01 250);
+    --color-rule-2: oklch(42% 0.012 250);
+    --color-accent: oklch(82% 0.15 80);
+    --color-accent-dark: oklch(75% 0.145 80);
+    --color-accent-2: oklch(77% 0.12 245);
+    --color-accent-ink: oklch(18% 0.04 75);
+    --color-accent-soft: oklch(29% 0.05 80);
+    --color-cool: oklch(77% 0.12 245);
+    --color-cool-soft: oklch(29% 0.05 245);
+    --color-ok: oklch(76% 0.15 150);
+    --color-ok-soft: oklch(24.5% 0.03 150);
+    --color-bad: oklch(70% 0.17 25);
+    --color-bad-soft: oklch(24.5% 0.035 25);
+    --color-focus: oklch(82% 0.15 80);
+    --color-clay: oklch(70% 0.17 25);
+    --tint-moss: oklch(20% 0.012 250);
+    --tint-clay: oklch(19.5% 0.018 25);
+    --shadow-soft: none;
+    --chart-1: oklch(77% 0.12 245);
+    --chart-2: oklch(61% 0.07 245);
+    --chart-3: oklch(82% 0.15 80);
+    --chart-ref: oklch(48% 0.015 250);
+    --color-panel: var(--color-paper-2);
+    --color-panel-hi: var(--color-paper-2);
+    --color-well: var(--color-paper-2);
+    --color-input: var(--color-paper-3);
+    --color-inset: var(--color-paper-3);
+    --color-track: var(--color-paper-3);
+    --color-selected-bg: var(--color-cool-soft);
+    --color-selected-border: var(--color-cool);
+    --color-selected-fg: var(--color-ink);
+    --color-selected-sub: var(--color-cool);
+    --color-selected-bar: var(--color-accent);
+    --color-band-ink-bg: var(--color-paper-3);
+    --color-band-ink-fg: var(--color-ink);
+    --color-band-ink-sub: var(--color-ink-2);
+    --color-band-ink-rule: var(--color-rule);
+    --color-band-ink-num: var(--color-accent);
+    --color-band-ink-btn: var(--color-cool);
+    --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+    --font-caption: var(--font-body);
+    --font-metric: var(--font-outlier);
+    --display-weight: 500;
+    --body-weight: 400;
+    --label-weight: 500;
+    --metric-weight: 400;
+    --tracking-display: -0.03em;
+    --metric-tracking: -0.04em;
+    --font-num-style: tabular-nums slashed-zero;
+    --radius-card: 10px;
+    --radius-panel: 10px;
+    --radius-pill: 6px;
+    --radius-input: 6px;
+    --radius-chip: 4px;
+  }
 }

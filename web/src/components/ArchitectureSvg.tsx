@@ -72,7 +72,7 @@ export function ArchitectureSvg() {
                 <text x="16" y={y + 12} fill="var(--color-ink)" fontFamily="var(--font-body)" fontSize="14" fontWeight="500">
                   {b.label}
                 </text>
-                <rect x="16" y={y + 22} width="340" height="22" rx="3" fill="var(--color-paper-hi)" stroke="var(--color-rule)" strokeWidth="1" />
+                <rect x="16" y={y + 22} width="340" height="22" rx="3" fill="var(--color-track)" stroke="var(--color-rule)" strokeWidth="1" />
                 <rect
                   className="svg-bar"
                   x="16"
@@ -80,16 +80,16 @@ export function ArchitectureSvg() {
                   width={w}
                   height="22"
                   rx="3"
-                  fill={active ? "var(--color-ink)" : i === 3 ? "var(--chart-1)" : "var(--chart-2)"}
+                  fill={active ? "var(--color-selected-bar)" : i === 3 ? "var(--chart-1)" : "var(--chart-2)"}
                 />
                 <text
                   x="368"
                   y={y + 38}
                   fill="var(--color-ink)"
-                  fontFamily="var(--font-body)"
+                  fontFamily="var(--font-metric)"
                   fontSize="13"
                   fontWeight="500"
-                  style={{ fontVariantNumeric: "lining-nums tabular-nums" }}
+                  style={{ fontVariantNumeric: "var(--font-num-style)" }}
                 >
                   {pct.toFixed(pct < 1 ? 2 : 1)}%
                 </text>
@@ -106,10 +106,10 @@ export function ArchitectureSvg() {
             y="312"
             textAnchor="end"
             fill="var(--color-ink)"
-            fontFamily="var(--font-body)"
+            fontFamily="var(--font-metric)"
             fontSize="13"
             fontWeight="500"
-            style={{ fontVariantNumeric: "lining-nums tabular-nums" }}
+            style={{ fontVariantNumeric: "var(--font-num-style)" }}
           >
             125,848,320
           </text>
