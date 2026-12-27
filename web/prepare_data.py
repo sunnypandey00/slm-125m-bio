@@ -120,7 +120,6 @@ def build_bundle() -> dict:
         {"stage": "GRPO (tight KL)", "hw": "1×H100 (2m 17s)", "usd": 0.15, "kind": "post"},
         {"stage": "RLAIF + PPO (safe KL)", "hw": "1×H100 (1m 38s)", "usd": 0.10, "kind": "post"},
         {"stage": "DPO (safe KL)", "hw": "1×H100 (37s)", "usd": 0.01, "kind": "post"},
-        {"stage": "Hosting, push & sync", "hw": "CPU", "usd": 0.17, "kind": "ops"},
     ]
 
     return {
@@ -133,7 +132,7 @@ def build_bundle() -> dict:
             "gpt2_cpt": phase3["avg_gpt2_cpt"],
             "tokenizer_gain_pct": round((phase3["avg_bio_cpt"] / phase3["avg_gpt2_cpt"] - 1.0) * 100.0, 1),
             "best_val_ppl": 14.48,
-            "total_usd": 24.10,
+            "total_usd": 23.93,
         },
         "data": {
             "phase1": phase1,

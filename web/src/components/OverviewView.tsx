@@ -44,9 +44,9 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
               <span className="figure-note">3.26B seen across 2 epochs, zero padding waste</span>
             </div>
             <div className="figure-item animate-rise animate-delay-3">
-              <span className="figure-num">$24.10</span>
-              <span className="figure-label">Total cloud compute</span>
-              <span className="figure-note">Data prep, pretraining, alignment, and live serving</span>
+              <span className="figure-num">$23.93</span>
+              <span className="figure-label">Total training compute</span>
+              <span className="figure-note">Data prep, pretraining, alignment, and evals</span>
             </div>
           </div>
         </div>

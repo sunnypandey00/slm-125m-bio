@@ -18,7 +18,7 @@ A **125.8M-parameter biomedical Llama-style Small Language Model** trained **100
 | Pretraining (`8×H100`) | `3.26B` tokens seen → **`14.48`** val PPL |
 | Single-Doc `base → sft` | Numeric grounding **`72.3% → 97.7%`** · Refusal F1 **`0.000 → 0.915`** |
 | Multi-Doc **RAFT vs SFT** | Refusal F1 **`0.418 → 0.724` (`+30.6 pp`)** · Judge **`20W / 40T / 0L` (`66.7% ± 6.0%`)** |
-| Total Cloud Compute | **`$24.03`** end-to-end |
+| Total Training Compute | **`$23.93`** (pretrain, alignment, evals) |
 
 ---
 

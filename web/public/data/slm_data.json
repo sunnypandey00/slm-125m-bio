@@ -8,7 +8,7 @@
     "gpt2_cpt": 4.06,
     "tokenizer_gain_pct": 20.4,
     "best_val_ppl": 14.48,
-    "total_usd": 24.1
+    "total_usd": 23.93
   },
   "data": {
     "phase1": {
@@ -3332,12 +3332,6 @@
       "hw": "1\u00d7H100 (37s)",
       "usd": 0.01,
       "kind": "post"
-    },
-    {
-      "stage": "Hosting, push & sync",
-      "hw": "CPU",
-      "usd": 0.17,
-      "kind": "ops"
     }
   ],
   "recorded_examples": [

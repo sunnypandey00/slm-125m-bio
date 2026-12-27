@@ -1,21 +1,19 @@
-import type { SlmData, ViewKey } from "../types";
+import type { SlmData } from "../types";
 
-export function ComputeView({ data, onNavigate }: { data: SlmData; onNavigate: (v: ViewKey) => void }) {
+export function ComputeView({ data }: { data: SlmData }) {
   const maxCost = Math.max(...data.cost_ledger.map((c) => c.usd));
 
   const totals = {
     pretrain: data.cost_ledger.filter((c) => c.kind === "pretrain").reduce((s, c) => s + c.usd, 0),
     post: data.cost_ledger.filter((c) => c.kind === "post").reduce((s, c) => s + c.usd, 0),
     eval: data.cost_ledger.filter((c) => c.kind === "eval").reduce((s, c) => s + c.usd, 0),
-    ops: data.cost_ledger.filter((c) => c.kind === "ops").reduce((s, c) => s + c.usd, 0),
   };
-  const grand = totals.pretrain + totals.post + totals.eval + totals.ops;
+  const grand = totals.pretrain + totals.post + totals.eval;
 
   const groups = [
     { key: "pretrain", label: "Data & Pretraining", usd: totals.pretrain, fill: "var(--chart-1)" },
     { key: "post", label: "Post-Training (SFT, RL, RAFT)", usd: totals.post, fill: "var(--chart-2)" },
     { key: "eval", label: "Evals & KL Ablations", usd: totals.eval, fill: "var(--chart-3)" },
-    { key: "ops", label: "Hosting, Sync & Ops", usd: totals.ops, fill: "var(--chart-ref)" },
   ];
 
   let cursor = 0;
@@ -31,27 +29,27 @@ export function ComputeView({ data, onNavigate }: { data: SlmData; onNavigate: (
       <section className="section section--open" style={{ paddingTop: "var(--space-2xl)" }}>
         <div className="shell">
           <div className="section-head">
-            <h1>End-to-end compute in $24.10</h1>
+            <h1>Training compute in $23.93</h1>
             <p>
-              Full measured cloud compute across data processing, 8xH100 pretraining, all post-training stages, evaluations, and live serving.
+              Measured GPU and CPU compute across data preparation, 8xH100 pretraining, all post-training stages, and evaluation.
             </p>
           </div>
 
           <div className="figures-row" style={{ marginBottom: "var(--space-2xl)" }}>
             <div className="figure-item">
-              <span className="figure-num">$24.10</span>
-              <span className="figure-label">Total project compute</span>
-              <span className="figure-note">From raw corpus streaming to live deployed API</span>
+              <span className="figure-num">$23.93</span>
+              <span className="figure-label">Total training compute</span>
+              <span className="figure-note">Data prep, pretraining, alignment, and evals</span>
             </div>
             <div className="figure-item">
-              <span className="figure-num">83%</span>
-              <span className="figure-label">Pretraining share</span>
-              <span className="figure-note">$20.11 across 2 epochs on 8xH100 (35.5 min)</span>
+              <span className="figure-num">$21.38</span>
+              <span className="figure-label">Data & pretraining</span>
+              <span className="figure-note">89.3% of total ($20.11 for two 8xH100 epochs)</span>
             </div>
             <div className="figure-item">
-              <span className="figure-num">$0.00</span>
-              <span className="figure-label">Idle serving cost</span>
-              <span className="figure-note">Scale-to-zero Modal CPU API + Cloudflare edge</span>
+              <span className="figure-num">$2.55</span>
+              <span className="figure-label">Post-training & evals</span>
+              <span className="figure-note">$1.55 alignment runs + $1.00 evals and ablations</span>
             </div>
           </div>
 
@@ -94,7 +92,7 @@ export function ComputeView({ data, onNavigate }: { data: SlmData; onNavigate: (
           </div>
 
           <figure className="specimen specimen--paper" style={{ marginBottom: "var(--space-xl)" }} aria-label="Stage by stage compute bar chart">
-            <svg viewBox="0 0 740 304" width="100%" role="img" aria-label="Horizontal bars showing compute USD per pipeline stage">
+            <svg viewBox="0 0 740 280" width="100%" role="img" aria-label="Horizontal bars showing compute USD per pipeline stage">
               {data.cost_ledger.map((c, i) => {
                 const y = 16 + i * 24;
                 const w = Math.max(4, (c.usd / maxCost) * 430);
@@ -121,7 +119,7 @@ export function ComputeView({ data, onNavigate }: { data: SlmData; onNavigate: (
               })}
             </svg>
             <figcaption className="specimen-caption">
-              Two 8xH100 pretraining epochs account for $20.11 (83.4%); all post-training ($1.55) and eval/ablation runs ($1.00) totaled $2.55.
+              Two 8xH100 pretraining epochs account for $20.11 (84.0%); all post-training ($1.55) and eval/ablation runs ($1.00) totaled $2.55.
             </figcaption>
           </figure>
 
@@ -145,18 +143,6 @@ export function ComputeView({ data, onNavigate }: { data: SlmData; onNavigate: (
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
-
-      <section className="section section--ink">
-        <div className="shell" style={{ display: "flex", flexDirection: "column", gap: "var(--space-md)", alignItems: "flex-start" }}>
-          <h2>Built for near-zero ongoing cost</h2>
-          <p style={{ maxWidth: "58ch" }}>
-            Static web delivery runs on Cloudflare Workers edge (unlimited static bandwidth), and the Modal CPU inference container scales to zero after 60 seconds of inactivity (~$0.004 per demo visit).
-          </p>
-          <button type="button" className="btn btn--leaf" onClick={() => onNavigate("playground")}>
-            Open live playground
-          </button>
         </div>
       </section>
     </div>

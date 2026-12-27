@@ -152,7 +152,7 @@ export default function App() {
         {data && view === "data" && <DataView data={data} />}
         {data && view === "training" && <TrainingView data={data} />}
         {data && view === "architecture" && <ArchitectureView onNavigate={navigate} />}
-        {data && view === "compute" && <ComputeView data={data} onNavigate={navigate} />}
+        {data && view === "compute" && <ComputeView data={data} />}
       </main>
 
       <footer className="footer">

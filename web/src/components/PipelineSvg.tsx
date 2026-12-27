@@ -20,7 +20,7 @@ const STAGES: StageInfo[] = [
   { id: "grpo", label: "GRPO", sub: "Rule RL", x: 278, y: 156, detail: "Critic-free RL using deterministic numeric grounding, refusal, format, and diversity rewards.", metric: "98.2% grounding (tuned)" },
   { id: "rlaif", label: "RLAIF", sub: "PPO", x: 398, y: 156, detail: "Bradley-Terry reward model paired with KL-regularized PPO on strictly disjoint prompts.", metric: "52.5% win rate vs SFT" },
   { id: "raft", label: "RAFT", sub: "20W / 0L", x: 18, y: 274, detail: "One golden passage beside three distractors with 18.94% no-golden abstention rows.", metric: "Multi-doc F1 0.724 vs SFT 0.418" },
-  { id: "eval", label: "Eval", sub: "9 models", x: 298, y: 274, detail: "Held-out single-doc and 4-passage distractor benchmarks with position-swapped 95% CIs.", metric: "$24.10 total compute" },
+  { id: "eval", label: "Eval", sub: "9 models", x: 298, y: 274, detail: "Held-out single-doc and 4-passage distractor benchmarks with position-swapped 95% CIs.", metric: "$23.93 training compute" },
 ];
 
 export function PipelineSvg() {
