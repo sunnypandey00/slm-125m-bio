@@ -62,14 +62,14 @@ export function TrainingView({ data }: { data: SlmData }) {
       <section className="section">
         <div className="shell">
           <div className="section-head">
-            <h2>Five post-training branches on disjoint pools</h2>
-            <p>Pool A holds SFT and RAFT; Pool B holds DPO, GRPO, and RLAIF/PPO; Pool D is held out strictly for final evaluation.</p>
+            <h2>Five post-training methods on disjoint data</h2>
+            <p>Each method trains on strictly separated biomedical splits with zero overlap against final evaluation.</p>
           </div>
           <div className="spark-grid">
-            <SparkCard title="Grounded SFT" headline="0.930 loss" note="11,627 clean records, 9.99% refusal cap, 692 steps on 4×H100 ($0.62 compute)." values={sftLosses} unit="cross-entropy loss" />
-            <SparkCard title="GRPO (G = 4)" headline="98.21% num" note="Bold verifiable GRPO avoided collapse and hit top single-doc numeric grounding." values={grpoRewards} unit="reward" />
-            <SparkCard title="RLAIF + PPO" headline="52.5% win" note="Conservative PPO kept safety; loosening KL to 0.02 triggered 100% refusal hacking." values={rlaifScores} unit="RM score" />
-            <SparkCard title="True RAFT" headline="20W / 0L" note="Beat SFT significantly on 4-passage distractor RAG (66.7% ± 6.0%, F1 0.724)." values={raftLosses} unit="RAFT loss" />
+            <SparkCard title="Supervised FT (SFT)" headline="0.930 loss" note="11,627 clean records, 9.99% refusal cap, 692 steps on 4×H100 ($0.62)." values={sftLosses} unit="cross-entropy loss" />
+            <SparkCard title="GRPO (Tuned KL)" headline="98.2% num" note="Deterministic rule-based RL avoided collapse and reached top grounding." values={grpoRewards} unit="reward" />
+            <SparkCard title="RLAIF + PPO (Safe KL)" headline="52.5% win" note="Safe KL preserved answers; loose KL triggered 100% refusal hacking." values={rlaifScores} unit="RM score" />
+            <SparkCard title="RAFT (Multi-Doc RAG)" headline="20W / 0L" note="Beat SFT significantly on 4-passage distractor RAG (F1 0.724 vs 0.418)." values={raftLosses} unit="RAFT loss" />
           </div>
         </div>
       </section>
@@ -77,9 +77,9 @@ export function TrainingView({ data }: { data: SlmData }) {
       <section className="section section--clay">
         <div className="shell">
           <div className="section-head">
-            <h2>Conservative vs bold RL and multi-doc RAFT ablation</h2>
+            <h2>Full nine-model comparison</h2>
             <p>
-              Loosening KL caused textbook lazy-refusal reward hacking on DPO bold and RLAIF bold (80/80 false refusals). Deterministic verifiable rewards kept GRPO bold grounded with zero collapse.
+              Loosening KL caused lazy-refusal collapse on DPO (loose) and RLAIF (loose). Rule-based GRPO (tuned) stayed grounded with zero collapse, while RAFT led multi-document RAG.
             </p>
           </div>
           <div className="table-wrap" style={{ marginBottom: "var(--space-xl)" }}>
@@ -91,7 +91,7 @@ export function TrainingView({ data }: { data: SlmData }) {
                   <th className="num-col">Single Num %</th>
                   <th className="num-col">Single F1</th>
                   <th className="num-col">Multi-doc F1</th>
-                  <th>Outcome</th>
+                  <th>Takeaway</th>
                 </tr>
               </thead>
               <tbody>
@@ -100,7 +100,7 @@ export function TrainingView({ data }: { data: SlmData }) {
                   const m = ab.multidoc[k];
                   return (
                     <tr key={k}>
-                      <td className="model-name">{MODEL_META[k].short}</td>
+                      <td className="model-name">{MODEL_META[k].label}</td>
                       <td className="num-col">{s.val_ppl.toFixed(3)}</td>
                       <td className="num-col">{s.numeric_grounding_pct !== null ? `${s.numeric_grounding_pct.toFixed(2)}%` : "collapse"}</td>
                       <td className="num-col">{s.refusal_f1.toFixed(3)}</td>
@@ -126,21 +126,21 @@ export function TrainingView({ data }: { data: SlmData }) {
               </thead>
               <tbody>
                 <tr>
-                  <td className="model-name">Multi-doc RAFT vs SFT</td>
+                  <td className="model-name">RAFT (RAG) vs SFT (multi-doc)</td>
                   <td className="num-col">{aw.multidoc_raft_vs_sft.wins} / {aw.multidoc_raft_vs_sft.ties} / {aw.multidoc_raft_vs_sft.losses}</td>
                   <td className="num-col">{(aw.multidoc_raft_vs_sft.win_rate * 100).toFixed(1)}% ± {(aw.multidoc_raft_vs_sft.ci95_half_width * 100).toFixed(1)}% (sig.)</td>
                   <td className="num-col">{(aw.multidoc_raft_vs_sft.answerable.win_rate * 100).toFixed(1)}%</td>
                   <td className="num-col">{(aw.multidoc_raft_vs_sft.unanswerable.win_rate * 100).toFixed(1)}%</td>
                 </tr>
                 <tr>
-                  <td className="model-name">Single-doc GRPO bold vs SFT</td>
+                  <td className="model-name">GRPO (tuned) vs SFT (single-doc)</td>
                   <td className="num-col">{aw.single_grpo_bold_vs_sft.wins} / {aw.single_grpo_bold_vs_sft.ties} / {aw.single_grpo_bold_vs_sft.losses}</td>
                   <td className="num-col">{(aw.single_grpo_bold_vs_sft.win_rate * 100).toFixed(1)}% ± {(aw.single_grpo_bold_vs_sft.ci95_half_width * 100).toFixed(1)}%</td>
                   <td className="num-col">{(aw.single_grpo_bold_vs_sft.answerable.win_rate * 100).toFixed(1)}%</td>
                   <td className="num-col">{(aw.single_grpo_bold_vs_sft.unanswerable.win_rate * 100).toFixed(1)}%</td>
                 </tr>
                 <tr>
-                  <td className="model-name">Multi-doc GRPO bold vs SFT</td>
+                  <td className="model-name">GRPO (tuned) vs SFT (multi-doc)</td>
                   <td className="num-col">{aw.multidoc_grpo_bold_vs_sft.wins} / {aw.multidoc_grpo_bold_vs_sft.ties} / {aw.multidoc_grpo_bold_vs_sft.losses}</td>
                   <td className="num-col">{(aw.multidoc_grpo_bold_vs_sft.win_rate * 100).toFixed(1)}% ± {(aw.multidoc_grpo_bold_vs_sft.ci95_half_width * 100).toFixed(1)}%</td>
                   <td className="num-col">{(aw.multidoc_grpo_bold_vs_sft.answerable.win_rate * 100).toFixed(1)}%</td>

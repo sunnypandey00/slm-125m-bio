@@ -48,7 +48,7 @@ function checkNumericGrounding(answer: string, context: string): { matched: numb
 export function PlaygroundView({ data }: { data: SlmData }) {
   const examples = data.recorded_examples;
   const [tab, setTab] = useState<"chat" | "compare">("chat");
-  const [apiUrl, setApiUrl] = useState(DEFAULT_API);
+  const [apiUrl] = useState(DEFAULT_API);
 
   /* Chat state */
   const [chatModel, setChatModel] = useState<ModelKey>("raft");
@@ -354,7 +354,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                   {chatBusy ? "Sending..." : "Send"}
                 </button>
                 <button type="button" className="btn btn--primary" onClick={() => void runAllNine()} disabled={allBusy || chatBusy || !chatInput.trim()}>
-                  {allBusy ? `Running ${doneCount}/9...` : "Run all 9 checkpoints"}
+                  {allBusy ? `Running ${doneCount}/9...` : "Run all 9 models"}
                 </button>
               </form>
               {chatError && <p className="specimen-caption" style={{ color: "var(--color-clay)", marginTop: 0 }}>{chatError}</p>}
@@ -363,7 +363,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
               {allResults.length > 0 && (
                 <div className="all-grid-wrap">
                   <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "var(--space-sm)" }}>
-                    <h3 style={{ fontSize: "1.25rem" }}>All 9 checkpoints for: {allPromptShown}</h3>
+                    <h3 style={{ fontSize: "1.25rem" }}>All 9 models for: {allPromptShown}</h3>
                     <span className="num" style={{ fontSize: "var(--text-sm)", color: "var(--color-muted)" }}>
                       {doneCount} / {ALL_MODELS.length} complete
                     </span>
@@ -386,7 +386,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                             <div className="telemetry-row" style={{ fontSize: "0.78rem" }}>
                               {item.total_ms !== undefined && <span>{(item.total_ms / 1000).toFixed(2)} s</span>}
                               {item.tok_per_sec !== undefined && <span>{item.tok_per_sec} tok/s</span>}
-                              {g && g.total > 0 && <span>nums {g.matched}/{g.total}</span>}
+                              {g && g.total > 0 && <span>Grounded {g.matched}/{g.total}</span>}
                             </div>
                           )}
                         </div>
@@ -407,7 +407,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                           <span>{m.role === "user" ? "You" : MODEL_META[m.model ?? chatModel].label}</span>
                           {m.total_ms !== undefined && <span className="num">{(m.total_ms / 1000).toFixed(2)} s</span>}
                           {m.tok_per_sec !== undefined && <span className="num">{m.tok_per_sec} tok/s</span>}
-                          {g && g.total > 0 && <span className="num">nums {g.matched}/{g.total}</span>}
+                          {g && g.total > 0 && <span className="num">Grounded {g.matched}/{g.total}</span>}
                         </div>
                         <p className="chat-body">{m.text}</p>
                       </div>
@@ -495,13 +495,6 @@ export function PlaygroundView({ data }: { data: SlmData }) {
             </>
           )}
 
-          <details className="chat-details" style={{ marginTop: "var(--space-lg)" }}>
-            <summary>Advanced endpoint override</summary>
-            <div className="field" style={{ marginTop: "var(--space-sm)", maxWidth: "560px" }}>
-              <label htmlFor="api-override">Inference API base URL</label>
-              <input id="api-override" type="url" value={apiUrl} onChange={(e) => setApiUrl(e.target.value)} />
-            </div>
-          </details>
         </div>
       </section>
     </div>

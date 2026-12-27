@@ -132,7 +132,7 @@ export function ArchitectureSvg() {
           <dt>Precision / Context</dt>
           <dd>bfloat16, 1,024 tokens, 16,384 vocab</dd>
           <dt>Total compute</dt>
-          <dd>$24.03 across all training and ablation stages</dd>
+          <dd>$24.10 end-to-end across all stages</dd>
         </dl>
       </div>
     </div>

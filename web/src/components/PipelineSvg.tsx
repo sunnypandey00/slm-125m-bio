@@ -15,12 +15,12 @@ const STAGES: StageInfo[] = [
   { id: "dedup", label: "LSH dedup", sub: "12.2 s", x: 158, y: 38, detail: "Vectorized 4×8 banded NumPy LSH plus 13-gram decontamination against PubMedQA and MedMCQA.", metric: "1,100 near-dups, 173 contam removed" },
   { id: "bpe", label: "16K BPE", sub: "+20.4%", x: 298, y: 38, detail: "Fresh byte-level BPE with seven chat tokens, outperforming GPT-2 50K on clinical prose.", metric: "4.89 vs 4.06 chars/token" },
   { id: "pretrain", label: "Pretrain", sub: "8×H100", x: 438, y: 38, detail: "125,848,320 random-init Llama params trained 2 epochs (3.26B tokens seen, bf16 DDP).", metric: "Val PPL 14.48 ($20.11 compute)" },
-  { id: "sft", label: "SFT", sub: "11,627", x: 18, y: 156, detail: "Loss-masked grounded QA plus 1,200 multi-task rows on strictly disjoint Pool A, 9.99% refusal cap.", metric: "Grounding 72.3% to 97.7%" },
-  { id: "dpo", label: "DPO", sub: "beta 0.1", x: 158, y: 156, detail: "Position-swapped judge filtered 47.9% flips; 225 triplets trained conservatively on Pool B.", metric: "Val reward acc 82.6%" },
-  { id: "grpo", label: "GRPO", sub: "G = 4", x: 278, y: 156, detail: "Critic-free RL using deterministic numeric grounding, refusal, format, and diversity rewards.", metric: "Reward 0.735 to 0.874" },
-  { id: "rlaif", label: "RLAIF", sub: "PPO 240", x: 398, y: 156, detail: "Bradley-Terry reward model paired with KL-regularized PPO (kl_coef=0.08) on Pool B.", metric: "52.5% win rate vs SFT" },
+  { id: "sft", label: "SFT", sub: "11,627", x: 18, y: 156, detail: "Loss-masked grounded QA plus 1,200 multi-task rows on held-out biomedical chunks, 9.99% refusal cap.", metric: "Grounding 72.3% to 97.7%" },
+  { id: "dpo", label: "DPO", sub: "Safe KL", x: 158, y: 156, detail: "Position-swapped judge filtered 47.9% flips; safe KL preserves answers, loose KL tests collapse.", metric: "Val reward acc 82.6%" },
+  { id: "grpo", label: "GRPO", sub: "Rule RL", x: 278, y: 156, detail: "Critic-free RL using deterministic numeric grounding, refusal, format, and diversity rewards.", metric: "98.2% grounding (tuned)" },
+  { id: "rlaif", label: "RLAIF", sub: "PPO", x: 398, y: 156, detail: "Bradley-Terry reward model paired with KL-regularized PPO on strictly disjoint prompts.", metric: "52.5% win rate vs SFT" },
   { id: "raft", label: "RAFT", sub: "20W / 0L", x: 18, y: 274, detail: "One golden passage beside three distractors with 18.94% no-golden abstention rows.", metric: "Multi-doc F1 0.724 vs SFT 0.418" },
-  { id: "eval", label: "Eval", sub: "9 models", x: 298, y: 274, detail: "Single-doc and 4-passage distractor Pool D_eval with position-swapped 95% CIs.", metric: "$24.03 total compute" },
+  { id: "eval", label: "Eval", sub: "9 models", x: 298, y: 274, detail: "Held-out single-doc and 4-passage distractor benchmarks with position-swapped 95% CIs.", metric: "$24.10 total compute" },
 ];
 
 export function PipelineSvg() {

@@ -8,7 +8,7 @@
     "gpt2_cpt": 4.06,
     "tokenizer_gain_pct": 20.4,
     "best_val_ppl": 14.48,
-    "total_usd": 24.03
+    "total_usd": 24.1
   },
   "data": {
     "phase1": {
@@ -3268,94 +3268,75 @@
   },
   "cost_ledger": [
     {
-      "stage": "Phases 0\u20134 data prep",
-      "day": "Dec 25",
+      "stage": "Data curation & tokenization",
       "hw": "CPU shards",
-      "usd": 1.05,
-      "kind": "pretrain"
-    },
-    {
-      "stage": "Tokenize finish & audit",
-      "day": "Dec 26",
-      "hw": "CPU + smoke",
-      "usd": 0.22,
+      "usd": 1.27,
       "kind": "pretrain"
     },
     {
       "stage": "Pretrain epoch 1",
-      "day": "Dec 26",
-      "hw": "8\u00d7H100 (17m48s)",
+      "hw": "8\u00d7H100 (17m 48s)",
       "usd": 10.09,
       "kind": "pretrain"
     },
     {
       "stage": "Pretrain epoch 2",
-      "day": "Dec 26",
-      "hw": "8\u00d7H100 (17m42s)",
+      "hw": "8\u00d7H100 (17m 42s)",
       "usd": 10.02,
       "kind": "pretrain"
     },
     {
-      "stage": "Grounded SFT",
-      "day": "Dec 26",
-      "hw": "4\u00d7H100 (2m24s)",
+      "stage": "Supervised FT (SFT)",
+      "hw": "4\u00d7H100 (2m 24s)",
       "usd": 0.62,
       "kind": "post"
     },
     {
-      "stage": "True RAFT",
-      "day": "Dec 26",
-      "hw": "4\u00d7H100 (2m01s)",
+      "stage": "RAFT (multi-doc RAG)",
+      "hw": "4\u00d7H100 (2m 01s)",
       "usd": 0.51,
       "kind": "post"
     },
     {
-      "stage": "Bold RL + multi-doc eval",
-      "day": "Dec 26",
-      "hw": "1\u00d7H100 (8m14s)",
+      "stage": "KL ablations & multi-doc eval",
+      "hw": "1\u00d7H100 (8m 14s)",
       "usd": 0.7,
       "kind": "eval"
     },
     {
-      "stage": "Six-model eval suite",
-      "day": "Dec 26",
-      "hw": "1\u00d7H100 (4m24s)",
+      "stage": "Evaluation suite",
+      "hw": "1\u00d7H100 (4m 24s)",
       "usd": 0.3,
       "kind": "eval"
     },
     {
-      "stage": "Pool B rollouts",
-      "day": "Dec 26",
-      "hw": "1\u00d7H100 (2m30s)",
+      "stage": "On-policy rollouts",
+      "hw": "1\u00d7H100 (2m 30s)",
       "usd": 0.16,
       "kind": "post"
     },
     {
-      "stage": "GRPO alignment",
-      "day": "Dec 26",
-      "hw": "1\u00d7H100 (2m17s)",
+      "stage": "GRPO (tight KL)",
+      "hw": "1\u00d7H100 (2m 17s)",
       "usd": 0.15,
       "kind": "post"
     },
     {
-      "stage": "RLAIF + PPO",
-      "day": "Dec 26",
-      "hw": "1\u00d7H100 (1m38s)",
+      "stage": "RLAIF + PPO (safe KL)",
+      "hw": "1\u00d7H100 (1m 38s)",
       "usd": 0.1,
       "kind": "post"
     },
     {
-      "stage": "DPO alignment",
-      "day": "Dec 26",
+      "stage": "DPO (safe KL)",
       "hw": "1\u00d7H100 (37s)",
       "usd": 0.01,
       "kind": "post"
     },
     {
-      "stage": "HF push & sync",
-      "day": "Dec 26",
+      "stage": "Hosting, push & sync",
       "hw": "CPU",
-      "usd": 0.1,
+      "usd": 0.17,
       "kind": "ops"
     }
   ],

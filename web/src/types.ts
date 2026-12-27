@@ -144,20 +144,20 @@ export interface SlmData {
       collapse_samples: Record<string, string>;
     };
   };
-  cost_ledger: Array<{ stage: string; day: string; hw: string; usd: number; kind: string }>;
+  cost_ledger: Array<{ stage: string; hw: string; usd: number; kind: string }>;
   recorded_examples: RecordedExample[];
 }
 
 export const MODEL_META: Record<ModelKey, { label: string; short: string; role: string; isHf: boolean }> = {
-  base: { label: "Base (2-epoch pretrain)", short: "base", role: "Raw biomedical completer", isHf: true },
-  sft: { label: "SFT (grounded QA)", short: "sft", role: "Single-passage baseline", isHf: true },
-  dpo: { label: "DPO (conservative)", short: "dpo", role: "Safe beta 0.1 run", isHf: true },
-  dpo_bold: { label: "DPO bold (collapse ablation)", short: "dpo_bold", role: "100% lazy refusal collapse", isHf: false },
-  grpo: { label: "GRPO (conservative)", short: "grpo", role: "Tight KL verifiable RL", isHf: true },
-  grpo_bold: { label: "GRPO bold (verifiable RL)", short: "grpo_bold", role: "No collapse, 98.21% grounding", isHf: false },
-  rlaif: { label: "RLAIF + PPO (conservative)", short: "rlaif", role: "Tight KL reward-model PPO", isHf: true },
-  rlaif_bold: { label: "RLAIF bold (collapse ablation)", short: "rlaif_bold", role: "100% lazy refusal collapse", isHf: false },
-  raft: { label: "RAFT (distractor reader)", short: "raft", role: "Multi-doc winner (20W / 0L)", isHf: true },
+  base: { label: "Pretrained Base", short: "Base", role: "Raw biomedical text completion", isHf: true },
+  sft: { label: "Supervised FT (SFT)", short: "SFT", role: "Grounded QA and refusal baseline", isHf: true },
+  dpo: { label: "DPO (Safe KL)", short: "DPO (safe)", role: "Preference-aligned, conservative KL", isHf: true },
+  dpo_bold: { label: "DPO (Loose KL, Over-Refusal)", short: "DPO (loose)", role: "Refusal reward-hacking ablation", isHf: true },
+  grpo: { label: "GRPO (Tight KL)", short: "GRPO (tight)", role: "Rule-based RL, exact filtering", isHf: true },
+  grpo_bold: { label: "GRPO (Tuned KL)", short: "GRPO (tuned)", role: "Best numeric grounding (98.2%)", isHf: true },
+  rlaif: { label: "RLAIF + PPO (Safe KL)", short: "RLAIF (safe)", role: "Reward-model PPO, conservative KL", isHf: true },
+  rlaif_bold: { label: "RLAIF + PPO (Loose KL, Over-Refusal)", short: "RLAIF (loose)", role: "Refusal reward-hacking ablation", isHf: true },
+  raft: { label: "RAFT (Multi-Doc RAG)", short: "RAFT (RAG)", role: "Finds evidence among distractors (20W / 0L)", isHf: true },
 };
 
 export const CORE_MODELS: ModelKey[] = ["base", "sft", "dpo", "grpo", "rlaif", "raft"];

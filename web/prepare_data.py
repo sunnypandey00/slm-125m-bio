@@ -109,19 +109,18 @@ def build_bundle() -> dict:
             )
 
     cost_ledger = [
-        {"stage": "Phases 0–4 data prep", "day": "Dec 25", "hw": "CPU shards", "usd": 1.05, "kind": "pretrain"},
-        {"stage": "Tokenize finish & audit", "day": "Dec 26", "hw": "CPU + smoke", "usd": 0.22, "kind": "pretrain"},
-        {"stage": "Pretrain epoch 1", "day": "Dec 26", "hw": "8×H100 (17m48s)", "usd": 10.09, "kind": "pretrain"},
-        {"stage": "Pretrain epoch 2", "day": "Dec 26", "hw": "8×H100 (17m42s)", "usd": 10.02, "kind": "pretrain"},
-        {"stage": "Grounded SFT", "day": "Dec 26", "hw": "4×H100 (2m24s)", "usd": 0.62, "kind": "post"},
-        {"stage": "True RAFT", "day": "Dec 26", "hw": "4×H100 (2m01s)", "usd": 0.51, "kind": "post"},
-        {"stage": "Bold RL + multi-doc eval", "day": "Dec 26", "hw": "1×H100 (8m14s)", "usd": 0.70, "kind": "eval"},
-        {"stage": "Six-model eval suite", "day": "Dec 26", "hw": "1×H100 (4m24s)", "usd": 0.30, "kind": "eval"},
-        {"stage": "Pool B rollouts", "day": "Dec 26", "hw": "1×H100 (2m30s)", "usd": 0.16, "kind": "post"},
-        {"stage": "GRPO alignment", "day": "Dec 26", "hw": "1×H100 (2m17s)", "usd": 0.15, "kind": "post"},
-        {"stage": "RLAIF + PPO", "day": "Dec 26", "hw": "1×H100 (1m38s)", "usd": 0.10, "kind": "post"},
-        {"stage": "DPO alignment", "day": "Dec 26", "hw": "1×H100 (37s)", "usd": 0.01, "kind": "post"},
-        {"stage": "HF push & sync", "day": "Dec 26", "hw": "CPU", "usd": 0.10, "kind": "ops"},
+        {"stage": "Data curation & tokenization", "hw": "CPU shards", "usd": 1.27, "kind": "pretrain"},
+        {"stage": "Pretrain epoch 1", "hw": "8×H100 (17m 48s)", "usd": 10.09, "kind": "pretrain"},
+        {"stage": "Pretrain epoch 2", "hw": "8×H100 (17m 42s)", "usd": 10.02, "kind": "pretrain"},
+        {"stage": "Supervised FT (SFT)", "hw": "4×H100 (2m 24s)", "usd": 0.62, "kind": "post"},
+        {"stage": "RAFT (multi-doc RAG)", "hw": "4×H100 (2m 01s)", "usd": 0.51, "kind": "post"},
+        {"stage": "KL ablations & multi-doc eval", "hw": "1×H100 (8m 14s)", "usd": 0.70, "kind": "eval"},
+        {"stage": "Evaluation suite", "hw": "1×H100 (4m 24s)", "usd": 0.30, "kind": "eval"},
+        {"stage": "On-policy rollouts", "hw": "1×H100 (2m 30s)", "usd": 0.16, "kind": "post"},
+        {"stage": "GRPO (tight KL)", "hw": "1×H100 (2m 17s)", "usd": 0.15, "kind": "post"},
+        {"stage": "RLAIF + PPO (safe KL)", "hw": "1×H100 (1m 38s)", "usd": 0.10, "kind": "post"},
+        {"stage": "DPO (safe KL)", "hw": "1×H100 (37s)", "usd": 0.01, "kind": "post"},
+        {"stage": "Hosting, push & sync", "hw": "CPU", "usd": 0.17, "kind": "ops"},
     ]
 
     return {
@@ -134,7 +133,7 @@ def build_bundle() -> dict:
             "gpt2_cpt": phase3["avg_gpt2_cpt"],
             "tokenizer_gain_pct": round((phase3["avg_bio_cpt"] / phase3["avg_gpt2_cpt"] - 1.0) * 100.0, 1),
             "best_val_ppl": 14.48,
-            "total_usd": 24.03,
+            "total_usd": 24.10,
         },
         "data": {
             "phase1": phase1,

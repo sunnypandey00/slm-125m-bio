@@ -44,9 +44,9 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
               <span className="figure-note">3.26B seen across 2 epochs, zero padding waste</span>
             </div>
             <div className="figure-item animate-rise animate-delay-3">
-              <span className="figure-num">$24.03</span>
+              <span className="figure-num">$24.10</span>
               <span className="figure-label">Total cloud compute</span>
-              <span className="figure-note">Data prep, 2-epoch pretrain, 9 variants, multi-doc evals</span>
+              <span className="figure-note">Data prep, pretraining, alignment, and live serving</span>
             </div>
           </div>
         </div>
@@ -58,7 +58,7 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
           <div className="section-head">
             <h2>Six checkpoints scored on unseen biomedical passages</h2>
             <p>
-              Toggle metrics to inspect where grounded SFT made the real leap and where conservative RL preserved safety without shifting greedy argmax.
+              Compare how each stage performs on multi-document retrieval, factual grounding, and safe abstention.
             </p>
           </div>
           <LeaderboardChart data={data} />
@@ -69,10 +69,10 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
       <section className="section section--ink">
         <div className="shell" style={{ display: "flex", flexDirection: "column", gap: "var(--space-lg)", alignItems: "flex-start" }}>
           <p className="statement-quote">
-            Tested on 4-passage distractor RAG, RAFT beat SFT with 20 wins and zero losses (66.7% ± 6.0%). Loosening KL on DPO and RLAIF caused 100% refusal collapse; verifiable GRPO stayed intact at 98.21% numeric grounding.
+            On multi-document RAG, RAFT beat SFT with 20 wins and zero losses (66.7% ± 6.0%). On clean QA, tuned verifiable GRPO reached 98.2% numeric grounding without refusal collapse.
           </p>
           <p style={{ maxWidth: "56ch" }}>
-            Position-swapped judging dropped 47.9% order flips during preference curation. Inspect the full conservative vs bold ablation, loss curves, and layer anatomy.
+            Position-swapped judging caught 47.9% order flips during preference curation. Explore the training curves, data hygiene funnel, and exact parameter layout.
           </p>
           <button type="button" className="btn btn--leaf" onClick={() => onNavigate("architecture")}>
             Inspect 125.8M architecture

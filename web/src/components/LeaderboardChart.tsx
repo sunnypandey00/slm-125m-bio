@@ -134,10 +134,10 @@ export function LeaderboardChart({ data }: { data: SlmData }) {
         </svg>
         <figcaption className="specimen-caption">
           {mode === "multidoc" && "4-passage distractor RAG (60 golden + 3 distractors, 60 no-golden): RAFT jumped F1 from 0.418 (SFT) to 0.724 (+30.6 pp)."}
-          {mode === "grounding" && "Share of generated numbers verified directly inside the source passage (D_eval, n=160). Verifiable GRPO bold reached 98.21%."}
-          {mode === "refusal" && "Harmonic mean of refusal precision and recall on clean single-passage D_eval (n=160)."}
+          {mode === "grounding" && "Share of generated numbers verified directly inside the source passage (n = 160). GRPO (tuned) reached 98.21%."}
+          {mode === "refusal" && "Harmonic mean of refusal precision and recall on held-out single-passage QA (n = 160)."}
           {mode === "winrate" && "Single-passage position-swapped judge (n = 60). Multi-doc RAFT vs SFT scored 66.7% ± 6.0% (20W / 0L, significant)."}
-          {mode === "ppl" && "Shared raw pretraining validation slice (val_bin[:4]). Lower is better; post-training reflects normal alignment tax."}
+          {mode === "ppl" && "Shared held-out raw biomedical validation slice. Lower is better; post-training reflects normal alignment tax."}
         </figcaption>
       </figure>
     </div>
