@@ -19,9 +19,9 @@ const STAGES: StageInfo[] = [
   { id: "sft", label: "SFT", sub: "11,627", x: 18, y: 184, w: 110, detail: "Loss-masked grounded QA plus 1,200 multi-task rows on held-out biomedical chunks, 9.99% refusal cap.", metric: "Grounding 72.3% to 97.7% (n=240)" },
   { id: "dpo", label: "DPO", sub: "Safe / Loose", x: 188, y: 116, w: 136, detail: "Branched directly from SFT on position-bias-filtered preference triplets (47.9% flips dropped).", metric: "Val reward acc 82.6%" },
   { id: "grpo", label: "GRPO", sub: "Tight / Tuned", x: 188, y: 184, w: 136, detail: "Branched directly from SFT using critic-free deterministic grounding and refusal rewards.", metric: "98.2% grounding (tuned, n=160)" },
-  { id: "rlaif", label: "RLAIF", sub: "PPO branch", x: 188, y: 252, w: 136, detail: "Branched directly from SFT with a Bradley-Terry reward model and KL-regularized PPO.", metric: "52.5% win rate vs SFT" },
+  { id: "rlaif", label: "RLAIF", sub: "Safe / Loose", x: 188, y: 252, w: 136, detail: "Branched directly from SFT with a Bradley-Terry reward model and KL-regularized PPO.", metric: "52.5% win rate vs SFT" },
   { id: "raft", label: "RAFT", sub: "20W / 0L", x: 188, y: 320, w: 136, detail: "Branched directly from SFT with 1 golden passage, 3 distractors, and 18.94% no-golden rows.", metric: "Multi-doc F1 0.724 vs SFT 0.418" },
-  { id: "eval", label: "Eval", sub: "9 models", x: 400, y: 184, w: 132, detail: "Held-out single-doc and 4-passage distractor benchmarks with position-swapped 95% CIs.", metric: "$23.93 training compute" },
+  { id: "eval", label: "Eval", sub: "9 models", x: 400, y: 184, w: 132, detail: "Evaluates Base, SFT, and all 7 RL/RAFT variants on single-doc and 4-passage distractor benchmarks with position-swapped 95% CIs.", metric: "$23.93 training compute" },
 ];
 
 export function PipelineSvg() {
@@ -48,7 +48,7 @@ export function PipelineSvg() {
           <path d="M 136 55 L 158 55" markerEnd="url(#pipe-arrow)" />
           <path d="M 276 55 L 298 55" markerEnd="url(#pipe-arrow)" />
           <path d="M 416 55 L 438 55" markerEnd="url(#pipe-arrow)" />
-          {/* Pretrain down to SFT */}
+          {/* Pretrain to SFT */}
           <path d="M 497 84 L 497 96 Q 497 102 491 102 L 79 102 Q 73 102 73 108 L 73 184" markerEnd="url(#pipe-arrow)" />
 
           {/* Parallel fan-out from SFT */}
@@ -123,7 +123,7 @@ export function PipelineSvg() {
           );
         })}
 
-        {/* Inner wrapper fixes transform override */}
+        {/* Prevent transform override */}
         <g transform="translate(494, 326)" aria-hidden="true">
           <g className="botanical-drift">
             {[0, 1, 2, 3].map((r) =>
