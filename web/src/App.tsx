@@ -40,7 +40,7 @@ function applyModeDom(mode: ThemeMode) {
   document.documentElement.dataset.mode = mode;
   window.localStorage.setItem("slm-mode", mode);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", mode === "dark" ? "#0e1013" : "#fbfaf5");
+  if (meta) meta.setAttribute("content", mode === "dark" ? "#101713" : "#fbfaf5");
 }
 
 export default function App() {
@@ -160,8 +160,8 @@ export default function App() {
               type="button"
               className="theme-toggle"
               onClick={toggleMode}
-              aria-label={mode === "dark" ? "Switch to Garden light mode" : "Switch to Console dark mode"}
-              title={mode === "dark" ? "Switch to Garden (light)" : "Switch to Console (dark)"}
+              aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             >
               {mode === "dark" ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
               <span className="theme-toggle-label">{mode === "dark" ? "Light" : "Dark"}</span>

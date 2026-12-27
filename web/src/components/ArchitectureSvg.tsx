@@ -89,7 +89,7 @@ export function ArchitectureSvg() {
                   fontFamily="var(--font-metric)"
                   fontSize="13"
                   fontWeight="500"
-                  style={{ fontVariantNumeric: "var(--font-num-style)" }}
+                  style={{ fontVariantNumeric: "var(--num-style)" }}
                 >
                   {pct.toFixed(pct < 1 ? 2 : 1)}%
                 </text>
@@ -109,7 +109,7 @@ export function ArchitectureSvg() {
             fontFamily="var(--font-metric)"
             fontSize="13"
             fontWeight="500"
-            style={{ fontVariantNumeric: "var(--font-num-style)" }}
+            style={{ fontVariantNumeric: "var(--num-style)" }}
           >
             125,848,320
           </text>

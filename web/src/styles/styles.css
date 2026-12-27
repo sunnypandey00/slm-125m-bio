@@ -1,7 +1,6 @@
-/* Hallmark · v2.0.0 · theme: garden + console (by request) · modes: light+dark · genre: editorial/modern-minimal · posture: committed · hero: stage · nav: edge-aligned · footer: mast · signature: animated pipeline specimen diagram and live nine-model leaderboard */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: animations restrained to transform/opacity/SVG-draw so both Garden and Console stay calm */
-/* Hallmark · answered F13 · Light Garden pairs Vollkorn/Hanken/Newsreader; Dark Console pairs Host Grotesk 400/500 with Atkinson Hyperlegible Mono strictly for measured values */
-/* Hallmark · waive 37 · light uses 3 families, dark uses 2 families · dual Garden and Console mode switcher never mixes both on one screen */
+/* Hallmark · v2.0.0 · theme: garden (by request) · modes: light+dark · genre: editorial · posture: committed · hero: stage · nav: edge-aligned · footer: mast · signature: animated pipeline specimen diagram and live nine-model leaderboard */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: animations restrained to transform/opacity/SVG-draw so Garden stays calm in both modes */
+/* Hallmark · answered F13 · Newsreader carries figure captions strictly while Hanken Grotesk handles body/labels/metrics and Vollkorn handles display headings */
 
 /* Layout container */
 .shell {
@@ -393,7 +392,7 @@
   line-height: 1.05;
   letter-spacing: var(--metric-tracking);
   color: var(--color-ink);
-  font-variant-numeric: var(--font-num-style);
+  font-variant-numeric: var(--num-style);
 }
 
 .figure-label {
@@ -644,7 +643,7 @@
   font-family: var(--font-metric);
   font-size: var(--text-sm);
   color: var(--color-muted);
-  font-variant-numeric: var(--font-num-style);
+  font-variant-numeric: var(--num-style);
 }
 
 .status-chip {
@@ -861,7 +860,7 @@
   line-height: 1.1;
   letter-spacing: var(--metric-tracking);
   color: var(--color-band-ink-num);
-  font-variant-numeric: var(--font-num-style);
+  font-variant-numeric: var(--num-style);
   white-space: nowrap;
 }
 

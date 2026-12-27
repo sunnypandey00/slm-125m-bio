@@ -111,7 +111,7 @@ export function ComputeView({ data }: { data: SlmData }) {
                       rx="2"
                       fill={c.kind === "pretrain" ? "var(--chart-1)" : c.kind === "post" ? "var(--chart-3)" : "var(--chart-ref)"}
                     />
-                    <text x="670" y={y + 14} fill="var(--color-ink)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-metric)" style={{ fontVariantNumeric: "var(--font-num-style)" }}>
+                    <text x="670" y={y + 14} fill="var(--color-ink)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-metric)" style={{ fontVariantNumeric: "var(--num-style)" }}>
                       ${c.usd.toFixed(2)}
                     </text>
                   </g>

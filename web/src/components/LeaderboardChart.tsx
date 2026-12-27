@@ -128,7 +128,7 @@ export function LeaderboardChart({ data }: { data: SlmData }) {
                   </g>
                 )}
 
-                <text x="610" y={y + 15} fill="var(--color-ink)" fontFamily="var(--font-metric)" fontSize="12.5" fontWeight={isLead ? "500" : "400"} style={{ fontVariantNumeric: "var(--font-num-style)" }}>
+                <text x="610" y={y + 15} fill="var(--color-ink)" fontFamily="var(--font-metric)" fontSize="12.5" fontWeight={isLead ? "500" : "400"} style={{ fontVariantNumeric: "var(--num-style)" }}>
                   {formatVal(key)}
                 </text>
               </g>

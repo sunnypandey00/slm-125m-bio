@@ -19,7 +19,7 @@ html, body {
   line-height: 1.58;
   letter-spacing: -0.004em;
   font-optical-sizing: auto;
-  font-variant-numeric: var(--font-num-style);
+  font-variant-numeric: var(--num-style);
   text-rendering: optimizeLegibility;
   scroll-padding-top: var(--nav-height);
   caret-color: var(--color-accent);
@@ -104,7 +104,7 @@ button, input, select, textarea {
 
 table, .num {
   font-family: var(--font-metric);
-  font-variant-numeric: var(--font-num-style);
+  font-variant-numeric: var(--num-style);
 }
 
 .data-table th {
