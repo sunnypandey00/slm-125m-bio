@@ -21,7 +21,7 @@ export function DataView({ data }: { data: SlmData }) {
 
   const funnel = [
     { label: "Streamed documents", val: 2800725, note: "Raw public parquet streams" },
-    { label: "After deterministic cleaning", val: 2758314, note: "2,034 boilerplate lines stripped" },
+    { label: "After deterministic cleaning", val: 2758314, note: "2,038 boilerplate lines stripped" },
     { label: "After LSH and exact dedup", val: 2757134, note: "1,100 near-dups removed in 12.2 s" },
     { label: "After 13-gram decontam", val: 2756961, note: "173 benchmark overlaps stripped" },
   ];

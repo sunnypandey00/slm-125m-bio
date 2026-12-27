@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -71,6 +72,21 @@ def build_bundle() -> dict:
         for r in p5_raw
         if r.get("event") == "eval"
     ]
+    # Add final epoch points
+    eval_steps = {pt["step"] for pt in eval_curve}
+    for sr in p5_samples:
+        st = sr.get("step")
+        if st in (3109, 6218) and st not in eval_steps:
+            eval_curve.append(
+                {
+                    "step": st,
+                    "epoch": 1 if st == 3109 else 2,
+                    "tokens_m": round(st * 524288 / 1e6, 1),
+                    "val_loss": round(float(math.log(sr["val_ppl"])), 4),
+                    "val_ppl": round(float(sr["val_ppl"]), 3),
+                }
+            )
+    eval_curve.sort(key=lambda pt: pt["step"])
 
     # Sample nine-model completions
     bold_single_path = os.path.join(POST_DATA, "bold_single_outputs.json")

@@ -4,7 +4,7 @@ import { ALL_MODELS, MODEL_META, type SlmData } from "../types";
 
 export function TrainingView({ data }: { data: SlmData }) {
   const sftLosses = data.post.sft_train.curve.filter((c) => typeof c.loss === "number").map((c) => c.loss as number);
-  const grpoRewards = data.post.grpo.curve.map((c) => c.reward);
+  const grpoRewards = data.post.grpo_bold.curve.map((c) => c.reward);
   const rlaifScores = data.post.rlaif.ppo_curve.map((c) => c.rm_score);
   const raftLosses = data.post.raft_train.curve.filter((c) => typeof c.loss === "number").map((c) => c.loss as number);
   const ab = data.evals.ablation;
@@ -32,7 +32,7 @@ export function TrainingView({ data }: { data: SlmData }) {
           </div>
           <div className="spark-grid">
             <SparkCard title="Supervised FT (SFT)" headline="0.930 loss" note="11,627 clean records, 9.99% refusal cap, 692 steps on 4×H100 ($0.62)." values={sftLosses} unit="cross-entropy loss" />
-            <SparkCard title="GRPO (Tuned KL)" headline="98.2% num" note="Deterministic rule-based RL avoided collapse and reached top grounding." values={grpoRewards} unit="reward" />
+            <SparkCard title="GRPO (Tuned KL)" headline="98.2% num" note="Mean reward rose 0.823 to 0.911 with zero collapse (n = 160 grounding)." values={grpoRewards} unit="reward" />
             <SparkCard title="RLAIF + PPO (Safe KL)" headline="52.5% win" note="Safe KL preserved answers; loose KL triggered 100% refusal hacking." values={rlaifScores} unit="RM score" />
             <SparkCard title="RAFT (Multi-Doc RAG)" headline="20W / 0L" note="Beat SFT significantly on 4-passage distractor RAG (F1 0.724 vs 0.418)." values={raftLosses} unit="RAFT loss" />
           </div>
@@ -44,7 +44,7 @@ export function TrainingView({ data }: { data: SlmData }) {
           <div className="section-head">
             <h2>Full nine-model comparison</h2>
             <p>
-              Loosening KL caused lazy-refusal collapse on DPO (loose) and RLAIF (loose). Rule-based GRPO (tuned) stayed grounded with zero collapse, while RAFT led multi-document RAG.
+              Measured on single-passage QA (n = 160) and 4-passage distractor RAG (n = 120). Loosening KL caused lazy-refusal collapse on DPO (loose) and RLAIF (loose); rule-based GRPO (tuned) stayed grounded.
             </p>
           </div>
           <div className="table-wrap" style={{ marginBottom: "var(--space-xl)" }}>

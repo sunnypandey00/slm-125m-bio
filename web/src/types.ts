@@ -124,7 +124,7 @@ export interface SlmData {
     raft_data: { records: number; train_count: number; val_count: number; no_golden_pct: number };
     raft_train: { epochs: number; steps: number; best_val_loss: number; best_val_ppl: number; usd_train: number; curve: Array<{ step: number; loss?: number; val_loss?: number }> };
     dpo_bold: { beta: number; lr: number; steps: number; val_reward_acc: number; val_mean_margin: number; usd_train: number };
-    grpo_bold: { kl_coef: number; mean_reward_first5: number; mean_reward_last5: number; usd_train: number };
+    grpo_bold: { kl_coef: number; mean_reward_first5: number; mean_reward_last5: number; usd_train: number; curve: Array<{ step: number; reward: number; kl: number }> };
     rlaif_bold: { kl_coef: number; ppo_steps: number; usd_train: number };
   };
   evals: {

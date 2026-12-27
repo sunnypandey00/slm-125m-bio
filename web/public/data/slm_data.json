@@ -1042,6 +1042,13 @@
         "val_ppl": 16.112
       },
       {
+        "step": 3109,
+        "epoch": 1,
+        "tokens_m": 1630.0,
+        "val_loss": 2.7707,
+        "val_ppl": 15.97
+      },
+      {
         "step": 3500,
         "epoch": 2,
         "tokens_m": 1835.0,
@@ -1082,6 +1089,13 @@
         "tokens_m": 3145.7,
         "val_loss": 2.6735,
         "val_ppl": 14.491
+      },
+      {
+        "step": 6218,
+        "epoch": 2,
+        "tokens_m": 3260.0,
+        "val_loss": 2.6728,
+        "val_ppl": 14.48
       }
     ],
     "samples": [
