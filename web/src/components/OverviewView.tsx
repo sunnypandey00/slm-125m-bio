@@ -68,12 +68,21 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
       {/* Editorial ink statement */}
       <section className="section section--ink">
         <div className="shell" style={{ display: "flex", flexDirection: "column", gap: "var(--space-lg)", alignItems: "flex-start" }}>
-          <p className="statement-quote">
-            On multi-document RAG, RAFT beat SFT with 20 wins and zero losses (66.7% ± 6.0%). On clean QA, tuned verifiable GRPO reached 98.2% numeric grounding without refusal collapse.
-          </p>
-          <p style={{ maxWidth: "56ch" }}>
-            Position-swapped judging caught 47.9% order flips during preference curation. Explore the training curves, data hygiene funnel, and exact parameter layout.
-          </p>
+          <h2>Three findings that held up</h2>
+          <ul className="findings-list">
+            <li>
+              <span className="findings-num">20W / 0L</span>
+              <span>RAFT beat SFT on multi-document RAG (66.7% ± 6.0%, +30.6 pp refusal F1).</span>
+            </li>
+            <li>
+              <span className="findings-num">98.2%</span>
+              <span>Tuned verifiable GRPO led numeric grounding without collapse; looser-KL DPO and PPO hit 100% lazy refusals.</span>
+            </li>
+            <li>
+              <span className="findings-num">47.9%</span>
+              <span>Position-swapped judging caught and dropped order-biased flips during preference curation.</span>
+            </li>
+          </ul>
           <button type="button" className="btn btn--leaf" onClick={() => onNavigate("architecture")}>
             Inspect 125.8M architecture
           </button>
