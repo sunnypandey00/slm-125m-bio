@@ -71,8 +71,8 @@ export function LeaderboardChart({ data }: { data: SlmData }) {
                   stroke={mode === "winrate" && t === 50 ? "var(--color-ink)" : "var(--color-rule)"}
                   strokeWidth={mode === "winrate" && t === 50 ? 1.2 : 1}
                 />
-                <text x={x} y={svgH - 20} textAnchor="middle" fill="var(--color-muted)" fontFamily="var(--font-body)" fontSize="12">
-                  {mode === "refusal" || mode === "multidoc" ? (t / 100).toFixed(2) : mode === "ppl" ? t : `${t}%`}
+                <text x={x} y={svgH - 20} textAnchor="middle" fill="var(--color-muted)" fontFamily="var(--font-body)" fontSize="12.5">
+                  {mode === "winrate" && t === 50 ? "50% (tie)" : mode === "refusal" || mode === "multidoc" ? (t / 100).toFixed(2) : mode === "ppl" ? t : `${t}%`}
                 </text>
               </g>
             );
@@ -100,16 +100,19 @@ export function LeaderboardChart({ data }: { data: SlmData }) {
                 </text>
 
                 {mode !== "winrate" ? (
-                  <rect
-                    className="svg-bar"
-                    x="116"
-                    y={y + 2}
-                    width={barW}
-                    height="18"
-                    rx="2"
-                    fill={isLead ? "var(--chart-1)" : key === "base" ? "var(--chart-ref)" : "var(--chart-2)"}
-                    style={{ animationDelay: `${i * 45}ms` }}
-                  />
+                  <>
+                    <rect x="116" y={y + 2} width="480" height="19" rx="3" fill="var(--color-paper-2)" />
+                    <rect
+                      className="svg-bar"
+                      x="116"
+                      y={y + 2}
+                      width={barW}
+                      height="19"
+                      rx="3"
+                      fill={isLead ? "var(--chart-1)" : key === "base" ? "var(--chart-ref)" : "var(--chart-2)"}
+                      style={{ animationDelay: `${i * 45}ms` }}
+                    />
+                  </>
                 ) : (
                   <g>
                     {wr ? (

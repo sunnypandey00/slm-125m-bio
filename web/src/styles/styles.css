@@ -409,6 +409,10 @@
   background: var(--color-paper-2);
 }
 
+.tab-pill:active {
+  transform: translateY(1px);
+}
+
 .tab-pill[aria-pressed="true"] {
   background: var(--color-ink);
   border-color: var(--color-ink);
@@ -883,8 +887,8 @@
   transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
 }
 
-.svg-node:hover {
-  opacity: 0.88;
+.svg-node:hover rect {
+  stroke: var(--color-accent);
 }
 
 .botanical-drift {

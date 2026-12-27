@@ -87,10 +87,10 @@ export function PipelineSvg() {
               <rect
                 width={w}
                 height="60"
-                rx="4"
-                fill={isSel ? "var(--color-ink)" : "var(--color-paper)"}
+                rx="5"
+                fill={isSel ? "var(--color-ink)" : "var(--color-paper-hi)"}
                 stroke={isSel ? "var(--color-ink)" : "var(--color-rule-2)"}
-                strokeWidth={isSel ? "1.5" : "1"}
+                strokeWidth={isSel ? "1.6" : "1"}
               />
               <text
                 x="12"
@@ -107,7 +107,7 @@ export function PipelineSvg() {
                 y="45"
                 fill={isSel ? "var(--color-accent-2)" : "var(--color-muted)"}
                 fontFamily="var(--font-body)"
-                fontSize="12"
+                fontSize="12.5"
                 fontWeight="500"
               >
                 {st.sub}
