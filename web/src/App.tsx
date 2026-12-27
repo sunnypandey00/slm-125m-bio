@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ArchitectureView } from "./components/ArchitectureView";
+import { ComputeView } from "./components/ComputeView";
 import { DataView } from "./components/DataView";
 import { OverviewView } from "./components/OverviewView";
 import { PlaygroundView } from "./components/PlaygroundView";
@@ -13,6 +14,7 @@ const NAV_ITEMS: Array<{ key: ViewKey; label: string; path: string; title: strin
   { key: "data", label: "Data", path: "/data", title: "Data - SLM-125M-Bio" },
   { key: "training", label: "Training", path: "/training", title: "Training - SLM-125M-Bio" },
   { key: "architecture", label: "Architecture", path: "/architecture", title: "Architecture - SLM-125M-Bio" },
+  { key: "compute", label: "Compute", path: "/compute", title: "Compute - SLM-125M-Bio" },
 ];
 
 function resolveViewFromUrl(): ViewKey {
@@ -149,7 +151,8 @@ export default function App() {
         {data && view === "playground" && <PlaygroundView data={data} />}
         {data && view === "data" && <DataView data={data} />}
         {data && view === "training" && <TrainingView data={data} />}
-        {data && view === "architecture" && <ArchitectureView data={data} />}
+        {data && view === "architecture" && <ArchitectureView onNavigate={navigate} />}
+        {data && view === "compute" && <ComputeView data={data} onNavigate={navigate} />}
       </main>
 
       <footer className="footer">

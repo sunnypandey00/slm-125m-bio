@@ -1,4 +1,4 @@
-export type ViewKey = "overview" | "playground" | "data" | "training" | "architecture";
+export type ViewKey = "overview" | "playground" | "data" | "training" | "architecture" | "compute";
 
 export type ModelKey = "base" | "sft" | "dpo" | "dpo_bold" | "grpo" | "grpo_bold" | "rlaif" | "rlaif_bold" | "raft";
 
