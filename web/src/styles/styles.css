@@ -22,8 +22,7 @@
   top: 0;
   z-index: var(--z-nav);
   height: var(--nav-height);
-  background: color-mix(in oklab, var(--color-paper) 94%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--color-paper);
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
@@ -183,7 +182,7 @@
 }
 
 .btn:disabled {
-  opacity: 0.55;
+  opacity: 0.72;
   cursor: not-allowed;
 }
 
@@ -365,8 +364,7 @@
 .specimen {
   background: var(--color-paper-2);
   border-radius: var(--radius-card);
-  outline: var(--rule-hair) solid var(--color-rule);
-  outline-offset: -1px;
+  border: var(--rule-hair) solid var(--color-rule);
   padding: var(--space-lg);
 }
 
@@ -559,8 +557,7 @@
 .output-well {
   background: var(--color-paper-2);
   border-radius: var(--radius-card);
-  outline: var(--rule-hair) solid var(--color-rule);
-  outline-offset: -1px;
+  border: var(--rule-hair) solid var(--color-rule);
   padding: var(--space-lg);
   display: flex;
   flex-direction: column;

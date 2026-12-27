@@ -1,18 +1,18 @@
 :root {
   /* Palette tokens */
-  --color-paper: oklch(95.8% 0.024 90);
-  --color-paper-2: oklch(92.6% 0.030 90);
-  --color-paper-3: oklch(89.0% 0.034 90);
-  --color-ink: oklch(23.0% 0.050 152);
-  --color-ink-2: oklch(33.0% 0.048 150);
-  --color-muted: oklch(46.0% 0.034 142);
-  --color-rule: oklch(83.0% 0.024 112);
-  --color-rule-2: oklch(68.0% 0.042 138);
-  --color-accent: oklch(46.0% 0.135 142);
-  --color-accent-dark: oklch(38.0% 0.120 142);
-  --color-accent-2: oklch(86.0% 0.075 128);
-  --color-accent-ink: oklch(97.0% 0.015 95);
-  --color-focus: oklch(46.0% 0.135 142);
+  --color-paper: oklch(97.8% 0.014 92);
+  --color-paper-2: oklch(94.8% 0.019 92);
+  --color-paper-3: oklch(91.5% 0.022 92);
+  --color-ink: oklch(18.0% 0.045 152);
+  --color-ink-2: oklch(25.0% 0.042 150);
+  --color-muted: oklch(37.0% 0.032 145);
+  --color-rule: oklch(78.0% 0.028 118);
+  --color-rule-2: oklch(58.0% 0.045 140);
+  --color-accent: oklch(42.0% 0.145 142);
+  --color-accent-dark: oklch(34.0% 0.130 142);
+  --color-accent-2: oklch(88.0% 0.070 128);
+  --color-accent-ink: oklch(98.5% 0.010 95);
+  --color-focus: oklch(42.0% 0.145 142);
   --color-clay: oklch(54.0% 0.140 46);
   --tint-moss: oklch(46.0% 0.135 142 / 0.11);
   --tint-clay: oklch(54.0% 0.140 46 / 0.10);
@@ -27,7 +27,7 @@
   --font-outlier: "Newsreader", ui-serif, Georgia, serif;
   --display-weight: 600;
   --tracking-display: -0.015em;
-  --text-sm: 0.875rem;
+  --text-sm: 0.9rem;
   --text-base: 1rem;
   --text-lg: 1.25rem;
   --text-title: clamp(1.35rem, 2vw, 1.75rem);

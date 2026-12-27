@@ -13,7 +13,7 @@ html, body {
   font-size: var(--text-base);
   line-height: 1.55;
   font-variant-numeric: oldstyle-nums;
-  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   scroll-padding-top: var(--nav-height);
   caret-color: var(--color-accent);
   scrollbar-color: var(--color-rule-2) var(--color-paper);
