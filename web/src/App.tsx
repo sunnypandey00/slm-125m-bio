@@ -30,10 +30,10 @@ type ThemeMode = "light" | "dark";
 
 function resolveInitialMode(): ThemeMode {
   const attr = document.documentElement.dataset.mode;
-  if (attr === "dark" || attr === "light") return attr;
+  if (attr === "light" || attr === "dark") return attr;
   const saved = window.localStorage.getItem("slm-mode");
-  if (saved === "dark" || saved === "light") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (saved === "light" || saved === "dark") return saved;
+  return "dark";
 }
 
 function applyModeDom(mode: ThemeMode) {
