@@ -62,27 +62,31 @@ export function TransformerBlockSvg() {
       <figure className="specimen" aria-label="Interactive Llama decoder block schematic">
         <svg viewBox="0 0 420 448" width="100%" role="img" aria-label="Decoder block signal flow from tokens through 12 layers to logits">
           {/* 12x decoder group box */}
-          <rect x="44" y="88" width="332" height="278" rx="8" fill="var(--tint-moss)" stroke="var(--color-rule-2)" strokeWidth="1" />
-          <text x="58" y="108" fill="var(--color-ink)" fontFamily="var(--font-body)" fontSize="12.5" fontWeight="600">
+          <rect x="34" y="84" width="352" height="296" rx="8" fill="var(--tint-moss)" stroke="var(--color-rule-2)" strokeWidth="1" />
+          <text x="48" y="102" fill="var(--color-ink)" fontFamily="var(--font-body)" fontSize="12" fontWeight="600">
             Repeated 12x (decoder stack)
           </text>
 
           {/* Main vertical flow rail */}
-          <line x1="210" y1="62" x2="210" y2="386" stroke="var(--color-rule-2)" strokeWidth="1.5" />
-          <line className="svg-flow" x1="210" y1="62" x2="210" y2="386" stroke="var(--color-accent)" strokeWidth="1.8" opacity="0.65" />
+          <line x1="210" y1="68" x2="210" y2="386" stroke="var(--color-rule-2)" strokeWidth="1.5" />
+          <line className="svg-flow" x1="210" y1="68" x2="210" y2="386" stroke="var(--color-accent)" strokeWidth="1.8" opacity="0.65" />
 
           {/* Residual skip rails */}
-          <path d="M 74 146 L 58 146 L 58 228 L 74 228" fill="none" stroke="var(--color-accent)" strokeWidth="1.3" opacity="0.7" />
-          <path d="M 74 268 L 58 268 L 58 348 L 74 348" fill="none" stroke="var(--color-accent)" strokeWidth="1.3" opacity="0.7" />
-          <text x="382" y="190" fill="var(--color-muted)" fontFamily="var(--font-body)" fontSize="12" textAnchor="end">+ res</text>
-          <text x="382" y="312" fill="var(--color-muted)" fontFamily="var(--font-body)" fontSize="12" textAnchor="end">+ res</text>
+          <path d="M 210 112 L 58 112 L 58 240 L 203 240" fill="none" stroke="var(--color-accent)" strokeWidth="1.4" opacity="0.78" />
+          <path d="M 210 249 L 58 249 L 58 368 L 203 368" fill="none" stroke="var(--color-accent)" strokeWidth="1.4" opacity="0.78" />
+          <circle cx="210" cy="240" r="7" fill="var(--color-paper-hi)" stroke="var(--color-accent)" strokeWidth="1.4" />
+          <text x="210" y="244" textAnchor="middle" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="600">+</text>
+          <circle cx="210" cy="368" r="7" fill="var(--color-paper-hi)" stroke="var(--color-accent)" strokeWidth="1.4" />
+          <text x="210" y="372" textAnchor="middle" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="600">+</text>
+          <text x="52" y="180" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="500" textAnchor="end">skip</text>
+          <text x="52" y="314" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="500" textAnchor="end">skip</text>
 
           <Node id="tok" y={16} h={52} title="Token Embedding" sub="16,384 x 768 (tied)" />
-          <Node id="norm1" y={120} h={48} title="Pre-RMSNorm" sub="zero-bias, eps 1e-5" />
-          <Node id="attn" y={180} h={54} title="Causal MHA + RoPE" sub="12 heads, dim 64, theta 10K" />
-          <Node id="norm2" y={246} h={48} title="Pre-RMSNorm" sub="residual stream norm" />
-          <Node id="mlp" y={306} h={50} title="SwiGLU MLP" sub="768 -> 3,072 -> 768" />
-          <Node id="head" y={382} h={52} title="RMSNorm + Tied LM Head" sub="logits over 16,384 tokens" />
+          <Node id="norm1" y={120} h={46} title="Pre-RMSNorm" sub="zero-bias, eps 1e-5" />
+          <Node id="attn" y={176} h={52} title="Causal MHA + RoPE" sub="12 heads, dim 64, theta 10K" />
+          <Node id="norm2" y={256} h={46} title="Pre-RMSNorm" sub="residual stream norm" />
+          <Node id="mlp" y={310} h={48} title="SwiGLU MLP" sub="768 -> 3,072 -> 768" />
+          <Node id="head" y={386} h={52} title="RMSNorm + Tied LM Head" sub="logits over 16,384 tokens" />
         </svg>
         <figcaption className="specimen-caption">
           Select any stage to inspect tensor shapes and why this block was chosen.

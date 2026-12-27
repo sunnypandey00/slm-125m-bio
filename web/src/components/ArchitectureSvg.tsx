@@ -35,7 +35,7 @@ const BLOCKS: BlockSpec[] = [
     label: "12× SwiGLU MLP (gate, up, down)",
     params: 84934656,
     formula: "12 × 3 × 768 × 3,072 = 84,934,656",
-    detail: "Gated SiLU feed-forward block accounts for 67.5% of total model capacity.",
+    detail: "Gated SiLU feed-forward block accounts for 67.49% of total model capacity.",
   },
 ];
 

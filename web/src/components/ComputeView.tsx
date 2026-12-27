@@ -121,7 +121,7 @@ export function ComputeView({ data, onNavigate }: { data: SlmData; onNavigate: (
               })}
             </svg>
             <figcaption className="specimen-caption">
-              Two 8xH100 pretraining epochs account for $20.11; the entire post-training and ablation suite ran under $3.
+              Two 8xH100 pretraining epochs account for $20.11 (83.4%); all post-training ($1.55) and eval/ablation runs ($1.00) totaled $2.55.
             </figcaption>
           </figure>
 
