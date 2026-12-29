@@ -1,4 +1,5 @@
 import { ArchitectureSvg } from "./ArchitectureSvg";
+import { RopeWheelSvg } from "./RopeWheelSvg";
 import { TransformerBlockSvg } from "./TransformerBlockSvg";
 import type { ViewKey } from "../types";
 
@@ -40,6 +41,7 @@ export function ArchitectureView({ onNavigate }: { onNavigate: (v: ViewKey) => v
             <h2>Core design choices</h2>
             <p>Modern decoder defaults that replaced GPT-2 components without adding unnecessary parameter overhead.</p>
           </div>
+          <RopeWheelSvg />
           <div className="table-wrap" style={{ marginBottom: "var(--space-xl)" }}>
             <table className="data-table">
               <thead>

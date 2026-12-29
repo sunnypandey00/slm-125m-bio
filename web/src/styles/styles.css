@@ -1108,6 +1108,55 @@
   animation: fadeSwap 620ms var(--ease-out) both;
 }
 
+.findings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .findings-grid {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+}
+
+.findings-art {
+  display: none;
+  width: 240px;
+  height: 240px;
+}
+
+@media (min-width: 960px) {
+  .findings-art {
+    display: block;
+  }
+}
+
+.gen-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-muted);
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.gen-wave-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wavePulse 900ms var(--ease-in-out) infinite;
+}
+
 /* Footer mast */
 .footer {
   border-top: var(--rule-hair) solid var(--color-rule-2);

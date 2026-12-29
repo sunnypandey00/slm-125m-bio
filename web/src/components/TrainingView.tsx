@@ -1,3 +1,4 @@
+import { KlCollapseSvg } from "./KlCollapseSvg";
 import { PretrainChart } from "./PretrainChart";
 import { SparkCard } from "./SparkCard";
 import { ALL_MODELS, MODEL_META, type SlmData } from "../types";
@@ -47,6 +48,7 @@ export function TrainingView({ data }: { data: SlmData }) {
               Measured on single-passage QA (n = 160) and 4-passage distractor RAG (n = 120). Loosening KL caused lazy-refusal collapse on DPO (loose) and RLAIF (loose); rule-based GRPO (tuned) stayed grounded.
             </p>
           </div>
+          <KlCollapseSvg />
           <div className="table-wrap" style={{ marginBottom: "var(--space-xl)" }}>
             <table className="data-table">
               <thead>

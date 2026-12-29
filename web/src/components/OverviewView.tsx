@@ -89,25 +89,59 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
 
       {/* Editorial ink statement */}
       <section className="section section--ink">
-        <div className="shell" style={{ display: "flex", flexDirection: "column", gap: "var(--space-lg)", alignItems: "flex-start" }}>
-          <h2>Three findings that held up</h2>
-          <ul className="findings-list">
-            <li>
-              <span className="findings-num">20W / 0L</span>
-              <span>RAFT beat SFT on multi-document RAG (66.7% ± 6.0%, +30.6 pp refusal F1).</span>
-            </li>
-            <li>
-              <span className="findings-num">98.2%</span>
-              <span>Tuned verifiable GRPO led numeric grounding without collapse; looser-KL DPO and PPO hit 100% lazy refusals.</span>
-            </li>
-            <li>
-              <span className="findings-num">47.9%</span>
-              <span>Position-swapped judging caught and dropped order-biased flips during preference curation.</span>
-            </li>
-          </ul>
-          <button type="button" className="btn btn--leaf" onClick={() => onNavigate("architecture")}>
-            Inspect 125.8M architecture
-          </button>
+        <div className="shell findings-grid">
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-lg)", alignItems: "flex-start" }}>
+            <h2>Three findings that held up</h2>
+            <ul className="findings-list">
+              <li>
+                <span className="findings-num">20W / 0L</span>
+                <span>RAFT beat SFT on multi-document RAG (66.7% ± 6.0%, +30.6 pp refusal F1).</span>
+              </li>
+              <li>
+                <span className="findings-num">98.2%</span>
+                <span>Tuned verifiable GRPO led numeric grounding without collapse; looser-KL DPO and PPO hit 100% lazy refusals.</span>
+              </li>
+              <li>
+                <span className="findings-num">47.9%</span>
+                <span>Position-swapped judging caught and dropped order-biased flips during preference curation.</span>
+              </li>
+            </ul>
+            <button type="button" className="btn btn--leaf" onClick={() => onNavigate("architecture")}>
+              Inspect 125.8M architecture
+            </button>
+          </div>
+
+          <svg className="findings-art" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+            <g className="botanical-drift">
+              {[0, 1, 2, 3, 4].map((r) =>
+                [0, 1, 2, 3, 4].map((c) => {
+                  const active = c <= r;
+                  const diag = c === r;
+                  return (
+                    <rect
+                      key={`${r}-${c}`}
+                      x={24 + c * 40}
+                      y={24 + r * 40}
+                      width="28"
+                      height="28"
+                      rx="5"
+                      fill={diag ? "var(--color-band-ink-num)" : active ? "color-mix(in oklab, var(--color-band-ink-num) 22%, transparent)" : "transparent"}
+                      stroke={active ? "var(--color-band-ink-num)" : "var(--color-band-ink-rule)"}
+                      strokeWidth="1.2"
+                      opacity={diag ? 0.92 : active ? 0.72 : 0.45}
+                    />
+                  );
+                })
+              )}
+              <path
+                className="svg-flow"
+                d="M 38 38 L 78 78 L 118 118 L 158 158 L 198 198"
+                stroke="var(--color-band-ink-fg)"
+                strokeWidth="1.5"
+                opacity="0.65"
+              />
+            </g>
+          </svg>
         </div>
       </section>
     </div>

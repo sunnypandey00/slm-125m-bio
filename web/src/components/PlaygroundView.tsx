@@ -358,7 +358,14 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                   {chatBusy && (
                     <div className="chat-msg chat-msg--bot">
                       <div className="chat-meta"><span>{MODEL_META[chatModel].label}</span></div>
-                      <p className="chat-body" style={{ color: "var(--color-muted)" }}>Generating response...</p>
+                      <p className="chat-body gen-status">
+                        <svg className="gen-wave" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                          <rect className="gen-wave-bar" x="2" y="3" width="4" height="10" rx="2" fill="var(--color-accent)" />
+                          <rect className="gen-wave-bar" x="10" y="3" width="4" height="10" rx="2" fill="var(--color-accent)" style={{ animationDelay: "140ms" }} />
+                          <rect className="gen-wave-bar" x="18" y="3" width="4" height="10" rx="2" fill="var(--color-accent)" style={{ animationDelay: "280ms" }} />
+                        </svg>
+                        Generating response...
+                      </p>
                     </div>
                   )}
                 </div>
