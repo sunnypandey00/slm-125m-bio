@@ -1,3 +1,4 @@
+import { BpeTokensSvg } from "./BpeTokensSvg";
 import { DataFunnelSvg } from "./DataFunnelSvg";
 import type { SlmData } from "../types";
 
@@ -107,6 +108,7 @@ export function DataView({ data }: { data: SlmData }) {
               <h2>Custom 16K BPE gain</h2>
               <p>4.89 chars/token versus GPT-2 50K at 4.06 chars/token (+20.4% tighter compression, exact round-trip verified).</p>
             </div>
+            <BpeTokensSvg />
             <figure className="specimen specimen--paper" aria-label="Tokenizer compression comparison chart">
               <div style={{ display: "flex", gap: "var(--space-lg)", fontSize: "var(--text-sm)", marginBottom: "var(--space-xs)" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--color-ink)", fontWeight: 500 }}>

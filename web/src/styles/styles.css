@@ -1157,6 +1157,59 @@
   animation: wavePulse 900ms var(--ease-in-out) infinite;
 }
 
+/* BPE token chips */
+.bpe-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.bpe-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.bpe-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.bpe-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.bpe-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-card);
+  font-family: var(--font-metric);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  animation: riseIn 320ms var(--ease-out) both;
+}
+
+.bpe-chip--bio {
+  background: var(--tint-moss);
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.bpe-chip--gpt {
+  background: var(--color-track);
+  border-color: var(--color-rule);
+  color: var(--color-muted);
+}
+
+.specimen:hover {
+  border-color: var(--color-rule-2);
+}
+
 /* Footer mast */
 .footer {
   border-top: var(--rule-hair) solid var(--color-rule-2);
