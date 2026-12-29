@@ -40,7 +40,7 @@ function applyModeDom(mode: ThemeMode) {
   document.documentElement.dataset.mode = mode;
   window.localStorage.setItem("slm-mode", mode);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", mode === "dark" ? "#101713" : "#fbfaf5");
+  if (meta) meta.setAttribute("content", mode === "dark" ? "#101713" : "#f5f4ec");
 }
 
 export default function App() {
@@ -65,14 +65,26 @@ export default function App() {
     applyModeDom(mode);
   }, [mode]);
 
-  const toggleMode = () => {
+  const toggleMode = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next: ThemeMode = mode === "dark" ? "light" : "dark";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
     if (!reduce && typeof doc.startViewTransition === "function") {
-      doc.startViewTransition(() => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const vt = doc.startViewTransition(() => {
         applyModeDom(next);
         setMode(next);
+      });
+      void vt.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+          { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
       });
       return;
     }
