@@ -47,8 +47,19 @@ export default function App() {
   const [view, setView] = useState<ViewKey>("overview");
   const [mode, setMode] = useState<ThemeMode>(() => resolveInitialMode());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollProg, setScrollProg] = useState(0);
   const [data, setData] = useState<SlmData | null>(null);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProg(h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [view]);
 
   useEffect(() => {
     applyModeDom(mode);
@@ -178,6 +189,11 @@ export default function App() {
             </button>
           </div>
         </div>
+        <div
+          className="scroll-bar"
+          aria-hidden="true"
+          style={{ transform: `scaleX(${scrollProg})` }}
+        />
       </header>
 
       <main>

@@ -34,17 +34,39 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
         <div className="shell">
           <div className="figures-row">
             <div className="figure-item animate-rise animate-delay-1">
-              <span className="figure-num">125.8M</span>
+              <div className="figure-head">
+                <span className="figure-num">125.8M</span>
+                <svg className="figure-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="4" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+                  <rect x="3" y="10" width="18" height="4" rx="1.5" stroke="currentColor" strokeWidth="1.5" opacity="0.72" />
+                  <rect x="3" y="16" width="18" height="4" rx="1.5" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
+                </svg>
+              </div>
               <span className="figure-label">Verified Llama parameters</span>
               <span className="figure-note">Random init, tied embeddings, 12 layers, 16,384 vocab</span>
             </div>
             <div className="figure-item animate-rise animate-delay-2">
-              <span className="figure-num">1.63B</span>
+              <div className="figure-head">
+                <span className="figure-num">1.63B</span>
+                <svg className="figure-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7h6M14 7h6M4 12h10M18 12h2M4 17h4M12 17h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  <circle cx="12" cy="7" r="1.5" fill="currentColor" />
+                  <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+                  <circle cx="10" cy="17" r="1.5" fill="currentColor" />
+                </svg>
+              </div>
               <span className="figure-label">Packed training tokens</span>
               <span className="figure-note">3.26B seen across 2 epochs, zero padding waste</span>
             </div>
             <div className="figure-item animate-rise animate-delay-3">
-              <span className="figure-num">$23.93</span>
+              <div className="figure-head">
+                <span className="figure-num">$23.93</span>
+                <svg className="figure-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+                  <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" opacity="0.35" />
+                </svg>
+              </div>
               <span className="figure-label">Total training compute</span>
               <span className="figure-note">Data prep, pretraining, alignment, and evals</span>
             </div>

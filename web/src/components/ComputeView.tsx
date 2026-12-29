@@ -1,3 +1,4 @@
+import { ComputeRingSvg } from "./ComputeRingSvg";
 import type { SlmData } from "../types";
 
 export function ComputeView({ data }: { data: SlmData }) {
@@ -11,18 +12,15 @@ export function ComputeView({ data }: { data: SlmData }) {
   const grand = totals.pretrain + totals.post + totals.eval;
 
   const groups = [
-    { key: "pretrain", label: "Data & Pretraining", usd: totals.pretrain, fill: "var(--chart-1)" },
-    { key: "post", label: "Post-Training (SFT, RL, RAFT)", usd: totals.post, fill: "var(--chart-3)" },
-    { key: "eval", label: "Evals & KL Ablations", usd: totals.eval, fill: "var(--chart-ref)" },
+    { key: "pretrain", label: "Data & Pretraining", usd: totals.pretrain, fill: "var(--chart-1)", note: "8xH100 DDP pretraining + corpus prep" },
+    { key: "post", label: "Post-Training (SFT, RL, RAFT)", usd: totals.post, fill: "var(--chart-3)", note: "4xH100 SFT, DPO, GRPO, RLAIF, RAFT" },
+    { key: "eval", label: "Evals & KL Ablations", usd: totals.eval, fill: "var(--chart-ref)", note: "Single-doc, multi-doc, and KL sweeps" },
   ];
 
-  let cursor = 0;
-  const segments = groups.map((g) => {
-    const share = (g.usd / grand) * 100;
-    const seg = { ...g, share, start: cursor };
-    cursor += share;
-    return seg;
-  });
+  const segments = groups.map((g) => ({
+    ...g,
+    share: (g.usd / grand) * 100,
+  }));
 
   return (
     <div className="animate-view">
@@ -53,34 +51,7 @@ export function ComputeView({ data }: { data: SlmData }) {
             </div>
           </div>
 
-          <figure className="specimen" aria-label="Compute allocation stacked bar">
-            <svg viewBox="0 0 760 66" width="100%" role="img" aria-label="Stacked horizontal bar of compute share by category">
-              {segments.map((s) => (
-                <rect
-                  key={s.key}
-                  className="svg-bar"
-                  x={10 + (s.start / 100) * 740}
-                  y={16}
-                  width={Math.max(5, (s.share / 100) * 740 - 2)}
-                  height={32}
-                  rx="2"
-                  fill={s.fill}
-                />
-              ))}
-            </svg>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-lg)", marginTop: "var(--space-sm)" }}>
-              {segments.map((s) => (
-                <div key={s.key} style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)", fontSize: "var(--text-sm)" }}>
-                  <span style={{ width: 11, height: 11, borderRadius: 2, background: s.fill, display: "inline-block" }} aria-hidden="true" />
-                  <span style={{ color: "var(--color-ink)", fontWeight: 500 }}>{s.label}</span>
-                  <span className="num" style={{ color: "var(--color-muted)" }}>${s.usd.toFixed(2)} ({s.share.toFixed(1)}%)</span>
-                </div>
-              ))}
-            </div>
-            <figcaption className="specimen-caption">
-              Includes container startup and teardown overhead. Synthetic data generation and swapped judging ran on free-tier Gemini endpoints ($0).
-            </figcaption>
-          </figure>
+          <ComputeRingSvg slices={segments} grand={grand} />
         </div>
       </section>
 

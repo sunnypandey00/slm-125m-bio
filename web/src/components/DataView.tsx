@@ -1,3 +1,4 @@
+import { DataFunnelSvg } from "./DataFunnelSvg";
 import type { SlmData } from "../types";
 
 export function DataView({ data }: { data: SlmData }) {
@@ -78,6 +79,7 @@ export function DataView({ data }: { data: SlmData }) {
               <h2>Hygiene funnel</h2>
               <p>637,381 evaluation 13-grams loaded from PubMedQA and MedMCQA. Training and evaluation splits remain strictly disjoint.</p>
             </div>
+            <DataFunnelSvg />
             <div className="table-wrap">
               <table className="data-table">
                 <thead>
