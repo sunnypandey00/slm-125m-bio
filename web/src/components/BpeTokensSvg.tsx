@@ -11,20 +11,20 @@ const TERMS: SampleTerm[] = [
   {
     id: "tb",
     label: "Mycobacterium tuberculosis",
-    bio: ["Myco", "bacterium", " tuber", "culosis"],
-    gpt2: ["My", "cob", "acter", "ium", " tub", "erc", "ul", "osis"],
+    bio: ["Myc", "obacterium", " tuberculosis"],
+    gpt2: ["My", "c", "ob", "acter", "ium", " tuberculosis"],
   },
   {
-    id: "pk",
-    label: "pharmacokinetics",
-    bio: ["pharmaco", "kinetics"],
-    gpt2: ["ph", "arm", "ac", "ok", "inet", "ics"],
+    id: "hcc",
+    label: "hepatocellular carcinoma",
+    bio: ["he", "pat", "ocellular", " carcinoma"],
+    gpt2: ["he", "p", "ato", "cell", "ular", " carcin", "oma"],
   },
   {
-    id: "hba1c",
-    label: "hypertriglyceridemia",
-    bio: ["hyper", "triglycerid", "emia"],
-    gpt2: ["hyper", "tr", "ig", "ly", "cer", "id", "emia"],
+    id: "ihc",
+    label: "immunohistochemistry",
+    bio: ["immun", "ohist", "ochemistry"],
+    gpt2: ["im", "mun", "oh", "ist", "ochemistry"],
   },
 ];
 
@@ -72,7 +72,7 @@ export function BpeTokensSvg() {
       </div>
 
       <figcaption className="specimen-caption">
-        Illustrative subword split showing why domain-trained 16K BPE achieves 4.89 vs 4.06 chars/token (+20.4% measured compression).
+        Exact measured token splits from Sunny8804/slm-125m-bio-base (16K BPE) versus GPT-2 (50K): 4.89 vs 4.06 chars/token overall (+20.4%).
       </figcaption>
     </figure>
   );
