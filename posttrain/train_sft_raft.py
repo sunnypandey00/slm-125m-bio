@@ -357,7 +357,7 @@ def run_stage1_instruct_remote(epochs: int = 3, lr: float = 5e-5) -> dict:
 
     inst_outs = _batch_generate(inst_model, tok, prompts, device, max_new_tokens=160, batch_size=32)
 
-    # Pick 6 showcase rows
+    # Sample eval outputs
     showcase_idx = []
     seen_t = set()
     for idx, r in enumerate(eval_rows):
@@ -549,7 +549,7 @@ def run_stage2_sft_remote(epochs: int = 3, lr: float = 4e-5) -> dict:
     inst_shared, inst_shared_outs = eval_closed(inst_model, shared_rows)
     inst_grounded, inst_raft_outs = eval_grounded(inst_model, raft_val_rows)
 
-    # Build 10 comparisons
+    # Collect eval samples
     samples = []
     for k in range(min(4, len(shared_rows))):
         samples.append(
@@ -728,7 +728,7 @@ def run_stage3_raft_remote(
     raft_c, raft_c_outs = eval_closed(raft_model, shared_eval)
     par_c, par_c_outs = eval_closed(parent_model, shared_eval)
 
-    # Pick 10 samples
+    # Sample eval outputs
     samples = []
     ans_idx = [i for i, r in enumerate(raft_eval) if r.get("answerable", True)][:5]
     ref_idx = [i for i, r in enumerate(raft_eval) if not r.get("answerable", True)][:3]

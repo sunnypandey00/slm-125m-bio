@@ -454,7 +454,7 @@ def medgemma_final_judge_remote() -> dict:
     params = SamplingParams(temperature=0.0, max_tokens=28)
     print(f"[final_judge] loaded {JUDGE_MODEL_ID} in {time.time()-t0:.1f}s", flush=True)
 
-    # 1. Pointwise scoring
+    # Run pointwise scoring
     pw_meta: list[tuple[str, str]] = []
     pw_prompts: list[str] = []
 
@@ -507,7 +507,7 @@ def medgemma_final_judge_remote() -> dict:
                     "n_scored": len(vals),
                 }
 
-    # 2. Swapped head-to-head
+    # Run swapped head-to-head
     challengers = [m for m in model_names if m not in ("base", "sft_v2")]
     sw_meta: list[str] = []
     sw_prompts: list[str] = []

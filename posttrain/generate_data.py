@@ -21,7 +21,7 @@ hf_vol = modal.Volume.from_name("slm-v2-hf-cache", create_if_missing=True)
 CPU_VOLUMES = {config.DATA_ROOT: data_vol}
 GPU_VOLUMES = {config.DATA_ROOT: data_vol, "/hf_cache": hf_vol}
 
-# V2 directory paths
+# Output directory paths
 POST_V2_DIR = f"{config.DATA_ROOT}/post_v2"
 POOLS_V2_DIR = f"{POST_V2_DIR}/pools"
 RAW_V2_DIR = f"{POST_V2_DIR}/raw"
@@ -270,7 +270,7 @@ def build_pools_v2_remote(
     n_c: int = 600,
     n_d: int = 600,
 ) -> dict:
-    # Build v2 pools
+    # Build disjoint pools
     import glob
 
     t0 = time.time()
@@ -532,7 +532,7 @@ def bulk_gen_v2_remote(
             "tok_per_sec": round(out_toks / max(1.0, time.time() - t_split), 1),
         }
 
-    # 1. RL prompts
+    # Generate RL prompts
     rl_items: list[dict] = []
     for i in range(min(n_rl, len(b_docs))):
         d = b_docs[i]
@@ -549,7 +549,7 @@ def bulk_gen_v2_remote(
         )
     run_split("rl_prompts", rl_items, f"{RAW_V2_DIR}/rl_prompts_raw.jsonl", is_instruct=False)
 
-    # 2. Instruct rows
+    # Generate instruct rows
     if not stopped_budget:
         inst_items: list[dict] = []
         for i in range(n_instruct):
@@ -570,7 +570,7 @@ def bulk_gen_v2_remote(
             )
         run_split("instruct", inst_items, f"{RAW_V2_DIR}/instruct_raw.jsonl", is_instruct=True)
 
-    # 3. RAFT rows
+    # Generate RAFT rows
     if not stopped_budget:
         raft_items: list[dict] = []
         n_a = len(a_docs)
@@ -599,7 +599,7 @@ def bulk_gen_v2_remote(
             )
         run_split("raft", raft_items, f"{RAW_V2_DIR}/raft_raw.jsonl", is_instruct=False)
 
-    # 4. Raw QA
+    # Generate QA rows
     if not stopped_budget:
         qa_items: list[dict] = []
         n_a = len(a_docs)
@@ -635,7 +635,7 @@ def bulk_gen_v2_remote(
 
 @app.local_entrypoint()
 def build_pools():
-    # Build v2 pools
+    # Build disjoint pools
     res = build_pools_v2_remote.remote()
     os.makedirs("analytics", exist_ok=True)
     with open("analytics/v2_pools_audit.json", "w", encoding="utf-8") as fh:
@@ -675,7 +675,7 @@ def topup_qa_and_eval_remote(
     max_usd: float = 3.20,
     model_id: str = GEN_MODEL_ID,
 ) -> dict:
-    # Generate topup splits
+    # Generate QA splits
     from vllm import LLM, SamplingParams
 
     t0 = time.time()
@@ -852,7 +852,7 @@ def topup_qa_and_eval_remote(
     if not stopped_budget:
         run_items("eval_raft", build_raft_split(d_docs, "eval_raft", 2029), f"{RAW_V2_DIR}/eval_raft_raw.jsonl")
 
-    # Run QA topup
+    # Generate QA pairs
     if not stopped_budget:
         run_items(
             "qa_topup",
@@ -877,7 +877,7 @@ def topup_qa_and_eval_remote(
 
 @app.local_entrypoint()
 def topup_qa(n_qa_topup: int = 36_000, max_usd: float = 3.20):
-    # Launch topup job
+    # Launch QA generation
     res = topup_qa_and_eval_remote.remote(n_qa_topup=n_qa_topup, max_usd=max_usd)
     os.makedirs("analytics", exist_ok=True)
     with open("analytics/v2_topup_summary.json", "w", encoding="utf-8") as fh:

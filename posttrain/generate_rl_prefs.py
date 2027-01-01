@@ -382,7 +382,7 @@ def judge_prefs_medgemma_remote(
 
     params_pw = SamplingParams(temperature=0.0, max_tokens=28)
 
-    # Pass 1: Pointwise
+    # Run pointwise scoring
     pw_jobs: list[tuple[int, int, str]] = []
     injected_refusal_prompts = 0
     for p_idx, row in enumerate(rollouts):
@@ -474,7 +474,7 @@ def judge_prefs_medgemma_remote(
         flush=True,
     )
 
-    # Pass 2: Swapped pairwise
+    # Run swapped pairwise
     pair_prompts: list[str] = []
     for cp in cand_pairs:
         ans_str = "YES" if cp["answerable"] else "NO (must refuse)"
@@ -625,7 +625,7 @@ def judge_prefs_medgemma_remote(
 
 @app.local_entrypoint()
 def rollouts_and_smoke(n_smoke: int = 20):
-    # Rollouts plus smoke
+    # Generate candidate rollouts
     r_sum = gen_rollouts_remote.remote()
     s_sum = judge_prefs_medgemma_remote.remote(max_prompts=n_smoke, is_smoke=True, max_usd=0.90)
     os.makedirs("analytics", exist_ok=True)
@@ -638,7 +638,7 @@ def rollouts_and_smoke(n_smoke: int = 20):
 
 @app.local_entrypoint()
 def smoke_judge(n_smoke: int = 20):
-    # Run smoke judge
+    # Run sample judge
     s_sum = judge_prefs_medgemma_remote.remote(max_prompts=n_smoke, is_smoke=True, max_usd=0.90)
     os.makedirs("analytics", exist_ok=True)
     with open("analytics/v2_judge_smoke_20.json", "w", encoding="utf-8") as fh:

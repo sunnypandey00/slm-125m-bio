@@ -53,7 +53,7 @@ export function PipelineSvg() {
           {/* Instruct to SFT */}
           <path d="M 490 78 L 490 94 Q 490 100 484 100 L 76 100 Q 70 100 70 106 L 70 190" markerEnd="url(#pipe-arrow)" />
 
-          {/* SFT to 3 parallel RL */}
+          {/* Parallel RL fan-out */}
           <path d="M 124 219 L 144 219 L 144 149 L 166 149" markerEnd="url(#pipe-arrow)" />
           <path d="M 124 219 L 166 219" markerEnd="url(#pipe-arrow)" />
           <path d="M 124 219 L 144 219 L 144 289 L 166 289" markerEnd="url(#pipe-arrow)" />
@@ -61,7 +61,7 @@ export function PipelineSvg() {
           {/* DPO to RAFT */}
           <path d="M 282 149 L 320 149" markerEnd="url(#pipe-arrow)" />
 
-          {/* Fan-in to Dual Eval */}
+          {/* Eval fan-in rails */}
           <path d="M 432 149 L 444 149 L 444 219 L 454 219" markerEnd="url(#pipe-arrow)" />
           <path d="M 282 219 L 454 219" markerEnd="url(#pipe-arrow)" />
           <path d="M 282 289 L 444 289 L 444 219 L 454 219" markerEnd="url(#pipe-arrow)" />

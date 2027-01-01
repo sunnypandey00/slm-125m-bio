@@ -235,7 +235,7 @@ def _eval_rl_gate(rl_model, sft_model, tok, device, tag: str) -> dict:
     rl_c, rl_c_outs = score_closed(rl_model, shared_val)
     sft_c, sft_c_outs = score_closed(sft_model, shared_val)
 
-    # Pick 10 samples
+    # Sample eval outputs
     samples = []
     ans_idx = [i for i, r in enumerate(prefs_val) if r.get("answerable", True)][:5]
     ref_idx = [i for i, r in enumerate(prefs_val) if not r.get("answerable", True)][:3]
@@ -297,7 +297,7 @@ def run_dpo_v2_remote(
     batch_size: int = 16,
     grad_accum: int = 2,
 ) -> dict:
-    # Train DPO v2
+    # Train DPO policy
     import torch
     import torch.nn.functional as F
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -509,7 +509,7 @@ def run_grpo_v2_remote(
     lr: float = 1.2e-5,
     max_usd: float = 1.50,
 ) -> dict:
-    # Train GRPO v2
+    # Train GRPO policy
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -695,7 +695,7 @@ def run_rlaif_ppo_v2_remote(
     ppo_lr: float = 1e-5,
     max_usd: float = 1.60,
 ) -> dict:
-    # Train RLAIF+PPO v2
+    # Train PPO policy
     import torch
     import torch.nn as nn
     import torch.nn.functional as F
@@ -928,7 +928,7 @@ def run_rlaif_ppo_v2_remote(
 
 @app.local_entrypoint()
 def dpo_v2(beta: float = 2.0, nll_alpha: float = 0.25, lr: float = 1.2e-5, epochs: int = 2, refusal_cap: float = 0.08):
-    # Launch DPO v2
+    # Launch DPO training
     res = run_dpo_v2_remote.remote(beta=beta, nll_alpha=nll_alpha, lr=lr, epochs=epochs, refusal_cap=refusal_cap)
     os.makedirs("analytics", exist_ok=True)
     with open("analytics/v2_dpo.json", "w", encoding="utf-8") as fh:
@@ -938,7 +938,7 @@ def dpo_v2(beta: float = 2.0, nll_alpha: float = 0.25, lr: float = 1.2e-5, epoch
 
 @app.local_entrypoint()
 def grpo_v2(n_prompts: int = 1200, kl_coef: float = 0.04, lr: float = 1.2e-5):
-    # Launch GRPO v2
+    # Launch GRPO training
     res = run_grpo_v2_remote.remote(n_prompts=n_prompts, kl_coef=kl_coef, lr=lr)
     os.makedirs("analytics", exist_ok=True)
     with open("analytics/v2_grpo.json", "w", encoding="utf-8") as fh:
@@ -948,7 +948,7 @@ def grpo_v2(n_prompts: int = 1200, kl_coef: float = 0.04, lr: float = 1.2e-5):
 
 @app.local_entrypoint()
 def rlaif_v2(ppo_steps: int = 180, kl_coef: float = 0.05, ppo_lr: float = 1e-5):
-    # Launch RLAIF v2
+    # Launch PPO training
     res = run_rlaif_ppo_v2_remote.remote(ppo_steps=ppo_steps, kl_coef=kl_coef, ppo_lr=ppo_lr)
     os.makedirs("analytics", exist_ok=True)
     with open("analytics/v2_rlaif.json", "w", encoding="utf-8") as fh:

@@ -304,7 +304,7 @@ def curate_v2_remote(
     target_qa_grounded: int = 2_000,
     n_shared_eval: int = 500,
 ) -> dict:
-    # Curate v2 datasets
+    # Curate posttrain datasets
     from transformers import AutoTokenizer
 
     t0 = time.time()
@@ -324,7 +324,7 @@ def curate_v2_remote(
         holdout_ngrams |= pc.word_ngrams(r.get("text", ""), 13)
     print(f"[curate] loaded pools + {len(holdout_ngrams):,} holdout ngrams in {time.time()-t0:.1f}s", flush=True)
 
-    # 1. Curate QA
+    # Curate QA split
     qa_raw_all = _read_jsonl(f"{RAW_V2_DIR}/qa_topup_raw.jsonl") + _read_jsonl(f"{RAW_V2_DIR}/qa_raw.jsonl")
     qa_drops = defaultdict(int)
     qa_closed_cand: list[dict] = []
@@ -406,7 +406,7 @@ def curate_v2_remote(
     rng.shuffle(sft_train_all)
     print(f"[curate] QA done: closed={len(qa_closed_sel)} grounded={len(qa_grounded_sel)} shared_eval={len(eval_qa_shared)} ({time.time()-t0:.1f}s)", flush=True)
 
-    # 2. Curate Instruct
+    # Curate instruct split
     inst_raw = _read_jsonl(f"{RAW_V2_DIR}/instruct_raw.jsonl")
     inst_drops = defaultdict(int)
     inst_clean: list[dict] = []
@@ -451,7 +451,7 @@ def curate_v2_remote(
     inst_train = inst_clean[inst_val_n:]
     print(f"[curate] Instruct done: train={len(inst_train)} val={len(inst_val)} ({time.time()-t0:.1f}s)", flush=True)
 
-    # 3. Curate RAFT
+    # Curate RAFT split
     raft_raw = _read_jsonl(f"{RAW_V2_DIR}/raft_raw.jsonl")
     raft_drops = defaultdict(int)
     raft_ans: list[dict] = []
@@ -502,7 +502,7 @@ def curate_v2_remote(
     rng.shuffle(raft_clean)
     print(f"[curate] RAFT done: train={len(raft_clean)} ref={len(raft_ref)} ({time.time()-t0:.1f}s)", flush=True)
 
-    # 4. Curate RL + Eval
+    # Curate eval splits
     def clean_eval_qa(rows: list[dict]) -> list[dict]:
         out = []
         for r in rows:
