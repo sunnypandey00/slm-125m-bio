@@ -242,6 +242,13 @@ export default function App() {
             <p className="disclaimer-note">
               Built 100% from scratch for research and engineering study. Not medical advice.
             </p>
+            <p className="disclaimer-note">
+              © 2027{" "}
+              <a href="https://github.com/sunnypandey00" target="_blank" rel="noreferrer" style={{ color: "var(--color-ink)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                Sunny Pandey
+              </a>
+              . Released under the Apache 2.0 License.
+            </p>
           </div>
           <div className="footer-links">
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-base" target="_blank" rel="noreferrer">Base</a>
