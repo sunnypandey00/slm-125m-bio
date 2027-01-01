@@ -42,7 +42,7 @@ export function TrainingView({ data }: { data: SlmData }) {
             <SparkCard
               title="Stage 3: DPO"
               headline="80.8% win"
-              note={`${data.post.dpo.train_pairs.toLocaleString()} MedGemma-2 pairs, length-normalized beta ${data.post.dpo.beta}.`}
+              note={`${data.post.dpo.train_pairs.toLocaleString()} train / ${data.post.dpo.val_pairs} val MedGemma-2 pairs, beta ${data.post.dpo.beta}.`}
               values={data.post.dpo.curve}
               unit="DPO loss"
             />
