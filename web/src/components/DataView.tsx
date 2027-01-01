@@ -84,7 +84,17 @@ export function DataView({ data }: { data: SlmData }) {
         <div className="shell">
           <div className="section-head">
             <h2>Post-training dataset curation</h2>
-            <p>{pc.raw_total.toLocaleString()} raw synthetic rows filtered to zero-leakage splits ({pc.doc_overlap} overlap).</p>
+            <p>
+              {pc.raw_total.toLocaleString()} raw synthetic rows filtered to 54,229 zero-leakage rows ({pc.doc_overlap} overlap).{" "}
+              <a
+                href="https://huggingface.co/datasets/Sunny8804/slm-125m-bio-posttrain"
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: "var(--color-ink)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+              >
+                Browse dataset on Hugging Face
+              </a>
+            </p>
           </div>
           <div className="table-wrap">
             <table className="data-table">

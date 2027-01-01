@@ -4,7 +4,7 @@ A **125.8M-parameter biomedical Llama-style Small Language Model** trained **100
 
 > **Research showcase only — not medical advice.**
 
-**[Live Demo](https://slm-125m-bio.sunny-ml.workers.dev)** | **[Hugging Face Models](https://huggingface.co/Sunny8804)** | **[Live API](https://mesunnypandey2016--slm-125m-bio-api-web-app.us-east.modal.run/models)**
+**[Live Demo](https://slm-125m-bio.sunny-ml.workers.dev)** | **[Hugging Face Models](https://huggingface.co/Sunny8804)** | **[Post-Training Dataset](https://huggingface.co/datasets/Sunny8804/slm-125m-bio-posttrain)** | **[Live API](https://mesunnypandey2016--slm-125m-bio-api-web-app.us-east.modal.run/models)**
 
 ---
 

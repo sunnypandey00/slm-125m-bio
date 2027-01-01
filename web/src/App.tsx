@@ -257,6 +257,7 @@ export default function App() {
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-grpo" target="_blank" rel="noreferrer">GRPO</a>
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-rlaif" target="_blank" rel="noreferrer">RLAIF + PPO</a>
             <a href="https://huggingface.co/Sunny8804/slm-125m-bio-raft" target="_blank" rel="noreferrer">RAFT</a>
+            <a href="https://huggingface.co/datasets/Sunny8804/slm-125m-bio-posttrain" target="_blank" rel="noreferrer">Dataset</a>
           </div>
         </div>
       </footer>
