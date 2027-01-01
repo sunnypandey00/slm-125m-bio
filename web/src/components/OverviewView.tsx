@@ -11,25 +11,25 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
           <div className="hero-copy animate-rise">
             <h1>Biomedical SLM trained from scratch</h1>
             <p className="hero-lede">
-              A 125.8M Llama-style model with custom 16K BPE tokenization, five post-training stages, and measured evaluation intervals.
+              125.8M Llama model, custom 16K BPE, six published checkpoints.
             </p>
             <div className="hero-actions">
               <button type="button" className="btn btn--primary" onClick={() => onNavigate("playground")}>
                 Open playground
               </button>
               <button type="button" className="btn" onClick={() => onNavigate("training")}>
-                Explore analytics
+                Explore benchmarks
               </button>
             </div>
             <p className="disclaimer-note">
-              Research showcase only, not medical advice. All nine checkpoints live on Hugging Face.
+              Research showcase only, not medical advice. Six checkpoints live on Hugging Face.
             </p>
           </div>
           <PipelineSvg />
         </div>
       </section>
 
-      {/* Monumental old-style figures */}
+      {/* Key metrics row */}
       <section className="section">
         <div className="shell">
           <div className="figures-row">
@@ -42,12 +42,12 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
                   <rect x="3" y="16" width="18" height="4" rx="1.5" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
                 </svg>
               </div>
-              <span className="figure-label">Verified Llama parameters</span>
-              <span className="figure-note">Random init, tied embeddings, 12 layers, 16,384 vocab</span>
+              <span className="figure-label">Llama parameters</span>
+              <span className="figure-note">12 layers, 768 dim, tied 16K BPE</span>
             </div>
             <div className="figure-item animate-rise animate-delay-2">
               <div className="figure-head">
-                <span className="figure-num">1.63B</span>
+                <span className="figure-num">7.30/10</span>
                 <svg className="figure-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M4 7h6M14 7h6M4 12h10M18 12h2M4 17h4M12 17h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                   <circle cx="12" cy="7" r="1.5" fill="currentColor" />
@@ -55,55 +55,55 @@ export function OverviewView({ data, onNavigate }: { data: SlmData; onNavigate: 
                   <circle cx="10" cy="17" r="1.5" fill="currentColor" />
                 </svg>
               </div>
-              <span className="figure-label">Packed training tokens</span>
-              <span className="figure-note">3.26B seen across 2 epochs, zero padding waste</span>
+              <span className="figure-label">RAFT MedGemma-2 score</span>
+              <span className="figure-note">0.795 multi-doc F1, 100% single-doc faithfulness</span>
             </div>
             <div className="figure-item animate-rise animate-delay-3">
               <div className="figure-head">
-                <span className="figure-num">$23.93</span>
+                <span className="figure-num">${data.summary.total_usd.toFixed(2)}</span>
                 <svg className="figure-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.5" />
                   <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
                   <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" opacity="0.35" />
                 </svg>
               </div>
-              <span className="figure-label">Total training compute</span>
-              <span className="figure-note">Data prep, pretraining, alignment, and evals</span>
+              <span className="figure-label">Total GPU and CPU compute</span>
+              <span className="figure-note">Pretraining, post-training, retries, and evals</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Interactive six-model leaderboard */}
+      {/* Six-model benchmark chart */}
       <section className="section section--moss">
         <div className="shell">
           <div className="section-head">
-            <h2>How each training stage performs on unseen passages</h2>
+            <h2>Six-model benchmark leaderboard</h2>
             <p>
-              Compare how each stage performs on multi-document retrieval, factual grounding, and safe abstention.
+              Judged by MedGemma-2-26B across unseen multi-doc, single-doc, and closed-book splits.
             </p>
           </div>
           <LeaderboardChart data={data} />
         </div>
       </section>
 
-      {/* Editorial ink statement */}
+      {/* Core empirical findings */}
       <section className="section section--ink">
         <div className="shell findings-grid">
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-lg)", alignItems: "flex-start" }}>
-            <h2>Three findings that held up</h2>
+            <h2>Three core findings</h2>
             <ul className="findings-list">
               <li>
-                <span className="findings-num">20W / 0L</span>
-                <span>RAFT beat SFT on multi-document RAG (66.7% ± 6.0%, +30.6 pp refusal F1).</span>
+                <span className="findings-num">0.795 F1</span>
+                <span>DPO before RAFT beat direct SFT to RAFT (+14.2 pts single-doc refusal) and reached 94.8% multi-doc recall.</span>
               </li>
               <li>
-                <span className="findings-num">98.2%</span>
-                <span>Tuned verifiable GRPO led numeric grounding without collapse; looser-KL DPO and PPO hit 100% lazy refusals.</span>
+                <span className="findings-num">80.8%</span>
+                <span>Length-normalized DPO beat SFT head-to-head (95% CI 74.4% to 85.8%) with 2.9% repetition.</span>
               </li>
               <li>
-                <span className="findings-num">47.9%</span>
-                <span>Position-swapped judging caught and dropped order-biased flips during preference curation.</span>
+                <span className="findings-num">7.30 vs 1.54</span>
+                <span>Grounded reading outscores closed-book recall by 5.8 points at 125M scale, with 0% false refusals.</span>
               </li>
             </ul>
             <button type="button" className="btn btn--leaf" onClick={() => onNavigate("architecture")}>

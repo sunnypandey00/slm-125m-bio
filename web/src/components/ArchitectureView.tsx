@@ -5,10 +5,10 @@ import { TransformerBlockSvg } from "./TransformerBlockSvg";
 import type { ViewKey } from "../types";
 
 const CHOICES = [
-  { name: "RMSNorm", replaced: "LayerNorm", reason: "Drops mean-centering and bias terms for faster, stable pre-norm scaling in bf16." },
-  { name: "SwiGLU FFN", replaced: "GELU MLP", reason: "Uses gated SiLU activation (intermediate 3,072) for stronger expressivity at matched parameter count." },
-  { name: "RoPE (theta 10,000)", replaced: "Learned abs. pos", reason: "Encodes relative token distance directly inside Q and K dot products up to 1,024 context." },
-  { name: "Tied Embeddings", replaced: "Separate LM head", reason: "Shares input and output matrices, saving 12.58M parameters (nearly 10% of the entire model)." },
+  { name: "RMSNorm", replaced: "LayerNorm", reason: "Zero mean-centering or bias; faster, stable pre-norm in bf16." },
+  { name: "SwiGLU FFN", replaced: "GELU MLP", reason: "Gated SiLU (3,072 dim) carries 67.5% of total parameter capacity." },
+  { name: "RoPE (theta 10,000)", replaced: "Learned abs. pos", reason: "Rotates Q and K pairs for exact relative distance up to 1,024 tokens." },
+  { name: "Tied Embeddings", replaced: "Separate LM head", reason: "Shares input/output weights, saving 12.58M parameters (10%)." },
 ];
 
 export function ArchitectureView({ onNavigate }: { onNavigate: (v: ViewKey) => void }) {
@@ -17,9 +17,9 @@ export function ArchitectureView({ onNavigate }: { onNavigate: (v: ViewKey) => v
       <section className="section section--open" style={{ paddingTop: "var(--space-2xl)" }}>
         <div className="shell">
           <div className="section-head">
-            <h1>Inside the 125.8M Llama decoder</h1>
+            <h1>125.8M Llama decoder</h1>
             <p>
-              Standard Hugging Face LlamaForCausalLM geometry trained from random initialization with a custom 16K byte-level BPE vocabulary.
+              Random-init LlamaForCausalLM with 12 layers, 768 dim, and custom 16K BPE.
             </p>
           </div>
           <TransformerBlockSvg />
@@ -29,8 +29,8 @@ export function ArchitectureView({ onNavigate }: { onNavigate: (v: ViewKey) => v
       <section className="section section--moss">
         <div className="shell">
           <div className="section-head">
-            <h2>Every parameter accounted for</h2>
-            <p>Two-thirds of total capacity sits in the gated SwiGLU feed-forward blocks across twelve decoder layers.</p>
+            <h2>Parameter budget</h2>
+            <p>Every parameter accounted for across embeddings, norms, attention, and SwiGLU.</p>
           </div>
           <ArchitectureSvg />
         </div>
@@ -40,7 +40,7 @@ export function ArchitectureView({ onNavigate }: { onNavigate: (v: ViewKey) => v
         <div className="shell">
           <div className="section-head">
             <h2>Core design choices</h2>
-            <p>Modern decoder defaults that replaced GPT-2 components without adding unnecessary parameter overhead.</p>
+            <p>Modern decoder defaults without extra parameter overhead.</p>
           </div>
           <SwiGluSvg />
           <RopeWheelSvg />
@@ -50,7 +50,7 @@ export function ArchitectureView({ onNavigate }: { onNavigate: (v: ViewKey) => v
                 <tr>
                   <th>Component</th>
                   <th>Replaced</th>
-                  <th>Why it helps</th>
+                  <th>Why</th>
                 </tr>
               </thead>
               <tbody>
@@ -65,7 +65,7 @@ export function ArchitectureView({ onNavigate }: { onNavigate: (v: ViewKey) => v
             </table>
           </div>
           <button type="button" className="btn" onClick={() => onNavigate("compute")}>
-            View compute breakdown
+            View compute ledger
           </button>
         </div>
       </section>

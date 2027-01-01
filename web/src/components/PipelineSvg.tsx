@@ -12,29 +12,29 @@ interface StageInfo {
 }
 
 const STAGES: StageInfo[] = [
-  { id: "corpus", label: "Corpus", sub: "4 sources", x: 18, y: 26, w: 118, detail: "Streamed PubMed Central, PubMed abstracts, MedRAG textbooks, and fineweb-edu parquet shards.", metric: "2.80M streamed docs" },
-  { id: "dedup", label: "LSH dedup", sub: "12.2 s", x: 158, y: 26, w: 118, detail: "Vectorized 4×8 banded NumPy LSH plus 13-gram decontamination against PubMedQA and MedMCQA.", metric: "1,100 near-dups, 173 contam removed" },
-  { id: "bpe", label: "16K BPE", sub: "+20.4%", x: 298, y: 26, w: 118, detail: "Fresh byte-level BPE with seven chat tokens, outperforming GPT-2 50K on clinical prose.", metric: "4.89 vs 4.06 chars/token" },
-  { id: "pretrain", label: "Pretrain", sub: "8×H100", x: 438, y: 26, w: 118, detail: "125,848,320 random-init Llama params trained 2 epochs (3.26B tokens seen, bf16 DDP).", metric: "Val PPL 14.48 ($20.11)" },
-  { id: "sft", label: "SFT", sub: "11,627", x: 18, y: 184, w: 110, detail: "Loss-masked grounded QA plus 1,200 multi-task rows on held-out biomedical chunks, 9.99% refusal cap.", metric: "Grounding 72.3% to 97.7% (n=240)" },
-  { id: "dpo", label: "DPO", sub: "Safe / Loose", x: 188, y: 116, w: 136, detail: "Branched directly from SFT on position-bias-filtered preference triplets (47.9% flips dropped).", metric: "Val reward acc 82.6%" },
-  { id: "grpo", label: "GRPO", sub: "Tight / Tuned", x: 188, y: 184, w: 136, detail: "Branched directly from SFT using critic-free deterministic grounding and refusal rewards.", metric: "98.2% grounding (tuned, n=160)" },
-  { id: "rlaif", label: "RLAIF", sub: "Safe / Loose", x: 188, y: 252, w: 136, detail: "Branched directly from SFT with a Bradley-Terry reward model and KL-regularized PPO.", metric: "52.5% win rate vs SFT" },
-  { id: "raft", label: "RAFT", sub: "20W / 0L", x: 188, y: 320, w: 136, detail: "Branched directly from SFT with 1 golden passage, 3 distractors, and 18.94% no-golden rows.", metric: "Multi-doc F1 0.724 vs SFT 0.418" },
-  { id: "eval", label: "Eval", sub: "9 models", x: 400, y: 184, w: 132, detail: "Evaluates Base, SFT, and all 7 RL/RAFT variants on single-doc and 4-passage distractor benchmarks with position-swapped 95% CIs.", metric: "$23.93 training compute" },
+  { id: "corpus", label: "Corpus", sub: "1.63B tok", x: 16, y: 20, w: 116, detail: "PubMed articles, abstracts, MedRAG textbooks, and fineweb-edu cleaned and LSH deduplicated.", metric: "2.76M clean docs" },
+  { id: "bpe", label: "16K BPE", sub: "+20.4%", x: 152, y: 20, w: 116, detail: "Custom byte-level biomedical tokenizer with 7 chat special tokens.", metric: "4.89 vs 4.06 chars/tok" },
+  { id: "pretrain", label: "Base", sub: "8xH100", x: 288, y: 20, w: 116, detail: "125.8M random-init Llama trained 2 epochs (3.26B tokens seen, bf16 DDP).", metric: "Val PPL 14.48" },
+  { id: "instruct", label: "Instruct", sub: "9,432 rows", x: 424, y: 20, w: 132, detail: "6 balanced format tasks (summarize, extract JSON, compare, paraphrase, bullets, order).", metric: "95% valid JSON" },
+  { id: "sft", label: "SFT", sub: "20K QA", x: 16, y: 190, w: 108, detail: "18K closed-book + 2K grounded QA with dual-mode prompt templates.", metric: "0% false closed refusal" },
+  { id: "dpo", label: "DPO", sub: "80.8% win", x: 166, y: 120, w: 116, detail: "Length-normalized per-token DPO on 2,336 MedGemma-2 swapped pairs.", metric: "2.9% rep, 100% num" },
+  { id: "grpo", label: "GRPO", sub: "100% faith", x: 166, y: 190, w: 116, detail: "1,200 prompts x 6 online rollouts with verifiable rewards and k3 KL.", metric: "98.6% numeric" },
+  { id: "rlaif", label: "RLAIF+PPO", sub: "84.5% RM", x: 166, y: 260, w: 116, detail: "Bradley-Terry reward model + 180 KL-clipped PPO updates.", metric: "99.5% numeric" },
+  { id: "raft", label: "RAFT", sub: "0.795 F1", x: 320, y: 120, w: 112, detail: "Trained on top of DPO with 19,442 multi-doc rows (1 gold + 3 distractors, 10% no-gold).", metric: "7.30/10 MedGemma-2" },
+  { id: "eval", label: "Dual Eval", sub: "6 models", x: 454, y: 190, w: 102, detail: "4 benchmarks + MedGemma-2-26B pointwise and swapped head-to-head judging.", metric: "$39.14 total compute" },
 ];
 
 export function PipelineSvg() {
-  const [active, setActive] = useState<string>("pretrain");
-  const current = STAGES.find((s) => s.id === active) ?? STAGES[3];
+  const [active, setActive] = useState<string>("raft");
+  const current = STAGES.find((s) => s.id === active) ?? STAGES[8];
 
   return (
     <figure className="specimen animate-rise animate-delay-1" aria-label="Interactive biomedical SLM pipeline diagram">
       <svg
-        viewBox="0 0 572 396"
+        viewBox="0 0 572 344"
         width="100%"
         role="img"
-        aria-label="Ten-stage biomedical SLM pipeline showing four parallel post-training branches from SFT"
+        aria-label="Pipeline showing Corpus to Base to Instruct to SFT, branching into DPO, GRPO, and RLAIF+PPO, then DPO into RAFT, and all six checkpoints into Dual Eval"
         style={{ display: "block" }}
       >
         <defs>
@@ -43,32 +43,35 @@ export function PipelineSvg() {
           </marker>
         </defs>
 
-        {/* Pretraining serial chain */}
+        {/* Static pipeline rails */}
         <g fill="none" stroke="var(--color-rule-2)" strokeWidth="1.5">
-          <path d="M 136 55 L 158 55" markerEnd="url(#pipe-arrow)" />
-          <path d="M 276 55 L 298 55" markerEnd="url(#pipe-arrow)" />
-          <path d="M 416 55 L 438 55" markerEnd="url(#pipe-arrow)" />
-          {/* Pretrain to SFT */}
-          <path d="M 497 84 L 497 96 Q 497 102 491 102 L 79 102 Q 73 102 73 108 L 73 184" markerEnd="url(#pipe-arrow)" />
+          {/* Row 1 serial */}
+          <path d="M 132 49 L 152 49" markerEnd="url(#pipe-arrow)" />
+          <path d="M 268 49 L 288 49" markerEnd="url(#pipe-arrow)" />
+          <path d="M 404 49 L 424 49" markerEnd="url(#pipe-arrow)" />
 
-          {/* Parallel fan-out from SFT */}
-          <path d="M 128 213 L 154 213 L 154 145 L 188 145" markerEnd="url(#pipe-arrow)" />
-          <path d="M 128 213 L 188 213" markerEnd="url(#pipe-arrow)" />
-          <path d="M 128 213 L 154 213 L 154 281 L 188 281" markerEnd="url(#pipe-arrow)" />
-          <path d="M 128 213 L 154 213 L 154 349 L 188 349" markerEnd="url(#pipe-arrow)" />
+          {/* Instruct to SFT */}
+          <path d="M 490 78 L 490 94 Q 490 100 484 100 L 76 100 Q 70 100 70 106 L 70 190" markerEnd="url(#pipe-arrow)" />
 
-          {/* Fan-in to Eval */}
-          <path d="M 324 145 L 362 145 L 362 213 L 400 213" markerEnd="url(#pipe-arrow)" />
-          <path d="M 324 213 L 400 213" markerEnd="url(#pipe-arrow)" />
-          <path d="M 324 281 L 362 281 L 362 213 L 400 213" markerEnd="url(#pipe-arrow)" />
-          <path d="M 324 349 L 362 349 L 362 213 L 400 213" markerEnd="url(#pipe-arrow)" />
+          {/* SFT to 3 parallel RL */}
+          <path d="M 124 219 L 144 219 L 144 149 L 166 149" markerEnd="url(#pipe-arrow)" />
+          <path d="M 124 219 L 166 219" markerEnd="url(#pipe-arrow)" />
+          <path d="M 124 219 L 144 219 L 144 289 L 166 289" markerEnd="url(#pipe-arrow)" />
+
+          {/* DPO to RAFT */}
+          <path d="M 282 149 L 320 149" markerEnd="url(#pipe-arrow)" />
+
+          {/* Fan-in to Dual Eval */}
+          <path d="M 432 149 L 444 149 L 444 219 L 454 219" markerEnd="url(#pipe-arrow)" />
+          <path d="M 282 219 L 454 219" markerEnd="url(#pipe-arrow)" />
+          <path d="M 282 289 L 444 289 L 444 219 L 454 219" markerEnd="url(#pipe-arrow)" />
         </g>
 
-        {/* Animated flow pulses */}
-        <g fill="none" stroke="var(--color-accent)" strokeWidth="1.6" opacity="0.65">
-          <path className="svg-flow" d="M 136 55 L 158 55 M 276 55 L 298 55 M 416 55 L 438 55" />
-          <path className="svg-flow" d="M 497 84 L 497 96 Q 497 102 491 102 L 79 102 Q 73 102 73 108 L 73 184" />
-          <path className="svg-flow" d="M 128 213 L 188 213 M 324 213 L 400 213" />
+        {/* Animated winning path */}
+        <g fill="none" stroke="var(--color-accent)" strokeWidth="1.7" opacity="0.72">
+          <path className="svg-flow" d="M 132 49 L 152 49 M 268 49 L 288 49 M 404 49 L 424 49" />
+          <path className="svg-flow" d="M 490 78 L 490 94 Q 490 100 484 100 L 76 100 Q 70 100 70 106 L 70 190" />
+          <path className="svg-flow" d="M 124 219 L 144 219 L 144 149 L 166 149 M 282 149 L 320 149 M 432 149 L 444 149 L 444 219 L 454 219" />
         </g>
 
         {/* Stage nodes */}
@@ -100,21 +103,21 @@ export function PipelineSvg() {
                 strokeWidth={isSel ? "1.6" : "1"}
               />
               <text
-                x="12"
+                x="11"
                 y="25"
                 fill={isSel ? "var(--color-selected-fg)" : "var(--color-ink)"}
                 fontFamily="var(--font-display)"
-                fontSize="15.5"
+                fontSize="14.5"
                 fontWeight="var(--display-weight)"
               >
                 {st.label}
               </text>
               <text
-                x="12"
+                x="11"
                 y="43"
                 fill={isSel ? "var(--color-selected-sub)" : "var(--color-muted)"}
                 fontFamily="var(--font-metric)"
-                fontSize="12"
+                fontSize="11.5"
                 fontWeight="500"
               >
                 {st.sub}
@@ -122,27 +125,6 @@ export function PipelineSvg() {
             </g>
           );
         })}
-
-        {/* Prevent transform override */}
-        <g transform="translate(494, 326)" aria-hidden="true">
-          <g className="botanical-drift">
-            {[0, 1, 2, 3].map((r) =>
-              [0, 1, 2, 3].map((c) => (
-                <rect
-                  key={`${r}-${c}`}
-                  x={c * 13}
-                  y={r * 13}
-                  width="10"
-                  height="10"
-                  rx="2"
-                  fill={c <= r ? (c === r ? "var(--chart-1)" : "var(--color-cool-soft)") : "var(--color-inset)"}
-                  stroke={c <= r ? "var(--chart-1)" : "var(--color-rule)"}
-                  strokeWidth="1"
-                />
-              ))
-            )}
-          </g>
-        </g>
       </svg>
 
       <figcaption className="specimen-caption">

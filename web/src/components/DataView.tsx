@@ -4,13 +4,14 @@ import type { SlmData } from "../types";
 
 export function DataView({ data }: { data: SlmData }) {
   const bySrc = data.data.phase4_by_source;
+  const pc = data.data.post_curation;
   const order = ["pubmed-articles", "pubmed-abstracts", "fineweb-edu", "med-textbooks"];
   const fills = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-ref)"];
   const labels: Record<string, string> = {
     "pubmed-articles": "PubMed Central full papers",
-    "pubmed-abstracts": "PubMed titles and abstracts",
-    "fineweb-edu": "fineweb-edu fluency (excluded from SFT)",
-    "med-textbooks": "MedRAG core textbooks",
+    "pubmed-abstracts": "PubMed abstracts",
+    "fineweb-edu": "fineweb-edu (pretrain only)",
+    "med-textbooks": "MedRAG textbooks",
   };
 
   let offset = 0;
@@ -22,10 +23,17 @@ export function DataView({ data }: { data: SlmData }) {
   });
 
   const funnel = [
-    { label: "Streamed documents", val: 2800725, note: "Raw public parquet streams" },
-    { label: "After deterministic cleaning", val: 2758314, note: "2,038 boilerplate lines stripped" },
-    { label: "After LSH and exact dedup", val: 2757134, note: "1,100 near-dups removed in 12.2 s" },
-    { label: "After 13-gram decontam", val: 2756961, note: "173 benchmark overlaps stripped" },
+    { label: "Streamed documents", val: 2800725, note: "4 public corpora" },
+    { label: "Deterministic cleaning", val: 2758314, note: "2,038 boilerplate stripped" },
+    { label: "LSH + exact dedup", val: 2757134, note: "1,100 near-dups (12.2 s)" },
+    { label: "13-gram decontam", val: 2756961, note: "173 benchmark overlaps removed" },
+  ];
+
+  const postSplits = [
+    { split: "Stage 1: Instruct", train: pc.instruct_train, val: pc.instruct_val, note: "6 balanced format tasks" },
+    { split: "Stage 2: QA-SFT", train: pc.sft_train, val: pc.sft_val, note: "18K closed-book + 2K grounded" },
+    { split: "Stage 3: RL Preferences", train: pc.prefs_total, val: pc.rl_prompts, note: `${pc.prefs_swap_pct}% MedGemma-2 swap agreement` },
+    { split: "Stage 4: Multi-doc RAFT", train: pc.raft_train, val: pc.raft_val, note: "1 gold + 3 distractors, 10% no-gold" },
   ];
 
   const bpeRows = data.data.phase3.benchmarks;
@@ -35,13 +43,12 @@ export function DataView({ data }: { data: SlmData }) {
       <section className="section section--open" style={{ paddingTop: "var(--space-2xl)" }}>
         <div className="shell">
           <div className="section-head">
-            <h1>1.63B clean tokens with zero leakage</h1>
+            <h1>1.63B tokens and 51K curated post-train rows</h1>
             <p>
-              Realized composition after deterministic cleaning, vectorized 4×8 banded LSH deduplication, and 13-gram decontamination against PubMedQA and MedMCQA.
+              Zero document overlap between train, RL, and eval splits. Decontaminated against 637K benchmark 13-grams.
             </p>
           </div>
 
-          {/* Stacked horizontal corpus bar */}
           <figure className="specimen" aria-label="Corpus source share stacked bar">
             <svg viewBox="0 0 760 72" width="100%" role="img" aria-label="Stacked horizontal bar of corpus token shares">
               {segments.map((s) => (
@@ -62,14 +69,45 @@ export function DataView({ data }: { data: SlmData }) {
                 <div key={s.key} style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)", fontSize: "var(--text-sm)" }}>
                   <span style={{ width: 12, height: 12, borderRadius: 2, background: s.fill, display: "inline-block" }} aria-hidden="true" />
                   <span style={{ color: "var(--color-ink)" }}>{s.label}</span>
-                  <span className="num" style={{ color: "var(--color-muted)" }}>{s.share.toFixed(2)}% ({s.tokM.toFixed(1)}M)</span>
+                  <span className="num" style={{ color: "var(--color-muted)" }}>{s.share.toFixed(1)}% ({s.tokM.toFixed(0)}M)</span>
                 </div>
               ))}
             </div>
             <figcaption className="specimen-caption">
-              76.9% biomedical text paired with 23.1% fineweb-edu for general fluency during pretraining only. fineweb-edu is strictly excluded from SFT, RL, and eval pools.
+              76.9% biomedical text + 23.1% fineweb-edu for pretraining fluency; fineweb-edu excluded from all post-training.
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="section section--moss">
+        <div className="shell">
+          <div className="section-head">
+            <h2>Post-training dataset curation</h2>
+            <p>{pc.raw_total.toLocaleString()} raw synthetic rows filtered to zero-leakage splits ({pc.doc_overlap} overlap).</p>
+          </div>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Stage split</th>
+                  <th className="num-col">Train / Pairs</th>
+                  <th className="num-col">Val / Prompts</th>
+                  <th>Composition</th>
+                </tr>
+              </thead>
+              <tbody>
+                {postSplits.map((p) => (
+                  <tr key={p.split}>
+                    <td className="model-name">{p.split}</td>
+                    <td className="num-col">{p.train.toLocaleString()}</td>
+                    <td className="num-col">{p.val.toLocaleString()}</td>
+                    <td>{p.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -78,7 +116,7 @@ export function DataView({ data }: { data: SlmData }) {
           <div>
             <div className="section-head">
               <h2>Hygiene funnel</h2>
-              <p>637,381 evaluation 13-grams loaded from PubMedQA and MedMCQA. Training and evaluation splits remain strictly disjoint.</p>
+              <p>Deterministic cleaning, 4x8 banded LSH, and 13-gram PubMedQA/MedMCQA decontamination.</p>
             </div>
             <DataFunnelSvg />
             <div className="table-wrap">
@@ -106,7 +144,7 @@ export function DataView({ data }: { data: SlmData }) {
           <div>
             <div className="section-head">
               <h2>Custom 16K BPE gain</h2>
-              <p>4.89 chars/token versus GPT-2 50K at 4.06 chars/token (+20.4% tighter compression, exact round-trip verified).</p>
+              <p>4.89 vs 4.06 chars/token against GPT-2 50K (+20.4% tighter compression).</p>
             </div>
             <BpeTokensSvg />
             <figure className="specimen specimen--paper" aria-label="Tokenizer compression comparison chart">
@@ -140,7 +178,7 @@ export function DataView({ data }: { data: SlmData }) {
                 })}
               </svg>
               <figcaption className="specimen-caption">
-                Chars per token across four clinical benchmarks (higher is tighter). Highest gain occurs on histopathology (7.15 vs 4.89).
+                Chars per token on clinical benchmarks (higher is tighter). Peak gain: 7.15 vs 4.89 on histopathology.
               </figcaption>
             </figure>
           </div>

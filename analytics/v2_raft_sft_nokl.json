@@ -1,0 +1,477 @@
+{
+  "tag": "v2_raft_sft_nokl",
+  "init_dir": "/data/checkpoints/v2/sft",
+  "out_dir": "/data/checkpoints/v2/raft_sft_nokl",
+  "train_count": 19442,
+  "val_count": 535,
+  "epochs": 3,
+  "best_epoch": 3,
+  "steps": 912,
+  "lr": 3e-05,
+  "kl_beta": 0.0,
+  "init_val_loss": 0.9682,
+  "init_val_ppl": 2.633,
+  "best_val_loss": 0.8176,
+  "best_val_ppl": 2.265,
+  "train_sec": 389.7,
+  "est_usd_train": 0.5034,
+  "curve": [
+    {
+      "step": 0,
+      "epoch": 0,
+      "val_loss": 0.9682,
+      "val_ppl": 2.633
+    },
+    {
+      "step": 25,
+      "epoch": 1,
+      "ce_loss": 1.0796,
+      "kl_loss": 0.0,
+      "lr": 1.667e-05,
+      "usd": 0.0179
+    },
+    {
+      "step": 50,
+      "epoch": 1,
+      "ce_loss": 0.8714,
+      "kl_loss": 0.0,
+      "lr": 3e-05,
+      "usd": 0.0301
+    },
+    {
+      "step": 75,
+      "epoch": 1,
+      "ce_loss": 0.9087,
+      "kl_loss": 0.0,
+      "lr": 2.993e-05,
+      "usd": 0.0423
+    },
+    {
+      "step": 100,
+      "epoch": 1,
+      "ce_loss": 0.9405,
+      "kl_loss": 0.0,
+      "lr": 2.974e-05,
+      "usd": 0.0544
+    },
+    {
+      "step": 125,
+      "epoch": 1,
+      "ce_loss": 0.8138,
+      "kl_loss": 0.0,
+      "lr": 2.945e-05,
+      "usd": 0.0666
+    },
+    {
+      "step": 150,
+      "epoch": 1,
+      "ce_loss": 0.9141,
+      "kl_loss": 0.0,
+      "lr": 2.905e-05,
+      "usd": 0.0788
+    },
+    {
+      "step": 175,
+      "epoch": 1,
+      "ce_loss": 0.9857,
+      "kl_loss": 0.0,
+      "lr": 2.855e-05,
+      "usd": 0.0909
+    },
+    {
+      "step": 200,
+      "epoch": 1,
+      "ce_loss": 0.7911,
+      "kl_loss": 0.0,
+      "lr": 2.795e-05,
+      "usd": 0.103
+    },
+    {
+      "step": 225,
+      "epoch": 1,
+      "ce_loss": 0.7747,
+      "kl_loss": 0.0,
+      "lr": 2.726e-05,
+      "usd": 0.1152
+    },
+    {
+      "step": 250,
+      "epoch": 1,
+      "ce_loss": 0.8405,
+      "kl_loss": 0.0,
+      "lr": 2.648e-05,
+      "usd": 0.1273
+    },
+    {
+      "step": 275,
+      "epoch": 1,
+      "ce_loss": 0.939,
+      "kl_loss": 0.0,
+      "lr": 2.561e-05,
+      "usd": 0.1394
+    },
+    {
+      "step": 300,
+      "epoch": 1,
+      "ce_loss": 0.7492,
+      "kl_loss": 0.0,
+      "lr": 2.467e-05,
+      "usd": 0.1515
+    },
+    {
+      "step": 304,
+      "epoch": 1,
+      "val_loss": 0.8312,
+      "val_ppl": 2.296,
+      "val_kl": 0.0
+    },
+    {
+      "step": 325,
+      "epoch": 2,
+      "ce_loss": 0.6506,
+      "kl_loss": 0.0,
+      "lr": 2.367e-05,
+      "usd": 0.1799
+    },
+    {
+      "step": 350,
+      "epoch": 2,
+      "ce_loss": 0.8357,
+      "kl_loss": 0.0,
+      "lr": 2.26e-05,
+      "usd": 0.1921
+    },
+    {
+      "step": 375,
+      "epoch": 2,
+      "ce_loss": 0.7579,
+      "kl_loss": 0.0,
+      "lr": 2.149e-05,
+      "usd": 0.2042
+    },
+    {
+      "step": 400,
+      "epoch": 2,
+      "ce_loss": 0.739,
+      "kl_loss": 0.0,
+      "lr": 2.034e-05,
+      "usd": 0.2163
+    },
+    {
+      "step": 425,
+      "epoch": 2,
+      "ce_loss": 0.8504,
+      "kl_loss": 0.0,
+      "lr": 1.915e-05,
+      "usd": 0.2284
+    },
+    {
+      "step": 450,
+      "epoch": 2,
+      "ce_loss": 0.8613,
+      "kl_loss": 0.0,
+      "lr": 1.794e-05,
+      "usd": 0.2405
+    },
+    {
+      "step": 475,
+      "epoch": 2,
+      "ce_loss": 0.9353,
+      "kl_loss": 0.0,
+      "lr": 1.672e-05,
+      "usd": 0.2526
+    },
+    {
+      "step": 500,
+      "epoch": 2,
+      "ce_loss": 0.8616,
+      "kl_loss": 0.0,
+      "lr": 1.55e-05,
+      "usd": 0.2647
+    },
+    {
+      "step": 525,
+      "epoch": 2,
+      "ce_loss": 0.7624,
+      "kl_loss": 0.0,
+      "lr": 1.428e-05,
+      "usd": 0.2769
+    },
+    {
+      "step": 550,
+      "epoch": 2,
+      "ce_loss": 0.8122,
+      "kl_loss": 0.0,
+      "lr": 1.309e-05,
+      "usd": 0.2889
+    },
+    {
+      "step": 575,
+      "epoch": 2,
+      "ce_loss": 0.8381,
+      "kl_loss": 0.0,
+      "lr": 1.192e-05,
+      "usd": 0.301
+    },
+    {
+      "step": 600,
+      "epoch": 2,
+      "ce_loss": 0.7673,
+      "kl_loss": 0.0,
+      "lr": 1.079e-05,
+      "usd": 0.3131
+    },
+    {
+      "step": 608,
+      "epoch": 2,
+      "val_loss": 0.8187,
+      "val_ppl": 2.267,
+      "val_kl": 0.0
+    },
+    {
+      "step": 625,
+      "epoch": 3,
+      "ce_loss": 0.8294,
+      "kl_loss": 0.0,
+      "lr": 9.71e-06,
+      "usd": 0.3447
+    },
+    {
+      "step": 650,
+      "epoch": 3,
+      "ce_loss": 0.9054,
+      "kl_loss": 0.0,
+      "lr": 8.68e-06,
+      "usd": 0.3569
+    },
+    {
+      "step": 675,
+      "epoch": 3,
+      "ce_loss": 0.7302,
+      "kl_loss": 0.0,
+      "lr": 7.72e-06,
+      "usd": 0.3691
+    },
+    {
+      "step": 700,
+      "epoch": 3,
+      "ce_loss": 0.8169,
+      "kl_loss": 0.0,
+      "lr": 6.83e-06,
+      "usd": 0.3814
+    },
+    {
+      "step": 725,
+      "epoch": 3,
+      "ce_loss": 0.8202,
+      "kl_loss": 0.0,
+      "lr": 6.01e-06,
+      "usd": 0.3936
+    },
+    {
+      "step": 750,
+      "epoch": 3,
+      "ce_loss": 0.7282,
+      "kl_loss": 0.0,
+      "lr": 5.29e-06,
+      "usd": 0.4059
+    },
+    {
+      "step": 775,
+      "epoch": 3,
+      "ce_loss": 0.7996,
+      "kl_loss": 0.0,
+      "lr": 4.65e-06,
+      "usd": 0.4182
+    },
+    {
+      "step": 800,
+      "epoch": 3,
+      "ce_loss": 0.7259,
+      "kl_loss": 0.0,
+      "lr": 4.12e-06,
+      "usd": 0.4304
+    },
+    {
+      "step": 825,
+      "epoch": 3,
+      "ce_loss": 0.6824,
+      "kl_loss": 0.0,
+      "lr": 3.68e-06,
+      "usd": 0.4427
+    },
+    {
+      "step": 850,
+      "epoch": 3,
+      "ce_loss": 0.9172,
+      "kl_loss": 0.0,
+      "lr": 3.35e-06,
+      "usd": 0.4549
+    },
+    {
+      "step": 875,
+      "epoch": 3,
+      "ce_loss": 0.7531,
+      "kl_loss": 0.0,
+      "lr": 3.13e-06,
+      "usd": 0.4672
+    },
+    {
+      "step": 900,
+      "epoch": 3,
+      "ce_loss": 0.7999,
+      "kl_loss": 0.0,
+      "lr": 3.01e-06,
+      "usd": 0.4794
+    },
+    {
+      "step": 912,
+      "epoch": 3,
+      "ce_loss": 0.756,
+      "kl_loss": 0.0,
+      "lr": 3e-06,
+      "usd": 0.4852
+    },
+    {
+      "step": 912,
+      "epoch": 3,
+      "val_loss": 0.8176,
+      "val_ppl": 2.265,
+      "val_kl": 0.0
+    }
+  ],
+  "variant": "sft_nokl",
+  "parent": "sft",
+  "gate": {
+    "v2_raft_sft_nokl_raft_disjoint": {
+      "n": 200,
+      "answerable_recall_pct": 92.8,
+      "unanswerable_refusal_pct": 95.0,
+      "refusal_f1": 0.731,
+      "faithfulness_pct": 87.4,
+      "numeric_grounding_pct": 84.9,
+      "word_jaccard_pct": 39.52,
+      "rep_4gram_pct": 27.5,
+      "eos_stop_pct": 98.5
+    },
+    "parent_sft_raft_disjoint": {
+      "n": 200,
+      "answerable_recall_pct": 87.2,
+      "unanswerable_refusal_pct": 30.0,
+      "refusal_f1": 0.245,
+      "faithfulness_pct": 71.3,
+      "numeric_grounding_pct": 54.8,
+      "word_jaccard_pct": 25.2,
+      "rep_4gram_pct": 25.0,
+      "eos_stop_pct": 100.0
+    },
+    "v2_raft_sft_nokl_grounded_val": {
+      "n": 116,
+      "answerable_recall_pct": 98.9,
+      "unanswerable_refusal_pct": 81.0,
+      "refusal_f1": 0.872,
+      "faithfulness_pct": 100.0,
+      "numeric_grounding_pct": 97.1,
+      "word_jaccard_pct": 41.45,
+      "rep_4gram_pct": 14.7,
+      "eos_stop_pct": 100.0
+    },
+    "parent_sft_grounded_val": {
+      "n": 116,
+      "answerable_recall_pct": 91.6,
+      "unanswerable_refusal_pct": 19.0,
+      "refusal_f1": 0.242,
+      "faithfulness_pct": 100.0,
+      "numeric_grounding_pct": 98.1,
+      "word_jaccard_pct": 40.21,
+      "rep_4gram_pct": 25.9,
+      "eos_stop_pct": 99.1
+    },
+    "v2_raft_sft_nokl_closed_shared": {
+      "n": 120,
+      "word_jaccard_pct": 16.6,
+      "spurious_refusal_pct": 0.0,
+      "rep_4gram_pct": 65.8,
+      "eos_stop_pct": 97.5
+    },
+    "parent_sft_closed_shared": {
+      "n": 120,
+      "word_jaccard_pct": 15.3,
+      "spurious_refusal_pct": 0.0,
+      "rep_4gram_pct": 71.7,
+      "eos_stop_pct": 100.0
+    },
+    "samples": [
+      {
+        "split": "raft_disjoint_ans",
+        "question": "What alternative strategy does this study use to infer physiologic mechanisms in human cancers?",
+        "reference": "The study begins with a gene expression profile derived from a cell culture model of a physiological process, using the in vitro expression profile to guide interpretation of cancer-related gene expression data.",
+        "parent_sft_output": "The study uses a gene expression profile derived from a cell culture model of a physiological process to guide interpretation of physiologic mechanisms in human cancers.",
+        "v2_raft_sft_nokl_output": "The study uses a gene expression profile derived from a cell culture model of a physiological process, which is used to guide interpretation of the biological processes that the genes represent and therefore the appropriate therapeutic interventions are generally not obvious."
+      },
+      {
+        "split": "raft_disjoint_ans",
+        "question": "What signaling molecules has HIV-1 Nef been reported to associate with in T cells, and which small GTPases are implicated in its downstream effects?",
+        "reference": "Nef was reported to associate with Vav and activate p21-activated serine--threonine kinases (PAKs), possibly through the activation of the small GTPases Rac or CDC42. These interactions involve molecules that play important roles in antigen-initiated signaling in T cells, including elements of signaling pathways involving small GTPases.",
+        "parent_sft_output": "HIV-1 Nef is reported to associate with molecules that play important roles in antigen-initiated signaling in T cells, including elements of signaling pathways involving small GTPases.",
+        "v2_raft_sft_nokl_output": "HIV-1 Nef was reported to associate with molecules that play important roles in antigen-initiated signaling in T cells, including elements of signaling pathways involving small GTPases. Additionally, Nef was reported to associate with Vav and activate p21-activated serine-threonine kinases (PAKs), possibly because the activation of Rac or CDC42."
+      },
+      {
+        "split": "raft_disjoint_ans",
+        "question": "Where do centrioles migrate in Drosophila spermatocytes after the last mitotic division before meiosis?",
+        "reference": "After the last round of mitotic divisions preceding meiosis, the centrioles migrate toward the periphery of the cell and position themselves underneath the plasma membrane. Shortly before the onset of prometaphase I, they are found again close to the nuclear membrane.",
+        "parent_sft_output": "The function of centrioles in Drosophila spermatocytes has been demonstrated to be dependent on the presence of serotonin, which is involved in behaviors such as egg laying, pharyngeal pumping, male mating, and experience-dependent regulation of locomotion.",
+        "v2_raft_sft_nokl_output": "The centrioles migrate toward the periphery of the cell and position themselves underneath the plasma membrane, thereby strongly suggesting that they migrate back toward the periphery of the cell."
+      },
+      {
+        "split": "raft_disjoint_ans",
+        "question": "How does the immune system respond during primary HIV-1 infection, and what strategies has HIV developed to evade host immunity?",
+        "reference": "During primary HIV-1 infection, the immune system mounts a strong HIV-specific CD8+ T-cell response with a corresponding reduction in viraemia, appearing to respond appropriately to prevent viral spread. However, in common with the majority of persistent viruses, HIV has developed a number of strategies to evade host immunity, including continuous adaptive mutation and destruction or impairment of elements necessary for an optimal immune response.",
+        "parent_sft_output": "The immune system appears to respond appropriately in order to prevent viral spread, with the mounting of a strong HIV-1-specific CD8^+^ T-cell response and a corresponding reduction in viraemia.",
+        "v2_raft_sft_nokl_output": "The immune system appears to respond appropriately in order to prevent viral spread, with the mounting of a strong HIV-specific CD8+ T-cell response and a corresponding reduction in viraemia. In common with the majority of persistent viruses, HIV has developed a number of strategies to evade host immunity."
+      },
+      {
+        "split": "raft_disjoint_ans",
+        "question": "What are protein-based \"assembly lines\" in biological cells?",
+        "reference": "Protein-based \"assembly lines\" refer to protein pathways that involve a series of proteins acting in successive order to yield a particular molecular product or perform a particular molecular function.",
+        "parent_sft_output": "Protein-based \"assembly lines\" are commonplace within biological cells, and they are highly conserved across species.",
+        "v2_raft_sft_nokl_output": "protein-based \"assembly lines\" are commonplace within biological cells, and they prompt two interesting questions with respect to the field of nanotechnology."
+      },
+      {
+        "split": "raft_disjoint_unans",
+        "question": "What percentage of scientific society budgets is typically allocated to journal publishing costs that open access would disrupt?",
+        "reference": "The provided context does not contain enough information to answer this question.",
+        "parent_sft_output": "The \"Neanderthalensis\" or \"Homo sapiens neanderthalensis\" (HN) is a group of hominids, whose specific morphology developed in Europe during the last 350,000 y under the effect of selection and genetic drift, reaching its final form approximately 130,000 y ago.",
+        "v2_raft_sft_nokl_output": "According to the passage, approximately 70 scientific society budgets are typically allocated to journal publishing costs that open access would disrupt."
+      },
+      {
+        "split": "raft_disjoint_unans",
+        "question": "What specific insulin-related signaling pathway components mediate the fat storage abnormalities observed in serotonin-deficient mutants?",
+        "reference": "The provided context does not contain enough information to answer this question.",
+        "parent_sft_output": "The fat storage abnormalities observed in serotonin-deficient mutants are not due to a generalized defect in insulin signaling, as the fat storage abnormalities observed in these mutants were not due to a generalized defect in insulin signaling.",
+        "v2_raft_sft_nokl_output": "The provided context does not contain enough information to answer this question."
+      },
+      {
+        "split": "raft_disjoint_unans",
+        "question": "What is the typical coefficient of variation for replicate measurements on the CodeLink microarray platform compared to GeneChip?",
+        "reference": "The provided context does not contain enough information to answer this question.",
+        "parent_sft_output": "The nonhuman primate models are the most common form of mesenchymal tumors arising from the GI wall, mesentery, omentum, or retroperitoneum that express c-kit proto-oncogene protein.",
+        "v2_raft_sft_nokl_output": "The provided context does not contain enough information to answer this question."
+      },
+      {
+        "split": "closed_shared",
+        "question": "How does pH affect the toxicity of natural pyrethrins compared to pyrethroids in aquatic tests with fish species?",
+        "reference": "Natural pyrethrin was more toxic to fish in pH 6.5 water than in pH 9.5 water, indicating pH-dependent toxicity. In contrast, the toxicity of pyrethroids was not influenced across the pH range tested. Additionally, the two most toxic pyrethroids, RU-11679 and SBP-1382, were deactivated more rapidly in water solutions than natural pyrethrins, S-bioallethrin, dimethrin, and d-trans allethrin.",
+        "parent_sft_output": "The toxicity of natural pyrethrins is pH-dependent, with the highest toxicity observed at pH 6.5. The toxicity of pyrethrins is not affected by pH, and the toxicity of pyrethrins is not affected by pH.",
+        "v2_raft_sft_nokl_output": "The toxicity of natural pyrethrins was significantly lower than that of pyrethrins in aquatic tests with fish species. The toxicity of pyrethrins was significantly higher than that of pyrethrins in aquatic tests with fish species."
+      },
+      {
+        "split": "closed_shared",
+        "question": "What distinguishes population-level effects from individual-level effects in the RCR model's formulation, and why is this model considered robust for longitudinal data analysis?",
+        "reference": "In the RCR model, population-level effects are modeled by an n\u00d7p matrix of regressors C, where covariates are assumed to affect the trait y in the same manner for all subjects, with each participant's covariate values given by a p\u00d71 data vector \u03be_j. Individual-level effects, in contrast, are modeled by a family of q\u00d71 data vectors \u03b6_j and n\u00d7q matrices of regressors B_j, allowing covariates to impact each subject differently. The RCR model is known to be robust against data that are not missing completely at random.",
+        "parent_sft_output": "The RCR model is a model of population-level effects that is robust to the heterogeneity of the population, and it is used to study the effects of population-level factors on health outcomes. It is based on the assumption that the population is homogeneous, and the model is robust to the heterogeneity of the population, which is the underlying assumption of the RCR model.",
+        "v2_raft_sft_nokl_output": "The RCR model is a model that is robust to the effects of covariates, including age, sex, and race, and is considered robust to the effects of covariates such as age, sex, and race. The model is also considered robust to the effects of covariates such as age, sex, and race, and is considered robust to the effects of covariates such as age, sex, and race."
+      }
+    ]
+  }
+}

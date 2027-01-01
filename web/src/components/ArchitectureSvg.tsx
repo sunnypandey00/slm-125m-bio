@@ -131,8 +131,8 @@ export function ArchitectureSvg() {
           <dd>768 dim, 12 heads (64 head dim)</dd>
           <dt>Precision / Context</dt>
           <dd>bfloat16, 1,024 tokens, 16,384 vocab</dd>
-          <dt>Training compute</dt>
-          <dd>$23.93 across pretraining, alignment, and evals</dd>
+          <dt>Total compute</dt>
+          <dd>$39.14 across pretraining, alignment, retries, and evals</dd>
         </dl>
       </div>
     </div>

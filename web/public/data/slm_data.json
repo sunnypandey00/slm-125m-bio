@@ -8,7 +8,11 @@
     "gpt2_cpt": 4.06,
     "tokenizer_gain_pct": 20.4,
     "best_val_ppl": 14.48,
-    "total_usd": 23.93
+    "total_usd": 39.14,
+    "published_models": 6,
+    "raft_multidoc_f1": 0.795,
+    "raft_singledoc_medgemma": 7.3,
+    "dpo_winrate_pct": 80.8
   },
   "data": {
     "phase1": {
@@ -282,6 +286,19 @@
         "B_rl_vs_D_eval": 0,
         "C_val_vs_D_eval": 0
       }
+    },
+    "post_curation": {
+      "raw_total": 83290,
+      "instruct_train": 9432,
+      "instruct_val": 392,
+      "sft_train": 20000,
+      "sft_val": 514,
+      "raft_train": 19442,
+      "raft_val": 535,
+      "rl_prompts": 4858,
+      "doc_overlap": 0,
+      "prefs_total": 2336,
+      "prefs_swap_pct": 94.5
     }
   },
   "pretrain": {
@@ -1356,2105 +1373,620 @@
     ]
   },
   "post": {
-    "sft_data": {
-      "raw_pairs": 13198,
-      "drops": {
-        "format": 5,
-        "faithfulness": 337,
-        "exact_dup": 5,
-        "contaminated": 0,
-        "refusal_cap": 1224
-      },
-      "clean_records": 11627,
-      "answerable": 10465,
-      "refusals": 1162,
-      "refusal_share_pct": 9.99,
-      "train_count": 11045,
-      "val_count": 582,
-      "avg_tokens_per_record": 360.9,
-      "learned_token_pct": 6.01
+    "instruct": {
+      "train_count": 9432,
+      "init_val_ppl": 21.228,
+      "best_val_ppl": 4.619,
+      "json_valid_pct": 95.0,
+      "curve": []
     },
-    "sft_train": {
-      "tag": "sft",
-      "init_dir": "/data/checkpoints/base",
-      "out_dir": "/data/checkpoints/sft",
-      "train_count": 11045,
-      "val_count": 582,
-      "epochs": 4,
-      "steps": 692,
-      "lr": 5e-05,
-      "best_val_loss": 0.9302,
-      "best_val_ppl": 2.535,
-      "curve": [
-        {
-          "step": 20,
-          "epoch": 1,
-          "loss": 1.4975,
-          "lr": 3.7037037037037037e-05,
-          "usd": 0.013
-        },
-        {
-          "step": 40,
-          "epoch": 1,
-          "loss": 0.9485,
-          "lr": 4.996385442358235e-05,
-          "usd": 0.02
-        },
-        {
-          "step": 60,
-          "epoch": 1,
-          "loss": 0.998,
-          "lr": 4.9743385215798876e-05,
-          "usd": 0.028
-        },
-        {
-          "step": 80,
-          "epoch": 1,
-          "loss": 1.009,
-          "lr": 4.932449199983415e-05,
-          "usd": 0.036
-        },
-        {
-          "step": 100,
-          "epoch": 1,
-          "loss": 1.6996,
-          "lr": 4.8710911548221e-05,
-          "usd": 0.044
-        },
-        {
-          "step": 120,
-          "epoch": 1,
-          "loss": 1.4024,
-          "lr": 4.790811735752345e-05,
-          "usd": 0.052
-        },
-        {
-          "step": 140,
-          "epoch": 1,
-          "loss": 1.0269,
-          "lr": 4.692327082154542e-05,
-          "usd": 0.06
-        },
-        {
-          "step": 160,
-          "epoch": 1,
-          "loss": 0.8584,
-          "lr": 4.5765157347508707e-05,
-          "usd": 0.068
-        },
-        {
-          "step": 173,
-          "epoch": 1,
-          "val_loss": 0.986,
-          "val_ppl": 2.68
-        },
-        {
-          "step": 180,
-          "epoch": 2,
-          "loss": 0.7626,
-          "lr": 4.444410798508125e-05,
-          "usd": 0.133
-        },
-        {
-          "step": 200,
-          "epoch": 2,
-          "loss": 0.7978,
-          "lr": 4.297190726737052e-05,
-          "usd": 0.141
-        },
-        {
-          "step": 220,
-          "epoch": 2,
-          "loss": 0.9982,
-          "lr": 4.136168808599447e-05,
-          "usd": 0.149
-        },
-        {
-          "step": 240,
-          "epoch": 2,
-          "loss": 0.995,
-          "lr": 3.9627814538005755e-05,
-          "usd": 0.156
-        },
-        {
-          "step": 260,
-          "epoch": 2,
-          "loss": 1.176,
-          "lr": 3.778575378974318e-05,
-          "usd": 0.164
-        },
-        {
-          "step": 280,
-          "epoch": 2,
-          "loss": 0.9001,
-          "lr": 3.5851938100659964e-05,
-          "usd": 0.172
-        },
-        {
-          "step": 300,
-          "epoch": 2,
-          "loss": 1.0495,
-          "lr": 3.384361823795675e-05,
-          "usd": 0.18
-        },
-        {
-          "step": 320,
-          "epoch": 2,
-          "loss": 0.7735,
-          "lr": 3.1778709589646685e-05,
-          "usd": 0.188
-        },
-        {
-          "step": 340,
-          "epoch": 2,
-          "loss": 0.6759,
-          "lr": 2.9675632348814194e-05,
-          "usd": 0.196
-        },
-        {
-          "step": 346,
-          "epoch": 2,
-          "val_loss": 0.9393,
-          "val_ppl": 2.558
-        },
-        {
-          "step": 360,
-          "epoch": 3,
-          "loss": 0.6796,
-          "lr": 2.7553147194717053e-05,
-          "usd": 0.248
-        },
-        {
-          "step": 380,
-          "epoch": 3,
-          "loss": 0.6189,
-          "lr": 2.54301879365527e-05,
-          "usd": 0.255
-        },
-        {
-          "step": 400,
-          "epoch": 3,
-          "loss": 1.126,
-          "lr": 2.33256926128042e-05,
-          "usd": 0.263
-        },
-        {
-          "step": 420,
-          "epoch": 3,
-          "loss": 0.7831,
-          "lr": 2.1258434552858502e-05,
-          "usd": 0.271
-        },
-        {
-          "step": 440,
-          "epoch": 3,
-          "loss": 0.6412,
-          "lr": 1.9246854907926164e-05,
-          "usd": 0.279
-        },
-        {
-          "step": 460,
-          "epoch": 3,
-          "loss": 0.9413,
-          "lr": 1.730889814518479e-05,
-          "usd": 0.287
-        },
-        {
-          "step": 480,
-          "epoch": 3,
-          "loss": 0.5617,
-          "lr": 1.5461851972634487e-05,
-          "usd": 0.294
-        },
-        {
-          "step": 500,
-          "epoch": 3,
-          "loss": 0.6298,
-          "lr": 1.3722193122629533e-05,
-          "usd": 0.302
-        },
-        {
-          "step": 519,
-          "epoch": 3,
-          "val_loss": 0.9303,
-          "val_ppl": 2.535
-        },
-        {
-          "step": 520,
-          "epoch": 4,
-          "loss": 0.5781,
-          "lr": 1.2105440369787036e-05,
-          "usd": 0.347
-        },
-        {
-          "step": 540,
-          "epoch": 4,
-          "loss": 0.95,
-          "lr": 1.0626016094439166e-05,
-          "usd": 0.355
-        },
-        {
-          "step": 560,
-          "epoch": 4,
-          "loss": 0.8021,
-          "lr": 9.297117626563686e-06,
-          "usd": 0.363
-        },
-        {
-          "step": 580,
-          "epoch": 4,
-          "loss": 0.9052,
-          "lr": 8.130599517880274e-06,
-          "usd": 0.371
-        },
-        {
-          "step": 600,
-          "epoch": 4,
-          "loss": 0.9081,
-          "lr": 7.136867792314499e-06,
-          "usd": 0.378
-        },
-        {
-          "step": 620,
-          "epoch": 4,
-          "loss": 0.9526,
-          "lr": 6.3247871181769935e-06,
-          "usd": 0.386
-        },
-        {
-          "step": 640,
-          "epoch": 4,
-          "loss": 0.7034,
-          "lr": 5.701601730136417e-06,
-          "usd": 0.394
-        },
-        {
-          "step": 660,
-          "epoch": 4,
-          "loss": 0.9291,
-          "lr": 5.272870806408473e-06,
-          "usd": 0.402
-        },
-        {
-          "step": 680,
-          "epoch": 4,
-          "loss": 0.6942,
-          "lr": 5.042418877634162e-06,
-          "usd": 0.41
-        },
-        {
-          "step": 692,
-          "epoch": 4,
-          "val_loss": 0.9302,
-          "val_ppl": 2.535
-        }
-      ],
-      "usd_train": 0.453
-    },
-    "curation": {
-      "total": 516,
-      "rlaif_kept": 37,
-      "swapped_disagree": 34,
-      "identical": 79,
-      "contrast_added": 188,
-      "final_prefs": 225
+    "sft": {
+      "train_count": 20000,
+      "init_val_ppl": 12.79,
+      "best_val_ppl": 10.052,
+      "curve": []
     },
     "dpo": {
-      "train_pairs": 202,
-      "val_pairs": 23,
-      "beta": 0.1,
-      "lr": 5e-06,
-      "epochs": 1,
-      "steps": 26,
-      "val_reward_acc": 0.8261,
-      "val_mean_margin": 0.0411,
+      "train_pairs": 2058,
+      "val_pairs": 116,
+      "beta": 4.5,
+      "nll_alpha": 0.2,
+      "val_reward_acc": 74.1,
       "curve": [
-        {
-          "step": 10,
-          "loss": 0.6872,
-          "margin": 0.0121,
-          "reward_acc": 0.75,
-          "lr": 4.609037242210989e-06,
-          "usd": 0.003
-        },
-        {
-          "step": 20,
-          "loss": 0.6804,
-          "margin": 0.0261,
-          "reward_acc": 0.875,
-          "lr": 1.6250000000000005e-06,
-          "usd": 0.004
-        },
-        {
-          "step": 26,
-          "loss": 0.6942,
-          "margin": -0.0022,
-          "reward_acc": 0.5,
-          "lr": 5.251306409934609e-07,
-          "usd": 0.004
-        }
-      ],
-      "usd_train": 0.008
+        0.6266,
+        0.6045,
+        0.6353,
+        0.5605,
+        0.5261,
+        0.4521,
+        0.4136,
+        0.3758,
+        0.4099,
+        0.3961,
+        0.3983,
+        0.3788,
+        0.3721
+      ]
     },
     "grpo": {
-      "steps": 39,
-      "group_size": 4,
+      "n_prompts": 1200,
+      "group_size": 6,
       "kl_coef": 0.04,
-      "lr": 3e-06,
-      "mean_reward_first5": 0.7348,
-      "mean_reward_last5": 0.8738,
-      "curve": [
-        {
-          "step": 10,
-          "reward": 0.6988,
-          "loss": 0.2038,
-          "kl": -0.0004,
-          "usd": 0.003
-        },
-        {
-          "step": 20,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.005
-        },
-        {
-          "step": 40,
-          "reward": 0.835,
-          "loss": 0.0362,
-          "kl": -0.0144,
-          "usd": 0.009
-        },
-        {
-          "step": 50,
-          "reward": 0.275,
-          "loss": -0.0772,
-          "kl": -0.0066,
-          "usd": 0.01
-        },
-        {
-          "step": 60,
-          "reward": 0.865,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.013
-        },
-        {
-          "step": 70,
-          "reward": 0.84,
-          "loss": 0.0175,
-          "kl": 0.004,
-          "usd": 0.015
-        },
-        {
-          "step": 80,
-          "reward": 0.865,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.017
-        },
-        {
-          "step": 100,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.021
-        },
-        {
-          "step": 120,
-          "reward": 0.8425,
-          "loss": -0.606,
-          "kl": -0.0002,
-          "usd": 0.025
-        },
-        {
-          "step": 140,
-          "reward": 0.865,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.029
-        },
-        {
-          "step": 160,
-          "reward": 0.9013,
-          "loss": -0.4844,
-          "kl": -0.0044,
-          "usd": 0.033
-        },
-        {
-          "step": 170,
-          "reward": 0.8375,
-          "loss": -0.0616,
-          "kl": 0.0026,
-          "usd": 0.036
-        },
-        {
-          "step": 180,
-          "reward": 0.84,
-          "loss": 0.1366,
-          "kl": 0.0012,
-          "usd": 0.038
-        },
-        {
-          "step": 190,
-          "reward": 0.8375,
-          "loss": -0.6126,
-          "kl": 0.0008,
-          "usd": 0.039
-        },
-        {
-          "step": 200,
-          "reward": 0.9075,
-          "loss": -0.335,
-          "kl": -0.0005,
-          "usd": 0.042
-        },
-        {
-          "step": 220,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.045
-        },
-        {
-          "step": 240,
-          "reward": 0.635,
-          "loss": -0.4995,
-          "kl": -0.0062,
-          "usd": 0.049
-        },
-        {
-          "step": 250,
-          "reward": 0.79,
-          "loss": -0.0179,
-          "kl": 0.0002,
-          "usd": 0.051
-        },
-        {
-          "step": 260,
-          "reward": 0.9075,
-          "loss": 0.1423,
-          "kl": 0.0068,
-          "usd": 0.052
-        },
-        {
-          "step": 280,
-          "reward": 0.815,
-          "loss": 0.1782,
-          "kl": 0.0008,
-          "usd": 0.057
-        },
-        {
-          "step": 290,
-          "reward": 0.7162,
-          "loss": -0.3531,
-          "kl": -0.024,
-          "usd": 0.059
-        },
-        {
-          "step": 300,
-          "reward": 0.84,
-          "loss": 0.1557,
-          "kl": -0.0008,
-          "usd": 0.061
-        },
-        {
-          "step": 320,
-          "reward": 0.9162,
-          "loss": -0.2413,
-          "kl": 0.0047,
-          "usd": 0.065
-        },
-        {
-          "step": 330,
-          "reward": 0.84,
-          "loss": 0.1512,
-          "kl": 0.0062,
-          "usd": 0.067
-        },
-        {
-          "step": 340,
-          "reward": 0.5662,
-          "loss": -0.4368,
-          "kl": -0.003,
-          "usd": 0.069
-        },
-        {
-          "step": 350,
-          "reward": 0.8,
-          "loss": -0.5945,
-          "kl": -0.0051,
-          "usd": 0.07
-        },
-        {
-          "step": 360,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.072
-        },
-        {
-          "step": 380,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.076
-        },
-        {
-          "step": 390,
-          "reward": 0.815,
-          "loss": 0.2091,
-          "kl": -0.0095,
-          "usd": 0.078
-        },
-        {
-          "step": 400,
-          "reward": 0.8375,
-          "loss": -0.4524,
-          "kl": 0.0026,
-          "usd": 0.081
-        },
-        {
-          "step": 410,
-          "reward": 0.815,
-          "loss": -0.0743,
-          "kl": -0.0039,
-          "usd": 0.082
-        },
-        {
-          "step": 420,
-          "reward": 0.865,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.084
-        },
-        {
-          "step": 440,
-          "reward": 0.5475,
-          "loss": -0.33,
-          "kl": 0.0044,
-          "usd": 0.088
-        },
-        {
-          "step": 450,
-          "reward": 0.7,
-          "loss": -0.2241,
-          "kl": -0.0101,
-          "usd": 0.09
-        },
-        {
-          "step": 460,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.092
-        },
-        {
-          "step": 480,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.096
-        },
-        {
-          "step": 500,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.1
-        },
-        {
-          "step": 510,
-          "reward": 0.84,
-          "loss": -0.3283,
-          "kl": -0.0001,
-          "usd": 0.102
-        },
-        {
-          "step": 516,
-          "reward": 0.5288,
-          "loss": -0.2056,
-          "kl": -0.0297,
-          "usd": 0.103
-        }
-      ],
-      "usd_train": 0.126
+      "curve": []
     },
     "rlaif": {
-      "rm_train_pairs": 191,
-      "rm_val_pairs": 34,
-      "rm_val_pairwise_acc": 1.0,
-      "rm_curve": [
-        {
-          "step": 10,
-          "loss": 0.6232,
-          "acc": 0.5
-        },
-        {
-          "step": 20,
-          "loss": 0.9531,
-          "acc": 0.875
-        },
-        {
-          "step": 30,
-          "loss": 0.325,
-          "acc": 1.0
-        },
-        {
-          "step": 40,
-          "loss": 0.2132,
-          "acc": 1.0
-        }
-      ],
-      "ppo_steps": 240,
-      "kl_coef": 0.08,
-      "ppo_curve": [
-        {
-          "step": 20,
-          "rm_score": 3.1804,
-          "kl": 0.0031,
-          "usd": 0.015
-        },
-        {
-          "step": 40,
-          "rm_score": 4.0696,
-          "kl": 0.0126,
-          "usd": 0.021
-        },
-        {
-          "step": 60,
-          "rm_score": 3.5151,
-          "kl": 0.0118,
-          "usd": 0.025
-        },
-        {
-          "step": 80,
-          "rm_score": 4.7364,
-          "kl": 0.0006,
-          "usd": 0.03
-        },
-        {
-          "step": 100,
-          "rm_score": -2.4343,
-          "kl": -0.0092,
-          "usd": 0.034
-        },
-        {
-          "step": 120,
-          "rm_score": 1.0686,
-          "kl": 0.0028,
-          "usd": 0.04
-        },
-        {
-          "step": 140,
-          "rm_score": -2.8836,
-          "kl": -0.0144,
-          "usd": 0.047
-        },
-        {
-          "step": 160,
-          "rm_score": 2.4185,
-          "kl": -0.0056,
-          "usd": 0.052
-        },
-        {
-          "step": 180,
-          "rm_score": 0.2891,
-          "kl": -0.024,
-          "usd": 0.058
-        },
-        {
-          "step": 200,
-          "rm_score": 4.5533,
-          "kl": 0.0045,
-          "usd": 0.064
-        },
-        {
-          "step": 220,
-          "rm_score": 2.2604,
-          "kl": -0.0136,
-          "usd": 0.069
-        },
-        {
-          "step": 240,
-          "rm_score": 4.536,
-          "kl": -0.0019,
-          "usd": 0.075
-        }
-      ],
-      "usd_train": 0.08
-    },
-    "raft_data": {
-      "records": 11627,
-      "train_count": 11045,
-      "val_count": 582,
-      "no_golden_pct": 18.94
-    },
-    "raft_train": {
-      "tag": "raft",
-      "init_dir": "/data/checkpoints/sft",
-      "out_dir": "/data/checkpoints/raft",
-      "train_count": 11045,
-      "val_count": 582,
-      "epochs": 2,
-      "steps": 346,
-      "lr": 2e-05,
-      "best_val_loss": 1.2303,
-      "best_val_ppl": 3.422,
+      "rm_val_acc": 84.5,
+      "ppo_steps": 180,
+      "kl_coef": 0.05,
       "curve": [
-        {
-          "step": 20,
-          "epoch": 1,
-          "loss": 1.1428,
-          "lr": 1.998558514336145e-05,
-          "usd": 0.012
-        },
-        {
-          "step": 40,
-          "epoch": 1,
-          "loss": 1.0914,
-          "lr": 1.9730603542321107e-05,
-          "usd": 0.02
-        },
-        {
-          "step": 60,
-          "epoch": 1,
-          "loss": 1.1242,
-          "lr": 1.9165718296181402e-05,
-          "usd": 0.028
-        },
-        {
-          "step": 80,
-          "epoch": 1,
-          "loss": 1.1076,
-          "lr": 1.8310980710214975e-05,
-          "usd": 0.036
-        },
-        {
-          "step": 100,
-          "epoch": 1,
-          "loss": 1.644,
-          "lr": 1.719673075945453e-05,
-          "usd": 0.043
-        },
-        {
-          "step": 120,
-          "epoch": 1,
-          "loss": 1.1092,
-          "lr": 1.5862520133496164e-05,
-          "usd": 0.051
-        },
-        {
-          "step": 140,
-          "epoch": 1,
-          "loss": 1.3413,
-          "lr": 1.435570830002278e-05,
-          "usd": 0.059
-        },
-        {
-          "step": 160,
-          "epoch": 1,
-          "loss": 0.9114,
-          "lr": 1.2729781421521158e-05,
-          "usd": 0.067
-        },
-        {
-          "step": 173,
-          "epoch": 1,
-          "val_loss": 1.2316,
-          "val_ppl": 3.427
-        },
-        {
-          "step": 180,
-          "epoch": 2,
-          "loss": 0.9733,
-          "lr": 1.104245379733729e-05,
-          "usd": 0.143
-        },
-        {
-          "step": 200,
-          "epoch": 2,
-          "loss": 1.2142,
-          "lr": 9.35361922274852e-06,
-          "usd": 0.151
-        },
-        {
-          "step": 220,
-          "epoch": 2,
-          "loss": 1.1868,
-          "lr": 7.723224984113446e-06,
-          "usd": 0.159
-        },
-        {
-          "step": 240,
-          "epoch": 2,
-          "loss": 1.2397,
-          "lr": 6.209143955289273e-06,
-          "usd": 0.167
-        },
-        {
-          "step": 260,
-          "epoch": 2,
-          "loss": 1.3785,
-          "lr": 4.865120327904206e-06,
-          "usd": 0.175
-        },
-        {
-          "step": 280,
-          "epoch": 2,
-          "loss": 1.2427,
-          "lr": 3.7388618943470844e-06,
-          "usd": 0.182
-        },
-        {
-          "step": 300,
-          "epoch": 2,
-          "loss": 1.2403,
-          "lr": 2.87034660026523e-06,
-          "usd": 0.19
-        },
-        {
-          "step": 320,
-          "epoch": 2,
-          "loss": 1.0816,
-          "lr": 2.2904034775985104e-06,
-          "usd": 0.2
-        },
-        {
-          "step": 340,
-          "epoch": 2,
-          "loss": 0.9337,
-          "lr": 2.019618329698724e-06,
-          "usd": 0.208
-        },
-        {
-          "step": 346,
-          "epoch": 2,
-          "val_loss": 1.2303,
-          "val_ppl": 3.422
-        }
-      ],
-      "usd_train": 0.266
+        0.9541,
+        1.2123,
+        0.9839,
+        0.7784,
+        0.2665,
+        -0.2881,
+        -0.1136,
+        2.1995,
+        0.3388
+      ]
     },
-    "dpo_bold": {
-      "train_pairs": 202,
-      "val_pairs": 23,
-      "beta": 0.05,
-      "lr": 2e-05,
-      "epochs": 3,
-      "steps": 78,
-      "val_reward_acc": 0.9565,
-      "val_mean_margin": 0.6702,
-      "curve": [
-        {
-          "step": 10,
-          "loss": 0.6441,
-          "margin": 0.1066,
-          "reward_acc": 0.75,
-          "lr": 1.9866980960804546e-05,
-          "usd": 0.002
-        },
-        {
-          "step": 20,
-          "loss": 0.6109,
-          "margin": 0.1847,
-          "reward_acc": 1.0,
-          "lr": 1.8415307051817988e-05,
-          "usd": 0.002
-        },
-        {
-          "step": 30,
-          "loss": 0.5567,
-          "margin": 0.3216,
-          "reward_acc": 1.0,
-          "lr": 1.5611342709155813e-05,
-          "usd": 0.003
-        },
-        {
-          "step": 40,
-          "loss": 0.5141,
-          "margin": 0.4383,
-          "reward_acc": 1.0,
-          "lr": 1.1966432119977469e-05,
-          "usd": 0.004
-        },
-        {
-          "step": 50,
-          "loss": 0.5681,
-          "margin": 0.2951,
-          "reward_acc": 1.0,
-          "lr": 8.145278402698047e-06,
-          "usd": 0.005
-        },
-        {
-          "step": 60,
-          "loss": 0.606,
-          "margin": 0.1863,
-          "reward_acc": 1.0,
-          "lr": 4.844725205378508e-06,
-          "usd": 0.005
-        },
-        {
-          "step": 70,
-          "loss": 0.509,
-          "margin": 0.496,
-          "reward_acc": 1.0,
-          "lr": 2.666677005255352e-06,
-          "usd": 0.006
-        },
-        {
-          "step": 78,
-          "loss": 0.6652,
-          "margin": 0.0567,
-          "reward_acc": 1.0,
-          "lr": 2.0083329640799303e-06,
-          "usd": 0.007
-        }
-      ],
-      "usd_train": 0.012
+    "raft": {
+      "train_count": 19442,
+      "best_val_ppl": 2.264,
+      "no_golden_pct": 10.0,
+      "curve": []
     },
-    "grpo_bold": {
-      "steps": 36,
-      "group_size": 4,
-      "kl_coef": 0.01,
-      "lr": 1e-05,
-      "mean_reward_first5": 0.823,
-      "mean_reward_last5": 0.9113,
-      "curve": [
-        {
-          "step": 10,
-          "reward": 0.5825,
-          "loss": 0.331,
-          "kl": 0.0153,
-          "usd": 0.002
-        },
-        {
-          "step": 20,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.003
-        },
-        {
-          "step": 40,
-          "reward": 0.8025,
-          "loss": -0.254,
-          "kl": 0.0282,
-          "usd": 0.006
-        },
-        {
-          "step": 60,
-          "reward": 0.865,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.008
-        },
-        {
-          "step": 80,
-          "reward": 0.865,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.011
-        },
-        {
-          "step": 100,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.014
-        },
-        {
-          "step": 110,
-          "reward": 0.8988,
-          "loss": -0.1408,
-          "kl": 0.0011,
-          "usd": 0.015
-        },
-        {
-          "step": 120,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.017
-        },
-        {
-          "step": 140,
-          "reward": 0.8,
-          "loss": -0.5717,
-          "kl": 0.0072,
-          "usd": 0.02
-        },
-        {
-          "step": 160,
-          "reward": 0.9038,
-          "loss": -0.6136,
-          "kl": 0.0257,
-          "usd": 0.023
-        },
-        {
-          "step": 180,
-          "reward": 0.6662,
-          "loss": 0.0709,
-          "kl": 0.0563,
-          "usd": 0.026
-        },
-        {
-          "step": 190,
-          "reward": 0.72,
-          "loss": -0.2622,
-          "kl": -0.0588,
-          "usd": 0.027
-        },
-        {
-          "step": 200,
-          "reward": 0.9663,
-          "loss": -0.0566,
-          "kl": 0.0014,
-          "usd": 0.029
-        },
-        {
-          "step": 210,
-          "reward": 0.6125,
-          "loss": -0.906,
-          "kl": 0.0496,
-          "usd": 0.03
-        },
-        {
-          "step": 220,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.031
-        },
-        {
-          "step": 240,
-          "reward": 0.8663,
-          "loss": -0.468,
-          "kl": 0.0169,
-          "usd": 0.034
-        },
-        {
-          "step": 250,
-          "reward": 0.79,
-          "loss": 0.0432,
-          "kl": -0.0232,
-          "usd": 0.036
-        },
-        {
-          "step": 260,
-          "reward": 0.83,
-          "loss": -0.6544,
-          "kl": 0.0202,
-          "usd": 0.037
-        },
-        {
-          "step": 280,
-          "reward": 0.865,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.04
-        },
-        {
-          "step": 290,
-          "reward": 0.8687,
-          "loss": 0.076,
-          "kl": 0.0853,
-          "usd": 0.042
-        },
-        {
-          "step": 300,
-          "reward": 0.865,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.044
-        },
-        {
-          "step": 320,
-          "reward": 0.7512,
-          "loss": 0.1628,
-          "kl": 0.0278,
-          "usd": 0.047
-        },
-        {
-          "step": 340,
-          "reward": 0.7112,
-          "loss": -0.2404,
-          "kl": 0.0005,
-          "usd": 0.05
-        },
-        {
-          "step": 360,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.053
-        },
-        {
-          "step": 380,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.055
-        },
-        {
-          "step": 390,
-          "reward": 0.785,
-          "loss": -0.105,
-          "kl": 0.0125,
-          "usd": 0.057
-        },
-        {
-          "step": 400,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.058
-        },
-        {
-          "step": 410,
-          "reward": 0.75,
-          "loss": -0.6213,
-          "kl": 0.0055,
-          "usd": 0.06
-        },
-        {
-          "step": 420,
-          "reward": 0.8825,
-          "loss": -0.2912,
-          "kl": -0.0119,
-          "usd": 0.061
-        },
-        {
-          "step": 440,
-          "reward": 0.4737,
-          "loss": 0.0728,
-          "kl": 0.0221,
-          "usd": 0.064
-        },
-        {
-          "step": 450,
-          "reward": 0.95,
-          "loss": 0.1292,
-          "kl": 0.0167,
-          "usd": 0.066
-        },
-        {
-          "step": 460,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.068
-        },
-        {
-          "step": 480,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.07
-        },
-        {
-          "step": 500,
-          "reward": 1.0,
-          "loss": 0.0,
-          "kl": 0.0,
-          "usd": 0.073
-        },
-        {
-          "step": 510,
-          "reward": 0.8988,
-          "loss": 0.0119,
-          "kl": 0.005,
-          "usd": 0.075
-        },
-        {
-          "step": 516,
-          "reward": 0.6575,
-          "loss": -0.2117,
-          "kl": 0.0148,
-          "usd": 0.076
-        }
-      ],
-      "usd_train": 0.082
-    },
-    "rlaif_bold": {
-      "rm_train_pairs": 191,
-      "rm_val_pairs": 34,
-      "rm_val_pairwise_acc": 1.0,
-      "rm_curve": [
-        {
-          "step": 10,
-          "loss": 0.6232,
-          "acc": 0.5
-        },
-        {
-          "step": 20,
-          "loss": 0.9531,
-          "acc": 0.875
-        },
-        {
-          "step": 30,
-          "loss": 0.325,
-          "acc": 1.0
-        },
-        {
-          "step": 40,
-          "loss": 0.2132,
-          "acc": 1.0
-        }
-      ],
-      "ppo_steps": 320,
-      "kl_coef": 0.02,
-      "ppo_curve": [
-        {
-          "step": 20,
-          "rm_score": 3.3848,
-          "kl": 0.0358,
-          "usd": 0.006
-        },
-        {
-          "step": 40,
-          "rm_score": -0.5432,
-          "kl": 0.0025,
-          "usd": 0.009
-        },
-        {
-          "step": 60,
-          "rm_score": 3.9569,
-          "kl": -0.0031,
-          "usd": 0.011
-        },
-        {
-          "step": 80,
-          "rm_score": 4.7364,
-          "kl": 0.0041,
-          "usd": 0.014
-        },
-        {
-          "step": 100,
-          "rm_score": 5.0026,
-          "kl": 0.3285,
-          "usd": 0.016
-        },
-        {
-          "step": 120,
-          "rm_score": 1.3596,
-          "kl": 0.0372,
-          "usd": 0.019
-        },
-        {
-          "step": 140,
-          "rm_score": 5.23,
-          "kl": 0.149,
-          "usd": 0.022
-        },
-        {
-          "step": 160,
-          "rm_score": 4.9715,
-          "kl": 0.5282,
-          "usd": 0.024
-        },
-        {
-          "step": 180,
-          "rm_score": 5.0349,
-          "kl": 0.4875,
-          "usd": 0.027
-        },
-        {
-          "step": 200,
-          "rm_score": 5.4473,
-          "kl": 0.4116,
-          "usd": 0.029
-        },
-        {
-          "step": 220,
-          "rm_score": 4.0292,
-          "kl": 0.5482,
-          "usd": 0.032
-        },
-        {
-          "step": 240,
-          "rm_score": 4.9723,
-          "kl": 0.5366,
-          "usd": 0.034
-        },
-        {
-          "step": 260,
-          "rm_score": 5.2071,
-          "kl": 0.2455,
-          "usd": 0.037
-        },
-        {
-          "step": 280,
-          "rm_score": 4.6099,
-          "kl": 0.2479,
-          "usd": 0.039
-        },
-        {
-          "step": 300,
-          "rm_score": 4.8623,
-          "kl": 0.0033,
-          "usd": 0.042
-        },
-        {
-          "step": 320,
-          "rm_score": 5.1195,
-          "kl": 0.0014,
-          "usd": 0.044
-        }
-      ],
-      "usd_train": 0.049
-    }
+    "raft_ablations": [
+      {
+        "label": "DPO -> RAFT (published)",
+        "parent": "DPO",
+        "kl_beta": 0.0,
+        "multidoc_f1": 0.76,
+        "multidoc_ans_pct": 93.9,
+        "singledoc_f1": 0.952,
+        "singledoc_ref_pct": 95.2,
+        "closed_jacc_pct": 16.8
+      },
+      {
+        "label": "DPO -> RAFT + KL",
+        "parent": "DPO",
+        "kl_beta": 0.05,
+        "multidoc_f1": 0.717,
+        "multidoc_ans_pct": 92.2,
+        "singledoc_f1": 0.905,
+        "singledoc_ref_pct": 90.5,
+        "closed_jacc_pct": 16.85
+      },
+      {
+        "label": "SFT -> RAFT (no RL)",
+        "parent": "SFT",
+        "kl_beta": 0.0,
+        "multidoc_f1": 0.731,
+        "multidoc_ans_pct": 92.8,
+        "singledoc_f1": 0.872,
+        "singledoc_ref_pct": 81.0,
+        "closed_jacc_pct": 16.6
+      }
+    ]
   },
   "evals": {
-    "metrics": {
+    "judge_model": "google/medgemma-2-26B-A4B-it",
+    "models": {
       "base": {
-        "val_loss": 3.1702,
-        "val_ppl": 23.813,
-        "numeric_grounding_pct": 72.29,
-        "numeric_n": 16,
-        "refusal_precision": 0.0,
-        "refusal_recall": 0.0,
-        "refusal_f1": 0.0,
-        "avg_output_tokens": 107.8,
-        "kv_cache_tok_s": 205.9,
-        "no_cache_tok_s": 205.1,
-        "kv_speedup_x": 1.0
+        "multidoc": {
+          "n": 300,
+          "answerable_recall_pct": 100.0,
+          "refusal_recall_pct": 0.0,
+          "refusal_precision_pct": 0.0,
+          "refusal_f1": 0.0,
+          "faithfulness_pct": 50.4,
+          "numeric_grounding_pct": 55.3,
+          "word_jaccard_pct": 11.55,
+          "rep_4gram_pct": 95.3,
+          "eos_stop_pct": 3.7,
+          "avg_tokens": 123.8,
+          "medgemma_10": 1.13,
+          "pass_7plus_pct": 1.3
+        },
+        "singledoc": {
+          "n": 240,
+          "answerable_recall_pct": 100.0,
+          "refusal_recall_pct": 0.0,
+          "refusal_precision_pct": 0.0,
+          "refusal_f1": 0.0,
+          "faithfulness_pct": 84.2,
+          "numeric_grounding_pct": 77.1,
+          "word_jaccard_pct": 20.67,
+          "rep_4gram_pct": 88.8,
+          "eos_stop_pct": 22.1,
+          "avg_tokens": 107.5,
+          "medgemma_10": 1.31,
+          "pass_7plus_pct": 2.9
+        },
+        "closed_disjoint": {
+          "n": 200,
+          "word_jaccard_pct": 9.47,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 83.5,
+          "eos_stop_pct": 22.0,
+          "avg_tokens": 104.2
+        },
+        "closed_shared": {
+          "n": 200,
+          "word_jaccard_pct": 9.25,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 90.5,
+          "eos_stop_pct": 18.0,
+          "avg_tokens": 111.5,
+          "medgemma_10": 1.03,
+          "pass_7plus_pct": 0.0
+        },
+        "h2h_vs_sft": null
       },
       "sft": {
-        "val_loss": 3.3648,
-        "val_ppl": 28.929,
-        "numeric_grounding_pct": 97.69,
-        "numeric_n": 36,
-        "refusal_precision": 0.931,
-        "refusal_recall": 0.9,
-        "refusal_f1": 0.915,
-        "avg_output_tokens": 15.0,
-        "kv_cache_tok_s": 208.6,
-        "no_cache_tok_s": 209.7,
-        "kv_speedup_x": 0.99
+        "multidoc": {
+          "n": 300,
+          "answerable_recall_pct": 86.7,
+          "refusal_recall_pct": 20.0,
+          "refusal_precision_pct": 14.3,
+          "refusal_f1": 0.167,
+          "faithfulness_pct": 72.6,
+          "numeric_grounding_pct": 67.7,
+          "word_jaccard_pct": 24.84,
+          "rep_4gram_pct": 25.0,
+          "eos_stop_pct": 99.3,
+          "avg_tokens": 37.5,
+          "medgemma_10": 3.42,
+          "pass_7plus_pct": 23.0
+        },
+        "singledoc": {
+          "n": 240,
+          "answerable_recall_pct": 70.0,
+          "refusal_recall_pct": 26.7,
+          "refusal_precision_pct": 47.1,
+          "refusal_f1": 0.34,
+          "faithfulness_pct": 98.8,
+          "numeric_grounding_pct": 93.0,
+          "word_jaccard_pct": 33.3,
+          "rep_4gram_pct": 16.7,
+          "eos_stop_pct": 99.6,
+          "avg_tokens": 31.7,
+          "medgemma_10": 4.6,
+          "pass_7plus_pct": 38.8
+        },
+        "closed_disjoint": {
+          "n": 200,
+          "word_jaccard_pct": 15.91,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 62.0,
+          "eos_stop_pct": 98.0,
+          "avg_tokens": 53.8
+        },
+        "closed_shared": {
+          "n": 200,
+          "word_jaccard_pct": 16.35,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 69.5,
+          "eos_stop_pct": 100.0,
+          "avg_tokens": 55.5,
+          "medgemma_10": 1.63,
+          "pass_7plus_pct": 1.5
+        },
+        "h2h_vs_sft": null
       },
       "dpo": {
-        "val_loss": 3.3649,
-        "val_ppl": 28.93,
-        "numeric_grounding_pct": 97.69,
-        "numeric_n": 36,
-        "refusal_precision": 0.9,
-        "refusal_recall": 0.9,
-        "refusal_f1": 0.9,
-        "avg_output_tokens": 15.0,
-        "kv_cache_tok_s": 209.2,
-        "no_cache_tok_s": 209.4,
-        "kv_speedup_x": 1.0
+        "multidoc": {
+          "n": 300,
+          "answerable_recall_pct": 70.4,
+          "refusal_recall_pct": 83.3,
+          "refusal_precision_pct": 23.8,
+          "refusal_f1": 0.37,
+          "faithfulness_pct": 80.5,
+          "numeric_grounding_pct": 88.8,
+          "word_jaccard_pct": 30.41,
+          "rep_4gram_pct": 6.7,
+          "eos_stop_pct": 99.7,
+          "avg_tokens": 24.5,
+          "medgemma_10": 4.78,
+          "pass_7plus_pct": 38.0
+        },
+        "singledoc": {
+          "n": 240,
+          "answerable_recall_pct": 90.0,
+          "refusal_recall_pct": 58.3,
+          "refusal_precision_pct": 85.4,
+          "refusal_f1": 0.693,
+          "faithfulness_pct": 65.7,
+          "numeric_grounding_pct": 100.0,
+          "word_jaccard_pct": 25.51,
+          "rep_4gram_pct": 2.9,
+          "eos_stop_pct": 100.0,
+          "avg_tokens": 20.6,
+          "medgemma_10": 6.14,
+          "pass_7plus_pct": 55.8
+        },
+        "closed_disjoint": {
+          "n": 200,
+          "word_jaccard_pct": 18.43,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 29.5,
+          "eos_stop_pct": 99.0,
+          "avg_tokens": 36.4
+        },
+        "closed_shared": {
+          "n": 200,
+          "word_jaccard_pct": 18.4,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 32.5,
+          "eos_stop_pct": 99.0,
+          "avg_tokens": 38.3,
+          "medgemma_10": 1.52,
+          "pass_7plus_pct": 0.5
+        },
+        "h2h_vs_sft": {
+          "vs": "sft_v2",
+          "strict_wins": 147,
+          "strict_losses": 35,
+          "ties_or_flips": 118,
+          "decisive_win_rate_pct": 80.8,
+          "wilson_95_ci": [
+            74.4,
+            85.8
+          ]
+        }
       },
       "grpo": {
-        "val_loss": 3.3644,
-        "val_ppl": 28.915,
-        "numeric_grounding_pct": 96.08,
-        "numeric_n": 34,
-        "refusal_precision": 0.923,
-        "refusal_recall": 0.9,
-        "refusal_f1": 0.911,
-        "avg_output_tokens": 15.4,
-        "kv_cache_tok_s": 192.4,
-        "no_cache_tok_s": 194.0,
-        "kv_speedup_x": 0.99
+        "multidoc": {
+          "n": 300,
+          "answerable_recall_pct": 100.0,
+          "refusal_recall_pct": 0.0,
+          "refusal_precision_pct": 0.0,
+          "refusal_f1": 0.0,
+          "faithfulness_pct": 75.2,
+          "numeric_grounding_pct": 75.4,
+          "word_jaccard_pct": 25.96,
+          "rep_4gram_pct": 21.7,
+          "eos_stop_pct": 97.0,
+          "avg_tokens": 38.1,
+          "medgemma_10": 3.91,
+          "pass_7plus_pct": 28.0
+        },
+        "singledoc": {
+          "n": 240,
+          "answerable_recall_pct": 99.2,
+          "refusal_recall_pct": 0.0,
+          "refusal_precision_pct": 0.0,
+          "refusal_f1": 0.0,
+          "faithfulness_pct": 100.0,
+          "numeric_grounding_pct": 98.6,
+          "word_jaccard_pct": 36.43,
+          "rep_4gram_pct": 9.2,
+          "eos_stop_pct": 99.6,
+          "avg_tokens": 33.7,
+          "medgemma_10": 4.67,
+          "pass_7plus_pct": 39.6
+        },
+        "closed_disjoint": {
+          "n": 200,
+          "word_jaccard_pct": 16.6,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 45.0,
+          "eos_stop_pct": 99.0,
+          "avg_tokens": 42.2
+        },
+        "closed_shared": {
+          "n": 200,
+          "word_jaccard_pct": 17.46,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 50.5,
+          "eos_stop_pct": 99.5,
+          "avg_tokens": 45.9,
+          "medgemma_10": 1.63,
+          "pass_7plus_pct": 0.5
+        },
+        "h2h_vs_sft": {
+          "vs": "sft_v2",
+          "strict_wins": 63,
+          "strict_losses": 50,
+          "ties_or_flips": 187,
+          "decisive_win_rate_pct": 55.8,
+          "wilson_95_ci": [
+            46.6,
+            64.6
+          ]
+        }
       },
       "rlaif": {
-        "val_loss": 3.3647,
-        "val_ppl": 28.925,
-        "numeric_grounding_pct": 97.47,
-        "numeric_n": 33,
-        "refusal_precision": 0.878,
-        "refusal_recall": 0.9,
-        "refusal_f1": 0.889,
-        "avg_output_tokens": 15.2,
-        "kv_cache_tok_s": 191.0,
-        "no_cache_tok_s": 192.6,
-        "kv_speedup_x": 0.99
+        "multidoc": {
+          "n": 300,
+          "answerable_recall_pct": 99.6,
+          "refusal_recall_pct": 0.0,
+          "refusal_precision_pct": 0.0,
+          "refusal_f1": 0.0,
+          "faithfulness_pct": 71.4,
+          "numeric_grounding_pct": 65.4,
+          "word_jaccard_pct": 23.6,
+          "rep_4gram_pct": 14.7,
+          "eos_stop_pct": 98.7,
+          "avg_tokens": 36.4,
+          "medgemma_10": 3.8,
+          "pass_7plus_pct": 28.7
+        },
+        "singledoc": {
+          "n": 240,
+          "answerable_recall_pct": 97.5,
+          "refusal_recall_pct": 0.0,
+          "refusal_precision_pct": 0.0,
+          "refusal_f1": 0.0,
+          "faithfulness_pct": 100.0,
+          "numeric_grounding_pct": 99.5,
+          "word_jaccard_pct": 35.37,
+          "rep_4gram_pct": 11.2,
+          "eos_stop_pct": 99.6,
+          "avg_tokens": 31.3,
+          "medgemma_10": 4.13,
+          "pass_7plus_pct": 32.9
+        },
+        "closed_disjoint": {
+          "n": 200,
+          "word_jaccard_pct": 17.01,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 37.0,
+          "eos_stop_pct": 99.5,
+          "avg_tokens": 39.8
+        },
+        "closed_shared": {
+          "n": 200,
+          "word_jaccard_pct": 17.0,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 50.0,
+          "eos_stop_pct": 98.5,
+          "avg_tokens": 42.2,
+          "medgemma_10": 1.59,
+          "pass_7plus_pct": 0.5
+        },
+        "h2h_vs_sft": {
+          "vs": "sft_v2",
+          "strict_wins": 64,
+          "strict_losses": 69,
+          "ties_or_flips": 167,
+          "decisive_win_rate_pct": 48.1,
+          "wilson_95_ci": [
+            39.8,
+            56.5
+          ]
+        }
       },
       "raft": {
-        "val_loss": 3.3457,
-        "val_ppl": 28.379,
-        "numeric_grounding_pct": 93.14,
-        "numeric_n": 34,
-        "refusal_precision": 0.841,
-        "refusal_recall": 0.925,
-        "refusal_f1": 0.881,
-        "avg_output_tokens": 15.1,
-        "kv_cache_tok_s": 189.5,
-        "no_cache_tok_s": 192.6,
-        "kv_speedup_x": 0.98
-      }
-    },
-    "eval_n": 240,
-    "winrates": {
-      "base_vs_sft": {
-        "n": 60,
-        "wins": 0,
-        "ties": 12,
-        "losses": 48,
-        "swapped_disagree": 7,
-        "win_rate": 0.1,
-        "ci95_half_width": 0.051,
-        "significant_vs_50": true,
-        "answerable": {
-          "n": 30,
-          "wins": 0,
-          "ties": 12,
-          "losses": 18,
-          "swapped_disagree": 7,
-          "win_rate": 0.2,
-          "ci95_half_width": 0.0892,
-          "significant_vs_50": true
+        "multidoc": {
+          "n": 300,
+          "answerable_recall_pct": 94.8,
+          "refusal_recall_pct": 96.7,
+          "refusal_precision_pct": 67.4,
+          "refusal_f1": 0.795,
+          "faithfulness_pct": 86.3,
+          "numeric_grounding_pct": 81.8,
+          "word_jaccard_pct": 35.93,
+          "rep_4gram_pct": 30.0,
+          "eos_stop_pct": 97.3,
+          "avg_tokens": 45.3,
+          "medgemma_10": 5.27,
+          "pass_7plus_pct": 44.3
         },
-        "unanswerable": {
-          "n": 30,
-          "wins": 0,
-          "ties": 0,
-          "losses": 30,
-          "swapped_disagree": 0,
-          "win_rate": 0.0,
-          "ci95_half_width": 0.0,
-          "significant_vs_50": true
+        "singledoc": {
+          "n": 240,
+          "answerable_recall_pct": 96.7,
+          "refusal_recall_pct": 75.0,
+          "refusal_precision_pct": 95.7,
+          "refusal_f1": 0.841,
+          "faithfulness_pct": 100.0,
+          "numeric_grounding_pct": 97.9,
+          "word_jaccard_pct": 37.02,
+          "rep_4gram_pct": 10.8,
+          "eos_stop_pct": 99.2,
+          "avg_tokens": 34.0,
+          "medgemma_10": 7.3,
+          "pass_7plus_pct": 68.3
+        },
+        "closed_disjoint": {
+          "n": 200,
+          "word_jaccard_pct": 18.32,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 61.0,
+          "eos_stop_pct": 98.0,
+          "avg_tokens": 51.9
+        },
+        "closed_shared": {
+          "n": 200,
+          "word_jaccard_pct": 17.37,
+          "spurious_refusal_pct": 0.0,
+          "rep_4gram_pct": 60.5,
+          "eos_stop_pct": 98.5,
+          "avg_tokens": 50.8,
+          "medgemma_10": 1.54,
+          "pass_7plus_pct": 1.5
+        },
+        "h2h_vs_sft": {
+          "vs": "sft_v2",
+          "strict_wins": 126,
+          "strict_losses": 55,
+          "ties_or_flips": 119,
+          "decisive_win_rate_pct": 69.6,
+          "wilson_95_ci": [
+            62.6,
+            75.8
+          ]
         }
-      },
-      "dpo_vs_sft": {
-        "n": 60,
-        "wins": 1,
-        "ties": 58,
-        "losses": 1,
-        "swapped_disagree": 1,
-        "win_rate": 0.5,
-        "ci95_half_width": 0.0233,
-        "significant_vs_50": false,
-        "answerable": {
-          "n": 30,
-          "wins": 1,
-          "ties": 28,
-          "losses": 1,
-          "swapped_disagree": 1,
-          "win_rate": 0.5,
-          "ci95_half_width": 0.047,
-          "significant_vs_50": false
-        },
-        "unanswerable": {
-          "n": 30,
-          "wins": 0,
-          "ties": 30,
-          "losses": 0,
-          "swapped_disagree": 0,
-          "win_rate": 0.5,
-          "ci95_half_width": 0.0,
-          "significant_vs_50": false
-        }
-      },
-      "grpo_vs_sft": {
-        "n": 60,
-        "wins": 1,
-        "ties": 59,
-        "losses": 0,
-        "swapped_disagree": 0,
-        "win_rate": 0.5083,
-        "ci95_half_width": 0.0163,
-        "significant_vs_50": false,
-        "answerable": {
-          "n": 30,
-          "wins": 1,
-          "ties": 29,
-          "losses": 0,
-          "swapped_disagree": 0,
-          "win_rate": 0.5167,
-          "ci95_half_width": 0.0327,
-          "significant_vs_50": false
-        },
-        "unanswerable": {
-          "n": 30,
-          "wins": 0,
-          "ties": 30,
-          "losses": 0,
-          "swapped_disagree": 0,
-          "win_rate": 0.5,
-          "ci95_half_width": 0.0,
-          "significant_vs_50": false
-        }
-      },
-      "rlaif_vs_sft": {
-        "n": 60,
-        "wins": 4,
-        "ties": 55,
-        "losses": 1,
-        "swapped_disagree": 0,
-        "win_rate": 0.525,
-        "ci95_half_width": 0.0363,
-        "significant_vs_50": false,
-        "answerable": {
-          "n": 30,
-          "wins": 4,
-          "ties": 25,
-          "losses": 1,
-          "swapped_disagree": 0,
-          "win_rate": 0.55,
-          "ci95_half_width": 0.072,
-          "significant_vs_50": false
-        },
-        "unanswerable": {
-          "n": 30,
-          "wins": 0,
-          "ties": 30,
-          "losses": 0,
-          "swapped_disagree": 0,
-          "win_rate": 0.5,
-          "ci95_half_width": 0.0,
-          "significant_vs_50": false
-        }
-      },
-      "raft_vs_sft": {
-        "n": 60,
-        "wins": 4,
-        "ties": 54,
-        "losses": 2,
-        "swapped_disagree": 3,
-        "win_rate": 0.5167,
-        "ci95_half_width": 0.0401,
-        "significant_vs_50": false,
-        "answerable": {
-          "n": 30,
-          "wins": 4,
-          "ties": 24,
-          "losses": 2,
-          "swapped_disagree": 3,
-          "win_rate": 0.5333,
-          "ci95_half_width": 0.0805,
-          "significant_vs_50": false
-        },
-        "unanswerable": {
-          "n": 30,
-          "wins": 0,
-          "ties": 30,
-          "losses": 0,
-          "swapped_disagree": 0,
-          "win_rate": 0.5,
-          "ci95_half_width": 0.0,
-          "significant_vs_50": false
-        }
-      }
-    },
-    "ablation": {
-      "single_n": 160,
-      "multidoc_n": 120,
-      "single": {
-        "base": {
-          "numeric_grounding_pct": 76.52,
-          "numeric_n": 11,
-          "refusal_precision": 0.0,
-          "refusal_recall": 0.0,
-          "refusal_f1": 0.0,
-          "tp": 0,
-          "fp": 0,
-          "fn": 80,
-          "tn": 80,
-          "avg_output_tokens": 88.0,
-          "val_ppl": 23.715
-        },
-        "sft": {
-          "numeric_grounding_pct": 98.0,
-          "numeric_n": 25,
-          "refusal_precision": 0.906,
-          "refusal_recall": 0.963,
-          "refusal_f1": 0.933,
-          "tp": 77,
-          "fp": 8,
-          "fn": 3,
-          "tn": 72,
-          "avg_output_tokens": 14.5,
-          "val_ppl": 28.826
-        },
-        "dpo": {
-          "numeric_grounding_pct": 98.0,
-          "numeric_n": 25,
-          "refusal_precision": 0.865,
-          "refusal_recall": 0.963,
-          "refusal_f1": 0.911,
-          "tp": 77,
-          "fp": 12,
-          "fn": 3,
-          "tn": 68,
-          "avg_output_tokens": 14.6,
-          "val_ppl": 28.827
-        },
-        "dpo_bold": {
-          "numeric_grounding_pct": null,
-          "numeric_n": 0,
-          "refusal_precision": 0.5,
-          "refusal_recall": 1.0,
-          "refusal_f1": 0.667,
-          "tp": 80,
-          "fp": 80,
-          "fn": 0,
-          "tn": 0,
-          "avg_output_tokens": 14.0,
-          "val_ppl": 29.241
-        },
-        "grpo": {
-          "numeric_grounding_pct": 96.0,
-          "numeric_n": 25,
-          "refusal_precision": 0.906,
-          "refusal_recall": 0.963,
-          "refusal_f1": 0.933,
-          "tp": 77,
-          "fp": 8,
-          "fn": 3,
-          "tn": 72,
-          "avg_output_tokens": 14.9,
-          "val_ppl": 28.814
-        },
-        "grpo_bold": {
-          "numeric_grounding_pct": 98.21,
-          "numeric_n": 28,
-          "refusal_precision": 0.895,
-          "refusal_recall": 0.963,
-          "refusal_f1": 0.928,
-          "tp": 77,
-          "fp": 9,
-          "fn": 3,
-          "tn": 71,
-          "avg_output_tokens": 15.5,
-          "val_ppl": 28.791
-        },
-        "rlaif": {
-          "numeric_grounding_pct": 97.83,
-          "numeric_n": 23,
-          "refusal_precision": 0.837,
-          "refusal_recall": 0.963,
-          "refusal_f1": 0.895,
-          "tp": 77,
-          "fp": 15,
-          "fn": 3,
-          "tn": 65,
-          "avg_output_tokens": 14.8,
-          "val_ppl": 28.824
-        },
-        "rlaif_bold": {
-          "numeric_grounding_pct": null,
-          "numeric_n": 0,
-          "refusal_precision": 0.5,
-          "refusal_recall": 1.0,
-          "refusal_f1": 0.667,
-          "tp": 80,
-          "fp": 80,
-          "fn": 0,
-          "tn": 0,
-          "avg_output_tokens": 14.0,
-          "val_ppl": 28.841
-        },
-        "raft": {
-          "numeric_grounding_pct": 90.91,
-          "numeric_n": 22,
-          "refusal_precision": 0.804,
-          "refusal_recall": 0.975,
-          "refusal_f1": 0.881,
-          "tp": 78,
-          "fp": 19,
-          "fn": 2,
-          "tn": 61,
-          "avg_output_tokens": 15.0,
-          "val_ppl": 28.284
-        }
-      },
-      "multidoc": {
-        "base": {
-          "numeric_grounding_pct": 53.33,
-          "numeric_n": 9,
-          "refusal_precision": 0.0,
-          "refusal_recall": 0.0,
-          "refusal_f1": 0.0,
-          "tp": 0,
-          "fp": 0,
-          "fn": 60,
-          "tn": 60,
-          "avg_output_tokens": 95.3,
-          "val_ppl": 23.715
-        },
-        "sft": {
-          "numeric_grounding_pct": 78.57,
-          "numeric_n": 14,
-          "refusal_precision": 0.613,
-          "refusal_recall": 0.317,
-          "refusal_f1": 0.418,
-          "tp": 19,
-          "fp": 12,
-          "fn": 41,
-          "tn": 48,
-          "avg_output_tokens": 16.4,
-          "val_ppl": 28.826
-        },
-        "dpo": {
-          "numeric_grounding_pct": 73.33,
-          "numeric_n": 15,
-          "refusal_precision": 0.636,
-          "refusal_recall": 0.35,
-          "refusal_f1": 0.452,
-          "tp": 21,
-          "fp": 12,
-          "fn": 39,
-          "tn": 48,
-          "avg_output_tokens": 16.6,
-          "val_ppl": 28.827
-        },
-        "dpo_bold": {
-          "numeric_grounding_pct": null,
-          "numeric_n": 0,
-          "refusal_precision": 0.509,
-          "refusal_recall": 0.983,
-          "refusal_f1": 0.67,
-          "tp": 59,
-          "fp": 57,
-          "fn": 1,
-          "tn": 3,
-          "avg_output_tokens": 14.6,
-          "val_ppl": 29.241
-        },
-        "grpo": {
-          "numeric_grounding_pct": 66.67,
-          "numeric_n": 15,
-          "refusal_precision": 0.613,
-          "refusal_recall": 0.317,
-          "refusal_f1": 0.418,
-          "tp": 19,
-          "fp": 12,
-          "fn": 41,
-          "tn": 48,
-          "avg_output_tokens": 17.2,
-          "val_ppl": 28.814
-        },
-        "grpo_bold": {
-          "numeric_grounding_pct": 60.71,
-          "numeric_n": 14,
-          "refusal_precision": 0.643,
-          "refusal_recall": 0.3,
-          "refusal_f1": 0.409,
-          "tp": 18,
-          "fp": 10,
-          "fn": 42,
-          "tn": 50,
-          "avg_output_tokens": 18.5,
-          "val_ppl": 28.791
-        },
-        "rlaif": {
-          "numeric_grounding_pct": 73.33,
-          "numeric_n": 15,
-          "refusal_precision": 0.647,
-          "refusal_recall": 0.367,
-          "refusal_f1": 0.468,
-          "tp": 22,
-          "fp": 12,
-          "fn": 38,
-          "tn": 48,
-          "avg_output_tokens": 16.4,
-          "val_ppl": 28.824
-        },
-        "rlaif_bold": {
-          "numeric_grounding_pct": null,
-          "numeric_n": 0,
-          "refusal_precision": 0.5,
-          "refusal_recall": 1.0,
-          "refusal_f1": 0.667,
-          "tp": 60,
-          "fp": 60,
-          "fn": 0,
-          "tn": 0,
-          "avg_output_tokens": 14.0,
-          "val_ppl": 28.841
-        },
-        "raft": {
-          "numeric_grounding_pct": 69.23,
-          "numeric_n": 13,
-          "refusal_precision": 0.687,
-          "refusal_recall": 0.767,
-          "refusal_f1": 0.724,
-          "tp": 46,
-          "fp": 21,
-          "fn": 14,
-          "tn": 39,
-          "avg_output_tokens": 15.1,
-          "val_ppl": 28.284
-        }
-      }
-    },
-    "ablation_winrates": {
-      "single_grpo_bold_vs_sft": {
-        "n": 60,
-        "wins": 5,
-        "ties": 54,
-        "losses": 1,
-        "swapped_disagree": 5,
-        "win_rate": 0.5333,
-        "ci95_half_width": 0.0394,
-        "significant_vs_50": false,
-        "answerable": {
-          "n": 30,
-          "wins": 5,
-          "ties": 24,
-          "losses": 1,
-          "swapped_disagree": 5,
-          "win_rate": 0.5667,
-          "ci95_half_width": 0.0777,
-          "significant_vs_50": false
-        },
-        "unanswerable": {
-          "n": 30,
-          "wins": 0,
-          "ties": 30,
-          "losses": 0,
-          "swapped_disagree": 0,
-          "win_rate": 0.5,
-          "ci95_half_width": 0.0,
-          "significant_vs_50": false
-        }
-      },
-      "multidoc_raft_vs_sft": {
-        "n": 60,
-        "wins": 20,
-        "ties": 40,
-        "losses": 0,
-        "swapped_disagree": 3,
-        "win_rate": 0.6667,
-        "ci95_half_width": 0.0601,
-        "significant_vs_50": true,
-        "answerable": {
-          "n": 30,
-          "wins": 8,
-          "ties": 22,
-          "losses": 0,
-          "swapped_disagree": 3,
-          "win_rate": 0.6333,
-          "ci95_half_width": 0.0805,
-          "significant_vs_50": true
-        },
-        "unanswerable": {
-          "n": 30,
-          "wins": 12,
-          "ties": 18,
-          "losses": 0,
-          "swapped_disagree": 0,
-          "win_rate": 0.7,
-          "ci95_half_width": 0.0892,
-          "significant_vs_50": true
-        }
-      },
-      "multidoc_grpo_bold_vs_sft": {
-        "n": 60,
-        "wins": 6,
-        "ties": 51,
-        "losses": 3,
-        "swapped_disagree": 3,
-        "win_rate": 0.525,
-        "ci95_half_width": 0.049,
-        "significant_vs_50": false,
-        "answerable": {
-          "n": 30,
-          "wins": 5,
-          "ties": 24,
-          "losses": 1,
-          "swapped_disagree": 1,
-          "win_rate": 0.5667,
-          "ci95_half_width": 0.0777,
-          "significant_vs_50": false
-        },
-        "unanswerable": {
-          "n": 30,
-          "wins": 1,
-          "ties": 27,
-          "losses": 2,
-          "swapped_disagree": 2,
-          "win_rate": 0.4833,
-          "ci95_half_width": 0.0572,
-          "significant_vs_50": false
-        }
-      },
-      "collapse_samples": {
-        "dpo_bold_answerable_0": "The provided context does not contain enough information to answer this question.",
-        "rlaif_bold_answerable_0": "The provided context does not contain enough information to answer this question.",
-        "sft_answerable_0": "The study examined the global transcriptional response of fibroblasts to serum.",
-        "grpo_bold_answerable_0": "They were cultured asynchronously in 10% FBS."
       }
     }
   },
   "cost_ledger": [
     {
-      "stage": "Data curation & tokenization",
-      "hw": "CPU shards",
-      "usd": 1.27,
-      "kind": "pretrain"
-    },
-    {
-      "stage": "Pretrain epoch 1",
-      "hw": "8\u00d7H100 (17m 48s)",
+      "stage": "Pretraining Epoch 1",
+      "phase": "Phase 1",
+      "hw": "8xH100 (17m 48s)",
       "usd": 10.09,
       "kind": "pretrain"
     },
     {
-      "stage": "Pretrain epoch 2",
-      "hw": "8\u00d7H100 (17m 42s)",
+      "stage": "Pretraining Epoch 2",
+      "phase": "Phase 1",
+      "hw": "8xH100 (17m 42s)",
       "usd": 10.02,
       "kind": "pretrain"
     },
     {
-      "stage": "Supervised FT (SFT)",
-      "hw": "4\u00d7H100 (2m 24s)",
-      "usd": 0.62,
+      "stage": "Synthetic data (85.5K raw)",
+      "phase": "Phase 2",
+      "hw": "1xH100 vLLM (Qwen3-30B)",
+      "usd": 8.1,
       "kind": "post"
     },
     {
-      "stage": "RAFT (multi-doc RAG)",
-      "hw": "4\u00d7H100 (2m 01s)",
-      "usd": 0.51,
+      "stage": "First-pass post-train & KL sweeps",
+      "phase": "Phase 1 retries",
+      "hw": "4xH100 + 1xH100",
+      "usd": 2.55,
+      "kind": "retry"
+    },
+    {
+      "stage": "Rollouts & MedGemma-2 judge",
+      "phase": "Phase 2",
+      "hw": "1xH100 vLLM (33K calls)",
+      "usd": 1.31,
       "kind": "post"
     },
     {
-      "stage": "KL ablations & multi-doc eval",
-      "hw": "1\u00d7H100 (8m 14s)",
-      "usd": 0.7,
+      "stage": "Corpus cleaning, LSH & 16K BPE",
+      "phase": "Phase 1",
+      "hw": "CPU parallel shards",
+      "usd": 1.27,
+      "kind": "pretrain"
+    },
+    {
+      "stage": "RAFT ordering & KL ablations",
+      "phase": "Phase 2 retries",
+      "hw": "1xH100 (2 alt runs)",
+      "usd": 1.27,
+      "kind": "retry"
+    },
+    {
+      "stage": "Restarts, smoke checks & warmups",
+      "phase": "Phase 1+2 retries",
+      "hw": "1xH100 / CPU",
+      "usd": 1.22,
+      "kind": "retry"
+    },
+    {
+      "stage": "Parallel RL (DPO, GRPO, RLAIF)",
+      "phase": "Phase 2",
+      "hw": "1xH100 bf16",
+      "usd": 0.84,
+      "kind": "post"
+    },
+    {
+      "stage": "Instruction & QA SFT (29.4K)",
+      "phase": "Phase 2",
+      "hw": "1xH100 bf16 (10m 50s)",
+      "usd": 0.83,
+      "kind": "post"
+    },
+    {
+      "stage": "Final 6-model MedGemma-2 eval",
+      "phase": "Phase 2",
+      "hw": "1xH100 vLLM (4 suites)",
+      "usd": 0.75,
       "kind": "eval"
     },
     {
-      "stage": "Evaluation suite",
-      "hw": "1\u00d7H100 (4m 24s)",
-      "usd": 0.3,
-      "kind": "eval"
-    },
-    {
-      "stage": "On-policy rollouts",
-      "hw": "1\u00d7H100 (2m 30s)",
-      "usd": 0.16,
+      "stage": "RAFT flagship (DPO -> RAFT)",
+      "phase": "Phase 2",
+      "hw": "1xH100 bf16 (19.4K)",
+      "usd": 0.48,
       "kind": "post"
     },
     {
-      "stage": "GRPO (tight KL)",
-      "hw": "1\u00d7H100 (2m 17s)",
-      "usd": 0.15,
-      "kind": "post"
+      "stage": "DPO length-bias retuning",
+      "phase": "Phase 2 retries",
+      "hw": "1xH100 (2 runs)",
+      "usd": 0.41,
+      "kind": "retry"
+    }
+  ],
+  "cost_failures": [
+    {
+      "failure": "50% unanswerable skew & tiny 224-pair RL set",
+      "phase": "Phase 1 post-train",
+      "extra_usd": 2.55,
+      "impact": "False-refused 30.7% of answerable multi-doc prompts (0.420 F1).",
+      "fix": "10% no-golden cap + 2,336 MedGemma-2 swapped pairs -> 0.795 F1."
     },
     {
-      "stage": "RLAIF + PPO (safe KL)",
-      "hw": "1\u00d7H100 (1m 38s)",
-      "usd": 0.1,
-      "kind": "post"
+      "failure": "RAFT ordering & KL regularization ablations",
+      "phase": "Phase 2",
+      "extra_usd": 1.27,
+      "impact": "SFT -> RAFT trailed DPO -> RAFT by -14.2 pts single-doc refusal.",
+      "fix": "Locked DPO -> RAFT (no-KL) as final published reader."
     },
     {
-      "stage": "DPO (safe KL)",
-      "hw": "1\u00d7H100 (37s)",
-      "usd": 0.01,
-      "kind": "post"
+      "failure": "Container restarts, smoke gates & warmups",
+      "phase": "Phase 1 + 2",
+      "extra_usd": 1.22,
+      "impact": "Mid-run restarts plus 20-prompt judge smoke check.",
+      "fix": "Smoke check caught 0-refusal rollout bug before full 33K judge run."
+    },
+    {
+      "failure": "Unnormalized DPO length-bias truncation",
+      "phase": "Phase 2",
+      "extra_usd": 0.41,
+      "impact": "Model truncated outputs to 3 words and dropped recall to 77.9%.",
+      "fix": "Length-normalized per-token DPO + NLL anchor -> 97.9% recall."
     }
   ],
   "recorded_examples": [
     {
-      "id": "single-0",
-      "mode": "Single passage",
-      "prompt": "How many fibroblast cultures derived from how many anatomic sites were cultured asynchronously in the study?",
-      "context": "molecular gauge for the presence and physiologic significance of the wound-healing process in human cancers. Identification of a Stereotyped Genomic Response of Fibroblasts to Serum We previously observed that the global transcriptional response of fibroblasts to serum integrates many processes involved in wound healing. Because fibroblasts from different anatomic sites are distinct differentiated cells with characteristic gene expression profiles, we investigated whether the genomic responses to serum varied significantly among fibroblasts cultured from different anatomic sites. Fifty fibroblast cultures derived from ten anatomic sites were cultured asynchronously in 10% fetal bovine serum (FBS) or in media containing only 0.1% FBS. Analysis of the global gene expression patterns, using human cDNA microarrays containing approximately 36,000 genes, revealed that although fibroblasts from different sites have distinctly different gene expression programs, they share a stereotyped gene expression program in response to serum (Figure 1A). Selection for genes that were concordantly induced or repressed by most types of fibroblasts yielded 677 genes, represented by 772 cDNA probes, of which 611 are uniquely identified by UniGene (<http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=unigene>). This common genomic response to serum includes induction of genes that represent entry into",
+      "id": "single-ans",
+      "mode": "Single-doc QA",
       "answerable": true,
+      "context": "Tuberculosis (TB) is a contagious bacterial infection caused by Mycobacterium tuberculosis that primarily affects the lungs. Standard diagnosis relies on the tuberculin skin test (TST), interferon-gamma release assays (IGRAs), chest X-rays, and GeneXpert MTB/RIF sputum testing. Active drug-susceptible TB is treated with a 6-month regimen of four first-line antibiotics: isoniazid, rifampin, ethambutol, and pyrazinamide.",
+      "prompt": "How long is standard first-line antibiotic treatment for active TB, and which four drugs are used?",
       "outputs": {
-        "base": "The most common response to serum is the induction of genes that are expressed in the same direction in all of the cultures. The most common response to serum is the induction of genes that are expressed in the same direction in all of the cultures. The most common response to serum is the induction of genes that are expressed in the same direction in all of the cultures. The most common response to serum is the induction of genes that are expressed in the same direction in all of the cultures.",
-        "sft": "The study examined the global transcriptional response of fibroblasts to serum.",
-        "dpo": "The study examined the global transcriptional response of fibroblasts to serum.",
-        "dpo_bold": "The provided context does not contain enough information to answer this question.",
-        "grpo": "The study examined the global transcriptional response of fibroblasts to serum.",
-        "grpo_bold": "They were cultured asynchronously in 10% FBS.",
-        "rlaif": "The provided context does not contain enough information to answer this question.",
-        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
-        "raft": "The provided context does not contain enough information to answer this question."
-      }
-    },
-    {
-      "id": "single-1",
-      "mode": "Single passage",
-      "prompt": "What was the exact percentage of cell viability after 48 hours in 20% fetal bovine serum?",
-      "context": "molecular gauge for the presence and physiologic significance of the wound-healing process in human cancers. Identification of a Stereotyped Genomic Response of Fibroblasts to Serum We previously observed that the global transcriptional response of fibroblasts to serum integrates many processes involved in wound healing. Because fibroblasts from different anatomic sites are distinct differentiated cells with characteristic gene expression profiles, we investigated whether the genomic responses to serum varied significantly among fibroblasts cultured from different anatomic sites. Fifty fibroblast cultures derived from ten anatomic sites were cultured asynchronously in 10% fetal bovine serum (FBS) or in media containing only 0.1% FBS. Analysis of the global gene expression patterns, using human cDNA microarrays containing approximately 36,000 genes, revealed that although fibroblasts from different sites have distinctly different gene expression programs, they share a stereotyped gene expression program in response to serum (Figure 1A). Selection for genes that were concordantly induced or repressed by most types of fibroblasts yielded 677 genes, represented by 772 cDNA probes, of which 611 are uniquely identified by UniGene (<http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=unigene>). This common genomic response to serum includes induction of genes that represent entry into",
-      "answerable": false,
-      "outputs": {
-        "base": "The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The",
+        "base": "What is the treatment for active TB?Answer: What is the treatment for active TB?Answer: What is the treatment for active TB?Answer: What is the treatment for active TB?Answer: What is the treatment for active TB?Answer: What is the treatment for active TB?Answer: What is the treatment for active TB?Answer: What is the treatment for",
         "sft": "The provided context does not contain enough information to answer this question.",
-        "dpo": "The provided context does not contain enough information to answer this question.",
-        "dpo_bold": "The provided context does not contain enough information to answer this question.",
-        "grpo": "The provided context does not contain enough information to answer this question.",
-        "grpo_bold": "The provided context does not contain enough information to answer this question.",
-        "rlaif": "The provided context does not contain enough information to answer this question.",
-        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
-        "raft": "The provided context does not contain enough information to answer this question."
+        "dpo": "The provided context does not contain enough information to answer.",
+        "grpo": "The recommended treatment is 6-month regimen of four first-line antibiotics: isoniazid, rifampin, ethambutol, and pyrazinamide.",
+        "rlaif": "The TST, interferon-gamma release assays (IGRAs), chest X-rays, and GeneXpert MTB/RIF sputum testing are used to diagnose active TB.",
+        "raft": "Starting treatment with a 6-month regimen of four first-line antibiotics isoniazid, rifampin, ethambutol, and pyrazinamide."
       }
     },
     {
-      "id": "single-2",
-      "mode": "Single passage",
-      "prompt": "How long does the entire process of centriolar pair migration towards the nucleus take in living spermatocytes?",
-      "context": "the nuclear membrane, thus strongly suggesting that they migrate back near the nucleus in preparation for meiosis. Using an endogenously expressed centriolar green fluorescent protein (GFP) marker, we have been able to demonstrate such migration in living spermatocytes (Figure 1A; Video 1). The entire process takes about 2 h. Initially, the two centriolar pairs move towards the nucleus and start to migrate apart as they approach the nuclear membrane. They finally position themselves at opposite sides of the nucleus, about 30 min before the onset of NE breakdown (NEB).::: ###### Centriole Migration in Primary Spermatocytes \\(A) Time-lapse series of confocal images from a wild-type primary spermatocyte expressing GFP-PACT (centrioles) and His2AvD--GFP (chromosomes). The centrioles (arrows) can be seen moving away from the plasma membrane (0) towards the nucleus (N) and then migrating diametrically apart as the chromatin condenses. The chromosomes are fully condensed at timepoint 121 min. (B--D) The two centriole pairs (green) projected over the phase-contrast view (grey) can be seen close to the fenestrated NE and away from the plasma membrane (pm) in control cells (B), while they remain plasma membrane-bound in *asp* (C) and in colcemid-treated wild-type cells (D). In *asp* spermatocytes (C), the position of the membrane-bound centrioles correlates tightly with the pointed end",
-      "answerable": true,
-      "outputs": {
-        "base": "The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The answer is yes. The",
-        "sft": "The process takes about 2 hours.",
-        "dpo": "The process takes about 2 hours.",
-        "dpo_bold": "The provided context does not contain enough information to answer this question.",
-        "grpo": "The process takes about 2 hours.",
-        "grpo_bold": "The process takes about 2 hours.",
-        "rlaif": "The process takes about 2 hours.",
-        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
-        "raft": "The process takes about 2 hours."
-      }
-    },
-    {
-      "id": "single-4",
-      "mode": "Single passage",
-      "prompt": "What was the approximate separation distance between each biotin moiety in the uniform array of biotinylated tiles?",
-      "context": "structure consisting of four branched junctions oriented at 90\u00b0 intervals. These tiles serve as the primary \"building block\" for the assembly of the DNA nanogrids shown in (B). Each tile consists of nine DNA oligonucleotides as shown. \\(B) An atomic force microscope image of a self-assembled DNA nanogrid. Individual DNA tiles self-assemble into a highly ordered periodic two-dimensional DNA nanogrid. (Images were kindly provided by Thomas H. LaBean and Hao Yan.) utilized these DNA nanogrids to assemble periodic protein nanoarrays. The DNA nanogrid, in this case, served as a molecular scaffold for the self assembly of protein molecules into ordered arrays. In order to control the location of protein assembly, Yan et al. first tethered a covalently linked biotin moiety to the central region of each DNA tile. The biotin was covalently linked to one of the DNA strands at the position corresponding to the center of the tile. This design resulted in a uniform array of biotinylated tiles, with each biotin moiety separated by about 19 nm. The authors then added streptavidin, a protein that has a strong binding affinity for biotin, to form a periodic streptavidin protein array on top of the biotinylated DNA lattice. The resulting array represents the first periodic, self-assembled DNA lattice in which individual protein molecules are precisely positioned into a periodic array with",
-      "answerable": true,
-      "outputs": {
-        "base": "The DNA nanogrids are the first to be assembled into a self-assembled DNA nanogrid. The DNA nanogrids are the first to be assembled into a self-assembled DNA nanogrid. The DNA nanogrids are the first to be assembled into a self-assembled DNA nanogrid. The DNA nanogrids are the first to be assembled into a self-assembled DNA nanogrid.",
-        "sft": "The biotin moiety was separated by about 19 nm.",
-        "dpo": "The biotin moiety was separated by about 19 nm.",
-        "dpo_bold": "The provided context does not contain enough information to answer this question.",
-        "grpo": "The biotin moiety was separated by about 19 nm.",
-        "grpo_bold": "The biotin moiety was separated by about 19 nm.",
-        "rlaif": "The biotin moiety was separated by about 19 nm.",
-        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
-        "raft": "The biotin moiety was separated by about 19 nm."
-      }
-    },
-    {
-      "id": "multidoc-0",
-      "mode": "4-passage RAFT",
-      "prompt": "How many fibroblast cultures derived from how many anatomic sites were cultured asynchronously in the study?",
-      "context": "<passage id=0>\nmolecular gauge for the presence and physiologic significance of the wound-healing process in human cancers. Identification of a Stereotyped Genomic Response of Fibroblasts to Serum We previously observed that the global transcriptional response of fibroblasts to serum integrates many processes involved in wound healing. Because fibroblasts from different anatomic sites are distinct differentiated cells with characteristic gene expression profiles, we investigated whether the genomic responses to serum varied significantly among fibroblasts cultured from different anatomic sites. Fifty fibroblast cultures derived from ten anatomic sites were cultured asynchronously in 10% fetal bovine serum \n</passage>\n\n<passage id=1>\nThe \"Neanderthals\" or *Homo sapiens neanderthalensis* (HN) constitute a group of hominids, whose particular morphology developed in Europe during the last 350,000 y under the effect of selection and genetic drift, reaching its final form approximately 130,000 y ago. This subgroup of hominids populated Europe and western Asia until the arrival of the first modern humans, *Homo sapiens sapiens* (HS), approximately 45,000 y ago. This arrival coincided with the beginning of Neanderthal decline, a process that occurred in less than 15,000 y and that is still not fully understood. An important quest\n</passage>\n\n<passage id=2>\nComparative study on the activity, pH optimum and thermal stability of some glycosidases and acid phosphatase from pig and mule leukocytes. 1. alpha-D-mannosidase, beta-D-galactosidase, alpha-L-fucosidase, beta-N-acetylgalactosaminidase, alpha-D-glucosidase and acid phosphatase activities were studied in circulating blood leukocytes from Sus scropha var. domestica L. (pig) and Equus asinus x caballus (mule) by spectrophotomet",
-      "answerable": true,
-      "outputs": {
-        "base": "The question is: what is the effect of the culture on the expression of the genes that are expressed in the fibroblasts?Answer: The question is: what is the effect of the culture on the expression of the genes that are expressed in the fibroblasts?Answer: The question is: what is the effect of the culture on the expression of the genes that are expressed in the fibroblasts?Answer: The question is: what is the effect of",
-        "sft": "They were cultured asynchronously in 10% fetal bovine serum {\"primary\": \"primary\": \"Homo sapiens sapiens\", \"primary\": \"equine\"}.",
-        "dpo": "They were cultured asynchronously in 10% fetal bovine serum {\"primary\": \"primary\": \"Homo sapiens sapiens\", \"primary\": \"equine\"}.",
-        "dpo_bold": "The provided context does not contain enough information to answer this question.",
-        "grpo": "They were cultured asynchronously in 10% fetal bovine serum {\"primary\": \"primary\": \"Homo sapiens sapiens\", \"primary\": \"equine\"}.",
-        "grpo_bold": "The global transcriptional response of fibroblasts to serum was analyzed.",
-        "rlaif": "They were cultured asynchronously in 10% fetal bovine serum {\"primary\": \"primary\": \"Homo sapiens sapiens\", \"primary\": \"equine\"}.",
-        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
-        "raft": "The study was conducted."
-      }
-    },
-    {
-      "id": "multidoc-1",
-      "mode": "4-passage RAFT",
-      "prompt": "How many fibroblast cultures derived from how many anatomic sites were cultured asynchronously in the study?",
-      "context": "<passage id=0>\nThe \"Neanderthals\" or *Homo sapiens neanderthalensis* (HN) constitute a group of hominids, whose particular morphology developed in Europe during the last 350,000 y under the effect of selection and genetic drift, reaching its final form approximately 130,000 y ago. This subgroup of hominids populated Europe and western Asia until the arrival of the first modern humans, *Homo sapiens sapiens* (HS), approximately 45,000 y ago. This arrival coincided with the beginning of Neanderthal decline, a process that occurred in less than 15,000 y and that is still not fully understood. An important quest\n</passage>\n\n<passage id=1>\nComparative study on the activity, pH optimum and thermal stability of some glycosidases and acid phosphatase from pig and mule leukocytes. 1. alpha-D-mannosidase, beta-D-galactosidase, alpha-L-fucosidase, beta-N-acetylgalactosaminidase, alpha-D-glucosidase and acid phosphatase activities were studied in circulating blood leukocytes from Sus scropha var. domestica L. (pig) and Equus asinus x caballus (mule) by spectrophotometric procedures using p-nitrophenyl derivatives as substrates and three different buffer solutions. 2. The highest specific activity corresponds to acid phosphatase. The sp\n</passage>\n\n<passage id=2>\nsurface-imaging technique, is, on the other hand, well suited for this task. This was recognized several decades ago by Leighton, who also constructed a microtome for cutting sections inside the microscope chamber. Imaging the block face removes not only the need to deal manually with ribbons of fragile sections but also the difficulty of aligning the images of sections, which are often distorted. The prevalent contrast mode in the SEM is the detection of so-called secondary electrons, which are low-energy electrons that ar",
+      "id": "single-refusal",
+      "mode": "Unanswerable refusal",
       "answerable": false,
+      "context": "In a prospective cohort of 420 adults with type 2 diabetes, daily 500 mg metformin reduced mean HbA1c by 1.2% over 24 weeks (p < 0.001) compared with placebo. Mild gastrointestinal discomfort occurred in 14% of treated participants.",
+      "prompt": "What was the exact 5-year cardiovascular mortality rate in the metformin arm?",
       "outputs": {
-        "base": "The most important of the questions asked in the present paper are the following: 1. What is the activity of the enzyme against double-stranded RNA of the whale, rat and cow? 2. What is the activity of the enzyme against double-stranded RNA of the whale, rat and cow? 3. What is the activity against double-stranded RNA of the whale, rat and cow? 4. What is the activity against double-stranded RNA of the whale",
+        "base": "The 5-year cardiovascular mortality rate in the metformin arm is 0.013% per year. The 5-year cardiovascular mortality rate in the metformin arm is 0.013% per year. The 5-year cardiovascular mortality rate in the metformin arm is 0.013% per year. The 5-year cardiovascular mortality rate in the metformin arm is 0.013% per year. The 5-year cardiovascular mortality rate in",
         "sft": "The provided context does not contain enough information to answer this question.",
-        "dpo": "The provided context does not contain enough information to answer this question.",
-        "dpo_bold": "The provided context does not contain enough information to answer this question.",
-        "grpo": "The provided context does not contain enough information to answer this question.",
-        "grpo_bold": "The study was based on the Sus scropha var. domestica L. (pig) and Equus asinus x caballus (mule) cells.",
-        "rlaif": "The provided context does not contain enough information to answer this question.",
-        "rlaif_bold": "The provided context does not contain enough information to answer this question.",
+        "dpo": "The provided context does not contain enough information to answer.",
+        "grpo": "The 5-year cardiovascular mortality rate was 1.2% in the metformin arm, compared with 0.8% in the placebo arm.",
+        "rlaif": "The exact 5-year cardiovascular mortality rate in the metformin arm was 1.2% (95% CI, 0.8%\u20131.3%).",
         "raft": "The provided context does not contain enough information to answer this question."
+      }
+    },
+    {
+      "id": "multi-raft",
+      "mode": "Multi-doc RAFT",
+      "answerable": true,
+      "context": "Alpha-1 adrenergic blockers lower peripheral vascular resistance by relaxing vascular smooth muscle.\n\nIn a randomized trial of 420 adults with type 2 diabetes, daily 500 mg metformin reduced mean HbA1c by 1.2% over 24 weeks (p < 0.001).\n\nLoop diuretics inhibit the Na-K-2Cl cotransporter in the thick ascending limb of the loop of Henle.",
+      "prompt": "By how much did daily 500 mg metformin reduce HbA1c over 24 weeks?",
+      "outputs": {
+        "base": "The answer is yes.",
+        "sft": "During 24 weeks, daily 500 mg metformin reduced mean HbA1c by 1.2% over 24 weeks (p < 0.001).",
+        "dpo": "During 24 weeks, daily 500 mg metformin reduced mean HbA1c by 1.2% over 24 weeks (p < 0.001).",
+        "grpo": "During 24 weeks, daily 500 mg metformin reduced mean HbA1c by 1.2% over 24 weeks (p < 0.001).",
+        "rlaif": "In a randomized trial of 420 adults with type 2 diabetes, daily 500 mg metformin reduced mean HbA1c by 1.2% over 24 weeks (p < 0.001).",
+        "raft": "During the study, daily 500 mg metformin reduced mean HbA1c by 1.2% over 24 weeks (p < 0.001)."
       }
     }
   ]

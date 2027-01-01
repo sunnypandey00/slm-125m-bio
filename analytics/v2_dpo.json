@@ -1,0 +1,290 @@
+{
+  "tag": "dpo_v2",
+  "init_dir": "/data/checkpoints/v2/sft",
+  "out_dir": "/data/checkpoints/v2/dpo",
+  "train_pairs": 2058,
+  "val_pairs": 116,
+  "beta": 4.5,
+  "nll_alpha": 0.2,
+  "lr": 2e-05,
+  "epochs": 3,
+  "best_epoch": 3,
+  "steps": 195,
+  "best_val_loss": 0.4601,
+  "final_val_reward_acc": 0.7414,
+  "final_val_margin": 0.8043,
+  "elapsed_sec": 95.9,
+  "est_usd": 0.1239,
+  "curve": [
+    {
+      "step": 15,
+      "epoch": 1,
+      "dpo_loss": 0.6266,
+      "margin": 0.1882,
+      "reward_acc": 0.6562,
+      "lr": 1.999e-05,
+      "usd": 0.0099
+    },
+    {
+      "step": 30,
+      "epoch": 1,
+      "dpo_loss": 0.6045,
+      "margin": 0.2466,
+      "reward_acc": 0.75,
+      "lr": 1.958e-05,
+      "usd": 0.0142
+    },
+    {
+      "step": 45,
+      "epoch": 1,
+      "dpo_loss": 0.6353,
+      "margin": 0.228,
+      "reward_acc": 0.6875,
+      "lr": 1.861e-05,
+      "usd": 0.0186
+    },
+    {
+      "step": 60,
+      "epoch": 1,
+      "dpo_loss": 0.5605,
+      "margin": 0.3561,
+      "reward_acc": 0.8438,
+      "lr": 1.714e-05,
+      "usd": 0.023
+    },
+    {
+      "step": 65,
+      "epoch": 1,
+      "val_reward_acc": 0.7155,
+      "val_margin": 0.4872,
+      "val_loss": 0.5199
+    },
+    {
+      "step": 75,
+      "epoch": 2,
+      "dpo_loss": 0.5261,
+      "margin": 0.5412,
+      "reward_acc": 0.7812,
+      "lr": 1.528e-05,
+      "usd": 0.0394
+    },
+    {
+      "step": 90,
+      "epoch": 2,
+      "dpo_loss": 0.4521,
+      "margin": 0.6977,
+      "reward_acc": 0.9062,
+      "lr": 1.313e-05,
+      "usd": 0.0438
+    },
+    {
+      "step": 105,
+      "epoch": 2,
+      "dpo_loss": 0.4136,
+      "margin": 0.9226,
+      "reward_acc": 0.8438,
+      "lr": 1.085e-05,
+      "usd": 0.0481
+    },
+    {
+      "step": 120,
+      "epoch": 2,
+      "dpo_loss": 0.3758,
+      "margin": 1.045,
+      "reward_acc": 0.875,
+      "lr": 8.57e-06,
+      "usd": 0.0525
+    },
+    {
+      "step": 130,
+      "epoch": 2,
+      "val_reward_acc": 0.7328,
+      "val_margin": 0.7541,
+      "val_loss": 0.4682
+    },
+    {
+      "step": 135,
+      "epoch": 3,
+      "dpo_loss": 0.4099,
+      "margin": 0.8219,
+      "reward_acc": 0.875,
+      "lr": 6.46e-06,
+      "usd": 0.0694
+    },
+    {
+      "step": 150,
+      "epoch": 3,
+      "dpo_loss": 0.3961,
+      "margin": 1.0524,
+      "reward_acc": 0.8438,
+      "lr": 4.64e-06,
+      "usd": 0.0738
+    },
+    {
+      "step": 165,
+      "epoch": 3,
+      "dpo_loss": 0.3983,
+      "margin": 0.9753,
+      "reward_acc": 0.9062,
+      "lr": 3.23e-06,
+      "usd": 0.0782
+    },
+    {
+      "step": 180,
+      "epoch": 3,
+      "dpo_loss": 0.3788,
+      "margin": 0.961,
+      "reward_acc": 0.9375,
+      "lr": 2.33e-06,
+      "usd": 0.0825
+    },
+    {
+      "step": 195,
+      "epoch": 3,
+      "dpo_loss": 0.3721,
+      "margin": 0.941,
+      "reward_acc": 1.0,
+      "lr": 2e-06,
+      "usd": 0.0867
+    },
+    {
+      "step": 195,
+      "epoch": 3,
+      "val_reward_acc": 0.7414,
+      "val_margin": 0.8043,
+      "val_loss": 0.4601
+    }
+  ],
+  "gate": {
+    "dpo_v2_grounded_val": {
+      "n": 116,
+      "answerable_recall_pct": 97.9,
+      "unanswerable_refusal_pct": 71.4,
+      "refusal_f1": 0.789,
+      "faithfulness_pct": 89.2,
+      "numeric_grounding_pct": 100.0,
+      "word_jaccard_pct": 33.19,
+      "rep_4gram_pct": 5.2,
+      "eos_stop_pct": 100.0
+    },
+    "sft_v2_grounded_val": {
+      "n": 116,
+      "answerable_recall_pct": 91.6,
+      "unanswerable_refusal_pct": 19.0,
+      "refusal_f1": 0.242,
+      "faithfulness_pct": 100.0,
+      "numeric_grounding_pct": 98.1,
+      "word_jaccard_pct": 40.21,
+      "rep_4gram_pct": 25.9,
+      "eos_stop_pct": 99.1
+    },
+    "dpo_v2_raft_val": {
+      "n": 120,
+      "answerable_recall_pct": 76.9,
+      "unanswerable_refusal_pct": 75.0,
+      "refusal_f1": 0.391,
+      "faithfulness_pct": 75.9,
+      "numeric_grounding_pct": 79.3,
+      "word_jaccard_pct": 29.87,
+      "rep_4gram_pct": 12.5,
+      "eos_stop_pct": 99.2
+    },
+    "sft_v2_raft_val": {
+      "n": 120,
+      "answerable_recall_pct": 84.3,
+      "unanswerable_refusal_pct": 25.0,
+      "refusal_f1": 0.187,
+      "faithfulness_pct": 71.4,
+      "numeric_grounding_pct": 66.5,
+      "word_jaccard_pct": 21.76,
+      "rep_4gram_pct": 25.8,
+      "eos_stop_pct": 97.5
+    },
+    "dpo_v2_closed_shared": {
+      "n": 120,
+      "word_jaccard_pct": 17.09,
+      "spurious_refusal_pct": 0.0,
+      "rep_4gram_pct": 31.7,
+      "eos_stop_pct": 99.2
+    },
+    "sft_v2_closed_shared": {
+      "n": 120,
+      "word_jaccard_pct": 15.3,
+      "spurious_refusal_pct": 0.0,
+      "rep_4gram_pct": 71.7,
+      "eos_stop_pct": 100.0
+    },
+    "samples": [
+      {
+        "split": "grounded_ans",
+        "question": "What percentage of lead body burden is stored in bones and teeth in adults versus children?",
+        "reference": "In adults, 94% of lead body burden is stored in bones and teeth, whereas in children this proportion is only 70%. This physiologic difference accounts for much of the increased susceptibility of small children to the deleterious effects of lead.",
+        "sft_v2_output": "In adults, the cumulative lead body burden of Pb in adults is only 70% in bones and teeth, and the continuous growth of young children is only 70% in bones and teeth.",
+        "dpo_v2_output": "In adults, 94% of lead body burden is stored in bones and teeth, this proportion is only 70% in children."
+      },
+      {
+        "split": "grounded_ans",
+        "question": "What specific nucleotide mutation was introduced to generate the E6 splice donor mutant (E6MT), and what amino acid substitution resulted from it?",
+        "reference": "The E6 splice donor mutant (E6MT) was generated by site-directed mutagenesis with a G to C mutation at nucleotide 226 at the splice donor site. This mutation resulted in a V to L (valine to leucine) amino acid substitution.",
+        "sft_v2_output": "The E6 splice donor mutant (E6MT) was generated by site-directed mutagenesis at the spliced donor site with a G to C mutation at nucleotide 226 resulting in a V to L amino acid substitution. Plasmids were transfected into 293T, HaCaT, and HaCaT-derived human embryonic kidney cells, HaCaT, using FuGene 6 transfection reagent.",
+        "dpo_v2_output": "The provided context does not contain enough information to answer."
+      },
+      {
+        "split": "grounded_ans",
+        "question": "How many P. falciparum-infected children were included in this Gabon study?",
+        "reference": "A cohort of 135 P. falciparum-infected children was constituted, divided into three groups: 50 with uncomplicated malaria, 29 with severe non-cerebral malaria, and 17 with severe cerebral malaria.",
+        "sft_v2_output": "The provided context does not contain enough information to answer this question.",
+        "dpo_v2_output": "The provided context."
+      },
+      {
+        "split": "grounded_ans",
+        "question": "What is the concept of a permissive effect in glucocorticoid hormone action?",
+        "reference": "A permissive effect refers to glucocorticoids allowing a process to proceed at a maximal rate even though the steroid itself has no direct effect on that process. However, the term fails to describe the more general role glucocorticoids play, since in many instances the steroid also has a direct effect on the process itself.",
+        "sft_v2_output": "The concept of a permissive effect is that the steroid itself has no effect on the process itself, or optimizes a process to proceed at a maximal rate even though the steroid has no effect on the process itself, or optimizes a process in which the primary effector is not known.",
+        "dpo_v2_output": "The concept of a permissive effect is that it allows a process to proceed at a maximal rate even though the steroid has no effect on the process itself, or optimizes a process in which the primary effector is not known."
+      },
+      {
+        "split": "grounded_ans",
+        "question": "What does EDSS 6 represent in multiple sclerosis progression assessment?",
+        "reference": "EDSS 6 represents the time of constant assistance to walk, and the Kaplan-Meier curve of time to progression to EDSS 6 is one of the outputs provided by the described OLAP-based tool.",
+        "sft_v2_output": "EDSS 6 is a unified database of MS patients with similar disease course, with a unified database of MS patients with similar disease course, with a unified database of MS patients with similar disease course, and a unified database of MS patients with similar disease course.",
+        "dpo_v2_output": "EDSS 6 represents the change of EDSS for individuals in the database over time, regions of progression over time along with the mean relapse rate, or the Kaplan-Meier curve of time to sustained progression in EDSS 6 (the time of constant assistance to walk) (see figures 2 and 3)."
+      },
+      {
+        "split": "grounded_unans",
+        "question": "What were the specific serum iron concentration thresholds used to determine relative bioavailability of the 59Fe-labeled iron preparations?",
+        "reference": "The provided context does not contain enough information to answer this question.",
+        "sft_v2_output": "The provided context does not contain enough information to answer this question.",
+        "dpo_v2_output": "The provided context does not contain enough information to answer this question."
+      },
+      {
+        "split": "grounded_unans",
+        "question": "What is the specific role of Clostridium perfringens hydroxysteroid dehydrogenase enzymes in the pathogenesis of Clostridium difficile infection in patients?",
+        "reference": "The provided context does not contain enough information to answer this question.",
+        "sft_v2_output": "C. perfringens hydroxysteroid dehydrogenase activity was found to be constitutive, with 3alpha, 7alpha, 12alpha-trihydroxy-5beta-cholanoate being the most abundant hydroxysteroid dehydrogenase. In contrast, NADP-dependent 3alpha-hydroxysteroid dehydrogenase activity was evident only when 3alpha, 7alpha, 12alpha-trihydroxy-5beta-cholanoate was substrate but also absent when 3alpha, 7alpha, 12alpha-trihydroxy-5beta-cholanoate was substrate.",
+        "dpo_v2_output": "The provided context does not contain enough information to answer this question."
+      },
+      {
+        "split": "grounded_unans",
+        "question": "What specific radiation dose threshold has been identified for determining clinical radio-sensitivity in ATM heterozygous carriers?",
+        "reference": "The provided context does not contain enough information to answer this question.",
+        "sft_v2_output": "The ATM gene is located on the chromosome 11q22-q23, located on the chromosome 11q22-q23, and is located on the chromosome 11q22-q23, where the C-terminal domain of the protein is deleted.",
+        "dpo_v2_output": "The provided context does not contain enough information to answer."
+      },
+      {
+        "split": "closed_shared",
+        "question": "How does pH affect the toxicity of natural pyrethrins compared to pyrethroids in aquatic tests with fish species?",
+        "reference": "Natural pyrethrin was more toxic to fish in pH 6.5 water than in pH 9.5 water, indicating pH-dependent toxicity. In contrast, the toxicity of pyrethroids was not influenced across the pH range tested. Additionally, the two most toxic pyrethroids, RU-11679 and SBP-1382, were deactivated more rapidly in water solutions than natural pyrethrins, S-bioallethrin, dimethrin, and d-trans allethrin.",
+        "sft_v2_output": "The toxicity of natural pyrethrins is pH-dependent, with the highest toxicity observed at pH 6.5. The toxicity of pyrethrins is not affected by pH, and the toxicity of pyrethrins is not affected by pH.",
+        "dpo_v2_output": "The toxicity of natural pyrethrins is pH-dependent, with the toxicity of pyrethrins being more pronounced at pH 7.4 than at pH 7.5."
+      },
+      {
+        "split": "closed_shared",
+        "question": "What distinguishes population-level effects from individual-level effects in the RCR model's formulation, and why is this model considered robust for longitudinal data analysis?",
+        "reference": "In the RCR model, population-level effects are modeled by an n\u00d7p matrix of regressors C, where covariates are assumed to affect the trait y in the same manner for all subjects, with each participant's covariate values given by a p\u00d71 data vector \u03be_j. Individual-level effects, in contrast, are modeled by a family of q\u00d71 data vectors \u03b6_j and n\u00d7q matrices of regressors B_j, allowing covariates to impact each subject differently. The RCR model is known to be robust against data that are not missing completely at random.",
+        "sft_v2_output": "The RCR model is a model of population-level effects that is robust to the heterogeneity of the population, and it is used to study the effects of population-level factors on health outcomes. It is based on the assumption that the population is homogeneous, and the model is robust to the heterogeneity of the population, which is the underlying assumption of the RCR model.",
+        "dpo_v2_output": "The RCR model is a model-based formulation that incorporates individual-level effects, including individual-level effects, as well as individual-level effects that are not directly observed. It is based on the assumption that the individual-level effects are independent, and that the individual-level effects are not directly observed."
+      }
+    ]
+  }
+}

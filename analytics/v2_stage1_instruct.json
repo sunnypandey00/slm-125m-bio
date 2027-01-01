@@ -1,0 +1,294 @@
+{
+  "tag": "v2_instruct",
+  "init_dir": "/data/checkpoints/base",
+  "out_dir": "/data/checkpoints/v2/instruct",
+  "train_count": 9432,
+  "val_count": 392,
+  "epochs": 3,
+  "best_epoch": 3,
+  "steps": 444,
+  "lr": 5e-05,
+  "kl_beta": 0.0,
+  "init_val_loss": 3.0553,
+  "init_val_ppl": 21.228,
+  "best_val_loss": 1.5302,
+  "best_val_ppl": 4.619,
+  "train_sec": 203.4,
+  "est_usd_train": 0.2627,
+  "curve": [
+    {
+      "step": 0,
+      "epoch": 0,
+      "val_loss": 3.0553,
+      "val_ppl": 21.228
+    },
+    {
+      "step": 25,
+      "epoch": 1,
+      "ce_loss": 1.8415,
+      "kl_loss": 0.0,
+      "lr": 5e-05,
+      "usd": 0.0194
+    },
+    {
+      "step": 50,
+      "epoch": 1,
+      "ce_loss": 1.7014,
+      "kl_loss": 0.0,
+      "lr": 4.955e-05,
+      "usd": 0.0311
+    },
+    {
+      "step": 75,
+      "epoch": 1,
+      "ce_loss": 1.6361,
+      "kl_loss": 0.0,
+      "lr": 4.834e-05,
+      "usd": 0.0428
+    },
+    {
+      "step": 100,
+      "epoch": 1,
+      "ce_loss": 1.643,
+      "kl_loss": 0.0,
+      "lr": 4.64e-05,
+      "usd": 0.0545
+    },
+    {
+      "step": 125,
+      "epoch": 1,
+      "ce_loss": 1.5897,
+      "kl_loss": 0.0,
+      "lr": 4.382e-05,
+      "usd": 0.0662
+    },
+    {
+      "step": 148,
+      "epoch": 1,
+      "val_loss": 1.5592,
+      "val_ppl": 4.755,
+      "val_kl": 0.0
+    },
+    {
+      "step": 150,
+      "epoch": 2,
+      "ce_loss": 1.4791,
+      "kl_loss": 0.0,
+      "lr": 4.067e-05,
+      "usd": 0.0951
+    },
+    {
+      "step": 175,
+      "epoch": 2,
+      "ce_loss": 1.5412,
+      "kl_loss": 0.0,
+      "lr": 3.707e-05,
+      "usd": 0.1068
+    },
+    {
+      "step": 200,
+      "epoch": 2,
+      "ce_loss": 1.4942,
+      "kl_loss": 0.0,
+      "lr": 3.313e-05,
+      "usd": 0.1185
+    },
+    {
+      "step": 225,
+      "epoch": 2,
+      "ce_loss": 1.4414,
+      "kl_loss": 0.0,
+      "lr": 2.901e-05,
+      "usd": 0.1301
+    },
+    {
+      "step": 250,
+      "epoch": 2,
+      "ce_loss": 1.4754,
+      "kl_loss": 0.0,
+      "lr": 2.483e-05,
+      "usd": 0.1418
+    },
+    {
+      "step": 275,
+      "epoch": 2,
+      "ce_loss": 1.5145,
+      "kl_loss": 0.0,
+      "lr": 2.074e-05,
+      "usd": 0.1535
+    },
+    {
+      "step": 296,
+      "epoch": 2,
+      "val_loss": 1.5321,
+      "val_ppl": 4.628,
+      "val_kl": 0.0
+    },
+    {
+      "step": 300,
+      "epoch": 3,
+      "ce_loss": 1.4623,
+      "kl_loss": 0.0,
+      "lr": 1.688e-05,
+      "usd": 0.1784
+    },
+    {
+      "step": 325,
+      "epoch": 3,
+      "ce_loss": 1.4421,
+      "kl_loss": 0.0,
+      "lr": 1.34e-05,
+      "usd": 0.1901
+    },
+    {
+      "step": 350,
+      "epoch": 3,
+      "ce_loss": 1.4617,
+      "kl_loss": 0.0,
+      "lr": 1.04e-05,
+      "usd": 0.2018
+    },
+    {
+      "step": 375,
+      "epoch": 3,
+      "ce_loss": 1.5063,
+      "kl_loss": 0.0,
+      "lr": 7.99e-06,
+      "usd": 0.2135
+    },
+    {
+      "step": 400,
+      "epoch": 3,
+      "ce_loss": 1.4702,
+      "kl_loss": 0.0,
+      "lr": 6.25e-06,
+      "usd": 0.2252
+    },
+    {
+      "step": 425,
+      "epoch": 3,
+      "ce_loss": 1.5287,
+      "kl_loss": 0.0,
+      "lr": 5.25e-06,
+      "usd": 0.2368
+    },
+    {
+      "step": 444,
+      "epoch": 3,
+      "ce_loss": 1.3009,
+      "kl_loss": 0.0,
+      "lr": 5e-06,
+      "usd": 0.2453
+    },
+    {
+      "step": 444,
+      "epoch": 3,
+      "val_loss": 1.5302,
+      "val_ppl": 4.619,
+      "val_kl": 0.0
+    }
+  ],
+  "gate": {
+    "n_eval": 120,
+    "eos_stop_pct": 97.5,
+    "faithfulness_pct": 98.3,
+    "numeric_grounding_pct": 72.7,
+    "extract_json_valid_pct": 95.0,
+    "extract_json_valid_count": "19/20",
+    "avg_words": 67.6,
+    "per_task": {
+      "compare": {
+        "n": 20,
+        "faith_pct": 95.0,
+        "eos_pct": 95.0
+      },
+      "extract_bullets": {
+        "n": 20,
+        "faith_pct": 100.0,
+        "eos_pct": 100.0
+      },
+      "extract_json": {
+        "n": 20,
+        "faith_pct": 100.0,
+        "eos_pct": 100.0
+      },
+      "order_steps": {
+        "n": 20,
+        "faith_pct": 100.0,
+        "eos_pct": 95.0
+      },
+      "paraphrase": {
+        "n": 20,
+        "faith_pct": 95.0,
+        "eos_pct": 100.0
+      },
+      "summarize": {
+        "n": 20,
+        "faith_pct": 100.0,
+        "eos_pct": 95.0
+      }
+    },
+    "samples": [
+      {
+        "task": "compare",
+        "doc_id": "pubmed-abstracts/shard-000.txt:32065",
+        "context": "Enzyme-linked immunosorbent assay (ELISA) for detection of human reovirus-like agent of infantile gastroenteritis. An enzyme-linked immunosorbent assay (ELISA) was developed for the detection of the human reovirus-like agent of infantile gastroenteritis in human stools. The results of the assay can be read either with a simple colorimeter or the naked eye. Investigations with 143 samples from children with gastroenteritis and 75 samples from children with other illnesses showed that the ELISA wa",
+        "instruction": "Compare the ELISA developed for detecting the human reovirus-like agent with electron microscopy and radioimmunoassay in terms of sensitivity and practical advantages.",
+        "reference": "The ELISA was found to be as sensitive as electron microscopy or radioimmunoassay for detecting the human reovirus-like agent of infantile gastroenteritis. However, the ELISA offered additional practical advantages: it was simple to perform, its results could be read with a simple colorimeter or even the naked eye, and when read visually it did not require sophisticated technical equipment. These advantages made the ELISA particularly suitable for field work, unlike electron microscopy or radioimmunoassay which typically require more specialized laboratory infrastructure.",
+        "base_output": ". The first of the two. The second of the two. The third. The third. The third. The third. The fourth. The fourth. The fourth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The fifth. The",
+        "instruct_output": "The ELISA developed for detecting the human reovirus-like agent of infantile gastroenteritis in human stools was developed using a simple colorimeter or naked eye. The ELISA was as sensitive as electron microscopy or radioimmunoassay for detecting this agent, and the ELISA was simple to perform and was more complex than electron microscopy or radioimmunoassay. The ELISA was simple to perform and was more complex than electron microscopy or radioimmunoassay for detecting this agent.",
+        "instruct_hit_eos": true
+      },
+      {
+        "task": "extract_bullets",
+        "doc_id": "pubmed-articles/shard-000.txt:2632",
+        "context": "aware of any potential bias which might have affected the recruitment process and we believe that the recruited patients were typical of adult patients with acute asthma admitted to our hospital. We recruited ambulatory patients (some of whom had previous hospital admissions) at the same hospital chest clinic and in a single Primary Care practice where 25 patients were recruited during routine consultations with the practice nurse. This recruitment was also opportunistic, based mainly on the ava",
+        "instruction": "Extract key quantitative findings, clinical parameters, or drug details from this passage as 3\u20134 concise bullet points.",
+        "reference": "- 25 patients were recruited from a single Primary Care practice during routine consultations with the practice nurse.\n- Patients were grouped by lifetime history of hospital admissions for asthma: multiple admissions, single admission, or no admissions.\n- British Thoracic Society guidelines were used to categorize patients with no admissions into treatment steps.\n- Step 2 required low-doses of inhaled steroid (<800 mcg per day), while Step 1 required only occasional bronchodilator treatment.",
+        "base_output": ". The first step in the process of the study was the study of the patient. The patient was the first author of the study. The patient was the first author of the study. The patient was the first author of the study. The patient was the first author of the study. The patient was the first author of the study. The patient was the first author of the ",
+        "instruct_output": "- Patients were recruited at the same hospital chest clinic and in a single Primary Care practice where 25 patients were recruited during routine consultations with the practice nurse.\n- Patients were grouped according to their lifetime history of hospital admissions for asthma (multiple admissions, single admission, or no admissions).\n- Patients were grouped according to their lifetime history of hospital admissions for asthma (multiple admissions, single admission, or no admissions).\n- Patients were grouped according to their lifetime history of hospital admissions for asthma (multiple admissions, single admission, or no admissions).",
+        "instruct_hit_eos": true
+      },
+      {
+        "task": "extract_json",
+        "doc_id": "med-textbooks/shard-000.txt:686",
+        "context": "Anatomy_Gray. The porta hepatis serves as the point of entry into the liver for the hepatic arteries and the portal vein, and the exit point for the hepatic ducts (Fig. 4.104). The liver is attached to the anterior abdominal wall by the falciform ligament and, except for a small area of the liver against the diaphragm (the bare area), the liver is almost completely surrounded by visceral peritoneum (Fig. 4.105). Additional folds of peritoneum connect the liver to the stomach (hepatogastric ligam",
+        "instruction": "Extract the key anatomical structures and their relationships from the passage about the liver's peritoneal attachments and porta hepatis as a JSON object.",
+        "reference": "{\"condition\": \"Liver anatomy and peritoneal attachments\", \"intervention_or_mechanism\": \"The porta hepatis serves as the entry point for hepatic arteries and portal vein and the exit for hepatic ducts. The liver is attached by the falciform ligament, hepatogastric ligament, hepatoduodenal ligament, and triangular and coronary ligaments. The bare area lacks intervening peritoneum between the liver and diaphragm.\", \"main_outcome\": \"The liver is almost completely surrounded by visceral peritoneum except for the bare area on the diaphragmatic surface, whose anterior boundary is the anterior coronary ligament.\"}",
+        "base_output": ". The liver is a part of the liver. The liver is a part of the liver. The liver is a part of the liver. The liver is a part of the liver. The liver is a part of the liver. The liver is a part of the liver. The liver is a part of the liver. The liver is a part of the liver. The liver is a part of the liver. The liver is a part of the liver. The live",
+        "instruct_output": "{\"condition\": \"Anatomical structures and relationships of the liver's peritoneal attachments and porta hepatis, including the bare area of the liver on the diaphragmatic surface, the bare area on the liver, and the bare area on the liver on the stomach\", \"intervention_or_mechanism\": \"The liver is attached to the anterior abdominal wall by the falciform ligament and the diaphragmatic surface by the diaphragmatic surface, with the bare area on the liver on the diaphragmatic surface\"}",
+        "instruct_hit_eos": true
+      },
+      {
+        "task": "order_steps",
+        "doc_id": "pubmed-abstracts/shard-000.txt:5345",
+        "context": "blood examinations have been made on a number of orang-utans in the centre since 1966 and a high prevalence of infection was recorded with Plasmodium pitheci. In 1966 10 out of 19 animals had demonstrable parasitaemia. Detailed case histories are presented to show the course of parasitaemia in several orang-utans. Infections of P. pitheci were found to run a very chronic course. During the 1972 expedition a second, previously undescribed malaria parasite of the orang-utan was discovered, and was",
+        "instruction": "Describe the sequence of key discoveries regarding malaria parasites in orang-utans, from initial findings to the identification of a new species.",
+        "reference": "1. Blood examinations on orang-utans began in 1966 at the centre, revealing a high prevalence of Plasmodium pitheci infection, with 10 out of 19 animals showing demonstrable parasitaemia.\n2. Detailed case histories showed that P. pitheci infections ran a very chronic course in orang-utans.\n3. During the 1972 expedition, a second, previously undescribed malaria parasite was discovered and named P. silvaticum.\n4. P. silvaticum was successfully transmitted into splenectomized chimpanzees by both blood inoculation and sporozoite inoculation.\n5. An unidentified intraerythrocytic structure appeared in the blood of one chimpanzee inoculated with blood from an orang-utan.",
+        "base_output": ". The first step in the development of the term is the definition of the term. The term is the term used in the definition of the term. The term is the term used in the definition of the term. The term is the term used in the definition of the term. The term is the term used in the definition of the term. The term is the term used in the definition",
+        "instruct_output": "1. P. silvaticum was identified in 1966, and was named P. silvaticum.\n2. During the 1972 expedition, a second, previously undescribed malaria parasite, P. silvaticum, was identified in a chimpanzee.\n3. During the 1972 expedition, a second, previously undescribed malaria parasite, P. silvaticum, was identified.\n4. The new parasite was successfully transmitted both by blood inoculation and sporozoite inoculation into splenectomized chimpanzees.\n5. An unidentified, intraerythrocytic structure was identified in the blood of one chimpanzee, which had been inoculated with blood from an orang-utan.\n6. An unidentified,",
+        "instruct_hit_eos": false
+      },
+      {
+        "task": "paraphrase",
+        "doc_id": "med-textbooks/shard-000.txt:3457",
+        "context": "Biochemistry_Lippinco. Monooxygenases (mixed-function oxidases) incorporate one atom from O2 into a substrate (creating a hydroxyl group), with the other atom being reduced to water (H2O). In the cytochrome P450 (CYP) monooxygenase system, NADPH provides the reducing equivalents required by this series of reactions (Fig. 13.7). This system performs different functions in two separate locations in cells. The overall reaction catalyzed by a CYP enzyme is where R may be a steroid, drug, or other ch",
+        "instruction": "A medical student asked me to explain the core clinical significance of the cytochrome P450 monooxygenase system in clear, accurate language. Can you help?",
+        "reference": "The cytochrome P450 (CYP) system is a superfamily of heme-containing monooxygenases that use NADPH as a reducing equivalent to incorporate one oxygen atom into a substrate (forming a hydroxyl group) while reducing the other to water. It operates in two cellular locations. Notably, the mitochondrial CYP system\u2014anchored to the inner mitochondrial membrane\u2014drives steroid hormone biosynthesis in steroidogenic tissues including the placenta, ovaries, testes, and adrenal cortex by hydroxylating steroid intermediates. The name \"P450\" refers to the protein's characteristic absorbance peak at 450 nm.",
+        "base_output": ". The term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of the term of ",
+        "instruct_output": "The cytochrome P450 monooxygenase system is a superfamily of related, heme-containing monooxygenases that catalyze the hydroxylation of steroid hormones. The cytochrome P450 system is a superfamily of related, heme-containing monooxygenases that participate in a broad variety of steroid hormone-dependent reactions. The P450 in the name reflects the absorbance at 450 nm by protein. The cytochrome P450 system is a superfamily of related, heme-containing monooxygenases that participate in steroid hormone-dependent reactions.",
+        "instruct_hit_eos": true
+      },
+      {
+        "task": "summarize",
+        "doc_id": "med-textbooks/shard-000.txt:659",
+        "context": "Anatomy_Gray. Usually a thin membrane, the greater omentum always contains an accumulation of fat, which may become substantial in some individuals. Additionally, there are two arteries and accompanying veins, the right and left gastro-omental vessels, between this double-layered peritoneal apron just inferior to the greater curvature of the stomach. The other two-layered peritoneal omentum is the lesser omentum (Fig. 4.60). It extends from the lesser curvature of the stomach and the first part ",
+        "instruction": "Summarize the anatomical description of the greater and lesser omenta in 2 to 3 concise clinical sentences.",
+        "reference": "The greater omentum is a fat-containing, double-layered peritoneal fold that hangs inferior to the greater curvature of the stomach and houses the right and left gastro-omental arteries and veins. The lesser omentum is another double-layered peritoneal fold extending from the lesser curvature of the stomach and the first part of the duodenum to the inferior surface of the liver, subdivided into the medial hepatogastric ligament and the lateral hepatoduodenal ligament.",
+        "base_output": ". The first sentence is the most important. The second sentence is the most important. The third sentence is the most important. The third sentence is the most important. The third sentence is the most important. The fourth sentence is the most important. The fourth sentence is the most important. The fourth sentence is the most important. The fift",
+        "instruct_output": "The greater omentum is the lesser omentum, the lesser omentum the lesser omentum, and the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the lesser omentum the",
+        "instruct_hit_eos": false
+      }
+    ]
+  }
+}

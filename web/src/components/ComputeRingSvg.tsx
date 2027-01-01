@@ -92,7 +92,7 @@ export function ComputeRingSvg({ slices, grand }: { slices: Slice[]; grand: numb
         </div>
       </div>
       <figcaption className="specimen-caption">
-        Hover or select a slice to inspect exact spend. Synthetic generation and swapped judging ran on free-tier endpoints ($0).
+        Select any slice to inspect exact USD spend across Phase 1, Phase 2, and retries.
       </figcaption>
     </figure>
   );

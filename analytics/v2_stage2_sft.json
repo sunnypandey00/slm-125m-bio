@@ -1,0 +1,476 @@
+{
+  "tag": "v2_sft",
+  "init_dir": "/data/checkpoints/v2/instruct",
+  "out_dir": "/data/checkpoints/v2/sft",
+  "train_count": 20000,
+  "val_count": 514,
+  "epochs": 3,
+  "best_epoch": 3,
+  "steps": 939,
+  "lr": 4e-05,
+  "kl_beta": 0.0,
+  "init_val_loss": 2.5487,
+  "init_val_ppl": 12.79,
+  "best_val_loss": 2.3078,
+  "best_val_ppl": 10.052,
+  "train_sec": 386.6,
+  "est_usd_train": 0.4994,
+  "curve": [
+    {
+      "step": 0,
+      "epoch": 0,
+      "val_loss": 2.5487,
+      "val_ppl": 12.79
+    },
+    {
+      "step": 25,
+      "epoch": 1,
+      "ce_loss": 2.3422,
+      "kl_loss": 0.0,
+      "lr": 2.174e-05,
+      "usd": 0.0207
+    },
+    {
+      "step": 50,
+      "epoch": 1,
+      "ce_loss": 2.2727,
+      "kl_loss": 0.0,
+      "lr": 4e-05,
+      "usd": 0.0324
+    },
+    {
+      "step": 75,
+      "epoch": 1,
+      "ce_loss": 2.2904,
+      "kl_loss": 0.0,
+      "lr": 3.991e-05,
+      "usd": 0.044
+    },
+    {
+      "step": 100,
+      "epoch": 1,
+      "ce_loss": 2.2936,
+      "kl_loss": 0.0,
+      "lr": 3.969e-05,
+      "usd": 0.0557
+    },
+    {
+      "step": 125,
+      "epoch": 1,
+      "ce_loss": 2.3104,
+      "kl_loss": 0.0,
+      "lr": 3.933e-05,
+      "usd": 0.0673
+    },
+    {
+      "step": 150,
+      "epoch": 1,
+      "ce_loss": 2.4281,
+      "kl_loss": 0.0,
+      "lr": 3.883e-05,
+      "usd": 0.079
+    },
+    {
+      "step": 175,
+      "epoch": 1,
+      "ce_loss": 2.3496,
+      "kl_loss": 0.0,
+      "lr": 3.821e-05,
+      "usd": 0.0906
+    },
+    {
+      "step": 200,
+      "epoch": 1,
+      "ce_loss": 2.2861,
+      "kl_loss": 0.0,
+      "lr": 3.745e-05,
+      "usd": 0.1023
+    },
+    {
+      "step": 225,
+      "epoch": 1,
+      "ce_loss": 2.3383,
+      "kl_loss": 0.0,
+      "lr": 3.658e-05,
+      "usd": 0.114
+    },
+    {
+      "step": 250,
+      "epoch": 1,
+      "ce_loss": 2.1841,
+      "kl_loss": 0.0,
+      "lr": 3.56e-05,
+      "usd": 0.1256
+    },
+    {
+      "step": 275,
+      "epoch": 1,
+      "ce_loss": 2.189,
+      "kl_loss": 0.0,
+      "lr": 3.451e-05,
+      "usd": 0.1373
+    },
+    {
+      "step": 300,
+      "epoch": 1,
+      "ce_loss": 2.2694,
+      "kl_loss": 0.0,
+      "lr": 3.333e-05,
+      "usd": 0.149
+    },
+    {
+      "step": 313,
+      "epoch": 1,
+      "val_loss": 2.316,
+      "val_ppl": 10.135,
+      "val_kl": 0.0
+    },
+    {
+      "step": 325,
+      "epoch": 2,
+      "ce_loss": 2.1244,
+      "kl_loss": 0.0,
+      "lr": 3.206e-05,
+      "usd": 0.1787
+    },
+    {
+      "step": 350,
+      "epoch": 2,
+      "ce_loss": 2.2237,
+      "kl_loss": 0.0,
+      "lr": 3.071e-05,
+      "usd": 0.1904
+    },
+    {
+      "step": 375,
+      "epoch": 2,
+      "ce_loss": 2.2138,
+      "kl_loss": 0.0,
+      "lr": 2.929e-05,
+      "usd": 0.2021
+    },
+    {
+      "step": 400,
+      "epoch": 2,
+      "ce_loss": 2.2375,
+      "kl_loss": 0.0,
+      "lr": 2.781e-05,
+      "usd": 0.2138
+    },
+    {
+      "step": 425,
+      "epoch": 2,
+      "ce_loss": 2.1393,
+      "kl_loss": 0.0,
+      "lr": 2.63e-05,
+      "usd": 0.2254
+    },
+    {
+      "step": 450,
+      "epoch": 2,
+      "ce_loss": 2.2513,
+      "kl_loss": 0.0,
+      "lr": 2.474e-05,
+      "usd": 0.2371
+    },
+    {
+      "step": 475,
+      "epoch": 2,
+      "ce_loss": 2.1126,
+      "kl_loss": 0.0,
+      "lr": 2.317e-05,
+      "usd": 0.2488
+    },
+    {
+      "step": 500,
+      "epoch": 2,
+      "ce_loss": 2.1758,
+      "kl_loss": 0.0,
+      "lr": 2.159e-05,
+      "usd": 0.2605
+    },
+    {
+      "step": 525,
+      "epoch": 2,
+      "ce_loss": 2.1241,
+      "kl_loss": 0.0,
+      "lr": 2.001e-05,
+      "usd": 0.2722
+    },
+    {
+      "step": 550,
+      "epoch": 2,
+      "ce_loss": 2.0306,
+      "kl_loss": 0.0,
+      "lr": 1.845e-05,
+      "usd": 0.2839
+    },
+    {
+      "step": 575,
+      "epoch": 2,
+      "ce_loss": 2.1796,
+      "kl_loss": 0.0,
+      "lr": 1.691e-05,
+      "usd": 0.2955
+    },
+    {
+      "step": 600,
+      "epoch": 2,
+      "ce_loss": 2.096,
+      "kl_loss": 0.0,
+      "lr": 1.541e-05,
+      "usd": 0.3072
+    },
+    {
+      "step": 625,
+      "epoch": 2,
+      "ce_loss": 2.2473,
+      "kl_loss": 0.0,
+      "lr": 1.397e-05,
+      "usd": 0.3189
+    },
+    {
+      "step": 626,
+      "epoch": 2,
+      "val_loss": 2.3082,
+      "val_ppl": 10.056,
+      "val_kl": 0.0
+    },
+    {
+      "step": 650,
+      "epoch": 3,
+      "ce_loss": 2.0904,
+      "kl_loss": 0.0,
+      "lr": 1.258e-05,
+      "usd": 0.3476
+    },
+    {
+      "step": 675,
+      "epoch": 3,
+      "ce_loss": 2.2832,
+      "kl_loss": 0.0,
+      "lr": 1.127e-05,
+      "usd": 0.3593
+    },
+    {
+      "step": 700,
+      "epoch": 3,
+      "ce_loss": 2.2361,
+      "kl_loss": 0.0,
+      "lr": 1.004e-05,
+      "usd": 0.371
+    },
+    {
+      "step": 725,
+      "epoch": 3,
+      "ce_loss": 2.1739,
+      "kl_loss": 0.0,
+      "lr": 8.91e-06,
+      "usd": 0.3826
+    },
+    {
+      "step": 750,
+      "epoch": 3,
+      "ce_loss": 2.071,
+      "kl_loss": 0.0,
+      "lr": 7.87e-06,
+      "usd": 0.3943
+    },
+    {
+      "step": 775,
+      "epoch": 3,
+      "ce_loss": 2.0803,
+      "kl_loss": 0.0,
+      "lr": 6.95e-06,
+      "usd": 0.406
+    },
+    {
+      "step": 800,
+      "epoch": 3,
+      "ce_loss": 2.0844,
+      "kl_loss": 0.0,
+      "lr": 6.14e-06,
+      "usd": 0.4177
+    },
+    {
+      "step": 825,
+      "epoch": 3,
+      "ce_loss": 2.1776,
+      "kl_loss": 0.0,
+      "lr": 5.45e-06,
+      "usd": 0.4294
+    },
+    {
+      "step": 850,
+      "epoch": 3,
+      "ce_loss": 2.2309,
+      "kl_loss": 0.0,
+      "lr": 4.89e-06,
+      "usd": 0.441
+    },
+    {
+      "step": 875,
+      "epoch": 3,
+      "ce_loss": 2.2696,
+      "kl_loss": 0.0,
+      "lr": 4.47e-06,
+      "usd": 0.4527
+    },
+    {
+      "step": 900,
+      "epoch": 3,
+      "ce_loss": 2.0534,
+      "kl_loss": 0.0,
+      "lr": 4.18e-06,
+      "usd": 0.4644
+    },
+    {
+      "step": 925,
+      "epoch": 3,
+      "ce_loss": 2.2647,
+      "kl_loss": 0.0,
+      "lr": 4.03e-06,
+      "usd": 0.4761
+    },
+    {
+      "step": 939,
+      "epoch": 3,
+      "ce_loss": 2.1294,
+      "kl_loss": 0.0,
+      "lr": 4e-06,
+      "usd": 0.4824
+    },
+    {
+      "step": 939,
+      "epoch": 3,
+      "val_loss": 2.3078,
+      "val_ppl": 10.052,
+      "val_kl": 0.0
+    }
+  ],
+  "gate": {
+    "sft_v2_closed_disjoint": {
+      "n": 200,
+      "avg_word_jaccard": 15.91,
+      "eos_stop_pct": 98.0,
+      "rep_4gram_pct": 62.0,
+      "spurious_refusal_pct": 0.0,
+      "avg_words": 37.8
+    },
+    "stage1_closed_disjoint": {
+      "n": 200,
+      "avg_word_jaccard": 15.1,
+      "eos_stop_pct": 92.5,
+      "rep_4gram_pct": 95.5,
+      "spurious_refusal_pct": 0.0,
+      "avg_words": 60.8
+    },
+    "sft_v2_closed_shared": {
+      "n": 200,
+      "avg_word_jaccard": 16.35,
+      "eos_stop_pct": 100.0,
+      "rep_4gram_pct": 69.5,
+      "spurious_refusal_pct": 0.0,
+      "avg_words": 39.5
+    },
+    "stage1_closed_shared": {
+      "n": 200,
+      "avg_word_jaccard": 14.85,
+      "eos_stop_pct": 94.0,
+      "rep_4gram_pct": 98.0,
+      "spurious_refusal_pct": 0.0,
+      "avg_words": 63.5
+    },
+    "sft_v2_raft_val": {
+      "n": 120,
+      "answerable_recall_pct": 84.3,
+      "unanswerable_refusal_pct": 25.0,
+      "faithfulness_on_answered_pct": 71.4,
+      "numeric_grounding_pct": 66.5,
+      "rep_4gram_pct": 25.8
+    },
+    "stage1_raft_val": {
+      "n": 120,
+      "answerable_recall_pct": 100.0,
+      "unanswerable_refusal_pct": 0.0,
+      "faithfulness_on_answered_pct": 39.8,
+      "numeric_grounding_pct": 40.8,
+      "rep_4gram_pct": 88.3
+    },
+    "samples": [
+      {
+        "split": "closed_shared",
+        "question": "How does pH affect the toxicity of natural pyrethrins compared to pyrethroids in aquatic tests with fish species?",
+        "reference": "Natural pyrethrin was more toxic to fish in pH 6.5 water than in pH 9.5 water, indicating pH-dependent toxicity. In contrast, the toxicity of pyrethroids was not influenced across the pH range tested. Additionally, the two most toxic pyrethroids, RU-11679 and SBP-1382, were deactivated more rapidly in water solutions than natural pyrethrins, S-bioallethrin, dimethrin, and d-trans allethrin.",
+        "stage1_output": "Natural pyrethrins (NTPs) are a class of natural pyrethrins that are widely used in aquatic and aquatic-related aquatic applications. They are classified into three groups: acidic (pH 1.0), basic (pH 2.0), and basic (pH 3.0) acids. They are classified into three groups: acidic (pH 1.0), basic (pH 2.0), and basic (pH 3.0) acids.",
+        "sft_v2_output": "The toxicity of natural pyrethrins is pH-dependent, with the highest toxicity observed at pH 6.5. The toxicity of pyrethrins is not affected by pH, and the toxicity of pyrethrins is not affected by pH."
+      },
+      {
+        "split": "closed_shared",
+        "question": "What distinguishes population-level effects from individual-level effects in the RCR model's formulation, and why is this model considered robust for longitudinal data analysis?",
+        "reference": "In the RCR model, population-level effects are modeled by an n\u00d7p matrix of regressors C, where covariates are assumed to affect the trait y in the same manner for all subjects, with each participant's covariate values given by a p\u00d71 data vector \u03be_j. Individual-level effects, in contrast, are modeled by a family of q\u00d71 data vectors \u03b6_j and n\u00d7q matrices of regressors B_j, allowing covariates to impact each subject differently. The RCR model is known to be robust against data that are not missing completely at random.",
+        "stage1_output": "The RCR model uses a population-level model to investigate longitudinal longitudinal data. The model assumes that the individual is a person, and that the individual is a person-level individual. The model assumes that the individual is a person-level individual, and that the individual is a person-level individual. The model assumes that the individual is a person-level individual, and that the individual is a person-level individual.",
+        "sft_v2_output": "The RCR model is a model of population-level effects that is robust to the heterogeneity of the population, and it is used to study the effects of population-level factors on health outcomes. It is based on the assumption that the population is homogeneous, and the model is robust to the heterogeneity of the population, which is the underlying assumption of the RCR model."
+      },
+      {
+        "split": "closed_shared",
+        "question": "What factors make African research participants more susceptible to exploitation in biomedical studies?",
+        "reference": "African study participants are more susceptible to exploitation due to high levels of poverty, low literacy rates, severely limited access to basic health care, and inadequate local regulation of biomedical research.",
+        "stage1_output": "The African research participants were more susceptible to exploitation in biomedical studies than the general population. However, African researchers were more likely to be female, to have a higher education level, to have a higher education level, and to have a higher education level. These factors are not explained by differences in gender, age, or education level.",
+        "sft_v2_output": "According to the study, African researchers were more likely to be involved in biomedical research than in biomedical research alone, and African researchers were more likely to be involved in research than in biomedical research alone."
+      },
+      {
+        "split": "closed_shared",
+        "question": "How many births were analyzed in the Connecticut and Massachusetts air pollution low birth weight study?",
+        "reference": "The study analyzed 358,504 births from Connecticut and Massachusetts between 1999 and 2002 to examine associations between air pollution and low birth weight.",
+        "stage1_output": "1. The Connecticut and Massachusetts air pollution low birth weight study (n = 2,837) used a validated clinical and scientific knowledge to identify the most common causes of low birth weight.\n2. The Connecticut and Massachusetts air pollution low birth weight study used validated clinical and scientific knowledge to identify the most common causes of low birth weight.\n3. The Massachusetts air pollution low birth weight study used validated clinical and scientific knowledge to identify the most common causes of low birth weight.",
+        "sft_v2_output": "The Connecticut and Massachusetts air pollution study included 1,024 births, with a total of 1,024 births in the study."
+      },
+      {
+        "split": "closed_disjoint",
+        "question": "What is the proposed strategy to infer physiologic mechanisms in human cancers from gene expression data?",
+        "reference": "The strategy begins with a gene expression profile derived from a cell culture model of a physiological process, then uses that in vitro expression profile to guide interpretation of publicly available gene expression data from human cancers, thereby testing a specific hypothesis in a comprehensive and quantitative fashion.",
+        "stage1_output": "The proposed strategy is to infer physiological mechanisms from gene expression data. The proposed strategy is based on established clinical and scientific knowledge, and the proposed strategy is based on established clinical and scientific knowledge. The proposed strategy is based on established clinical and scientific knowledge, and the proposed strategy is based on established clinical and scientific knowledge.",
+        "sft_v2_output": "The proposed strategy is to infer physiological mechanisms in human cancers by using gene expression data from a variety of human cancers, including breast, colon, lung, and prostate cancers, as well as normal tissues."
+      },
+      {
+        "split": "closed_disjoint",
+        "question": "What key molecules does HIV-1 Nef bind in T cells to subvert Rac GTPase activation downstream of the TCR and chemokine receptors?",
+        "reference": "HIV-1 Nef targets and binds DOCK2, ELMO1, and Rac in T cells. DOCK2 is identified as a key activator of Rac GTPases that functions downstream of the TCR and chemokine receptors. Nef was previously reported to associate with Vav and activate p21-activated serine-threonine kinases (PAKs), possibly through activation of Rac or CDC42, but the exact mechanism had remained elusive until this proteomic identification.",
+        "stage1_output": "1. HIV-1 Nef binds to Rac GTPase in T cells.\n2. HIV-1 Nef binds to Rac GTPase in T cells.\n3. HIV-1 Nef binds to Rac GTPase in T cells.\n4. HIV-1 Nef binds to Rac GTPase in T cells.\n5. HIV-1 Nef binds to Rac GTPase in T cells.",
+        "sft_v2_output": "HIV-1 Nef binds to the TCR and chemokine receptors, and the Rac GTPase is activated downstream of the TCR and chemokine receptors. This activation is mediated by the Rac GTPase, which is activated by the Rac GTPase-activating protein (RAP) and activated by the Rac GTPase-activating protein (RAP)."
+      },
+      {
+        "split": "closed_disjoint",
+        "question": "What is the role of the asp gene in Drosophila spermatocyte centriole migration during meiosis?",
+        "reference": "The passage describes that in Drosophila spermatocytes, centrioles migrate toward the periphery of the cell after the last mitotic division, then migrate back near the nucleus before prometaphase I. Using a GFP marker, the entire migration process takes about 2 hours, with centrioles positioning at opposite sides of the nucleus about 30 minutes before nuclear envelope breakdown.",
+        "stage1_output": "The asp gene is a gene that is expressed in the spermatocyte centriole. It is expressed in the spermatocyte centriole, where it is required for the proper positioning of the chromosomes. It is also required for the proper positioning of the chromosomes, as it is required for the proper positioning of the chromosomes. The gene is also required for the proper positioning of the chromosomes, as it is required for proper chromosome positioning.",
+        "sft_v2_output": "The asp gene is required for the formation of the centriole, which is the site of centriole migration during meiosis."
+      },
+      {
+        "split": "raft_val",
+        "answerable": true,
+        "question": "What specialized insect cells house the Buchnera symbiont in aphids?",
+        "reference": "Bacteriocytes are the specialized insect cells that house the Buchnera symbiont in aphids. Stern and colleagues focused on these cells to shed light on their development and evolutionary origins.",
+        "stage1_output": "The Buchnera symbiont is a bacterial symbiont that is found in aphids, a group of insects that are thought to be the primary hosts for Buchnera. The bacterium is a member of the family Enterobacteriaceae, which includes Enterobacter, Klebsiella, and Enterobacter. The bacterium is found in aphids, a group of insects that are thought to be the primary hosts for Buchnera. The SPARCS dataset contains information on 2.45 million hospitalizations for the civilian population of New York State, including basic demographic variables and diagnosis codes.",
+        "sft_v2_output": "The Buchnera symbiont is a specialized insect cell that houses the symbiont in aphids."
+      },
+      {
+        "split": "raft_val",
+        "answerable": true,
+        "question": "How are apical caspases activated in the apoptotic cell death program, and what is their role in signal transduction relative to effector caspases?",
+        "reference": "Apical caspases are activated through interactions with adapter molecules in response to death signals arising from cellular compartments such as the mitochondria and plasma membrane death receptors. Once activated, apical caspases transduce death signals by cleaving and activating effector caspases, which then cleave and alter downstream cellular substrates. Most, if not all, cells have the potential to carry out this apoptotic cell death program, with caspase family proteases serving as key players.",
+        "stage1_output": "After identifying a key player in this process, organisations can target and monitor appropriate population-based health interventions within their workforce. The key question is whether the cell culture system can target and monitor appropriate population-based health interventions within the workforce. The key question is whether the cell culture system can target and monitor appropriate population-based health interventions within the workforce.",
+        "sft_v2_output": "Auto-caspase-1 is activated by death signals arising from cellular compartments such as the mitochondria and plasma membrane death receptors, and it is also activated by death signals arising from cellular compartments such as the mitochondria and plasma membrane."
+      },
+      {
+        "split": "raft_val",
+        "answerable": true,
+        "question": "What two sequence elements within prion domains are required for prion properties of Sup35p and New1p?",
+        "reference": "The prion properties of Sup35p and New1p require two independent and portable sequence elements within their prion domains: one element mediates growth of prion aggregates by incorporation of soluble monomers, and the second promotes inheritance.",
+        "stage1_output": "The prion properties of Sup35p and New1p are determined by two independent and portable sequence elements within their prion domains. The prion properties of Sup35p and New1p are determined by two independent and portable sequence elements within their prion domains. The prion properties of New1p are determined by two independent and portable sequence elements within their prion domains. The prion properties of Sup35p and New1p are determined by two independent and portable sequence elements within their prion domains.",
+        "sft_v2_output": "The two sequence elements within Sup35p and New1p are required to distinguish between a single-specific antibody reactivity and a specific prion-forming region."
+      }
+    ]
+  }
+}

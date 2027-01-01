@@ -1,0 +1,61 @@
+{
+  "allowed_sources": [
+    "pubmed-articles",
+    "pubmed-abstracts",
+    "med-textbooks"
+  ],
+  "fineweb_excluded": true,
+  "pool_counts": {
+    "A_sft": 18000,
+    "B_rl": 5160,
+    "C_val": 554,
+    "D_eval": 561
+  },
+  "source_breakdown": {
+    "A_sft": {
+      "pubmed-articles": 9001,
+      "pubmed-abstracts": 6301,
+      "med-textbooks": 2698
+    },
+    "B_rl": {
+      "pubmed-articles": 2751,
+      "pubmed-abstracts": 1925,
+      "med-textbooks": 824
+    },
+    "C_val": {
+      "pubmed-articles": 301,
+      "pubmed-abstracts": 211,
+      "med-textbooks": 88
+    },
+    "D_eval": {
+      "pubmed-articles": 301,
+      "pubmed-abstracts": 211,
+      "med-textbooks": 88
+    }
+  },
+  "eval_ngrams_loaded": 637381,
+  "eval_contam_drops": 0,
+  "doc_id_overlaps": {
+    "A_sft_vs_B_rl": 0,
+    "A_sft_vs_C_val": 0,
+    "A_sft_vs_D_eval": 0,
+    "B_rl_vs_C_val": 0,
+    "B_rl_vs_D_eval": 0,
+    "C_val_vs_D_eval": 0
+  },
+  "ngram13_overlaps": {
+    "A_sft_vs_B_rl": 4504,
+    "A_sft_vs_B_rl_after_strip": 0,
+    "A_sft_vs_C_val": 418,
+    "A_sft_vs_C_val_after_strip": 0,
+    "A_sft_vs_D_eval": 363,
+    "A_sft_vs_D_eval_after_strip": 0,
+    "B_rl_vs_C_val": 151,
+    "B_rl_vs_C_val_after_strip": 0,
+    "B_rl_vs_D_eval": 113,
+    "B_rl_vs_D_eval_after_strip": 0,
+    "C_val_vs_D_eval": 44,
+    "C_val_vs_D_eval_after_strip": 0
+  },
+  "elapsed_sec": 50.7
+}

@@ -1,13 +1,25 @@
 import { useState } from "react";
-import { ALL_MODELS, MODAL_API_URL, MODEL_META, type ModelKey, type SlmData } from "../types";
+import { MODAL_API_URL, MODEL_META, MODELS_ORDER, type ModelKey, type SlmData } from "../types";
 
 const DEFAULT_API = (import.meta.env.VITE_API_URL as string | undefined) || MODAL_API_URL;
 
 const TB_CONTEXT =
-  "Tuberculosis (TB) is a contagious bacterial infection caused by Mycobacterium tuberculosis that primarily affects the lungs (pulmonary TB) but can also spread to other organs such as the kidneys, spine, and brain. Standard diagnosis relies on the tuberculin skin test (TST), interferon-gamma release assays (IGRAs), chest X-rays, and sputum tests (such as GeneXpert MTB/RIF). Active TB is typically treated with a six-month course of first-line antibiotics: isoniazid, rifampin, ethambutol, and pyrazinamide.";
+  "Tuberculosis (TB) is a contagious bacterial infection caused by Mycobacterium tuberculosis that primarily affects the lungs. Standard diagnosis relies on the tuberculin skin test (TST), interferon-gamma release assays (IGRAs), chest X-rays, and GeneXpert MTB/RIF sputum testing. Active drug-susceptible TB is treated with a 6-month regimen of four first-line antibiotics: isoniazid, rifampin, ethambutol, and pyrazinamide.";
+
+const MULTI_CONTEXT =
+  "Alpha-1 adrenergic blockers lower peripheral vascular resistance by relaxing vascular smooth muscle.\n\nIn a randomized trial of 420 adults with type 2 diabetes, daily 500 mg metformin reduced mean HbA1c by 1.2% over 24 weeks (p < 0.001).\n\nLoop diuretics inhibit the Na-K-2Cl cotransporter in the thick ascending limb of the loop of Henle.";
+
+const MODE_LABELS: Record<string, string> = {
+  raw: "Raw continuation",
+  raw_grounded: "Raw + context",
+  closed_book: "Closed-book chat tokens",
+  grounded: "Grounded <context> tokens",
+  raft_multi_passage: "RAFT <passage id=i> tokens",
+};
 
 interface GenResult {
   text: string;
+  prompt_mode?: string;
   prompt_tokens?: number;
   completion_tokens?: number;
   total_ms?: number;
@@ -21,6 +33,7 @@ interface ChatMessage {
   text: string;
   model?: ModelKey;
   context?: string;
+  prompt_mode?: string;
   total_ms?: number;
   tok_per_sec?: number;
   completion_tokens?: number;
@@ -30,6 +43,7 @@ interface AllRunItem {
   key: ModelKey;
   status: "pending" | "running" | "done" | "error";
   text?: string;
+  prompt_mode?: string;
   total_ms?: number;
   tok_per_sec?: number;
   completion_tokens?: number;
@@ -53,7 +67,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
   /* Shared generation controls */
   const [chatInput, setChatInput] = useState("");
   const [chatContext, setChatContext] = useState("");
-  const [chatTemp, setChatTemp] = useState(0.2);
+  const [chatTemp, setChatTemp] = useState(0.0);
   const [chatMaxTok, setChatMaxTok] = useState(96);
   const [chatError, setChatError] = useState("");
 
@@ -101,6 +115,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
     const json = await resp.json();
     return {
       text: json.text,
+      prompt_mode: json.prompt_mode,
       prompt_tokens: json.prompt_tokens,
       completion_tokens: json.completion_tokens,
       total_ms: json.total_ms,
@@ -125,6 +140,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
         text: res.text || "(empty completion)",
         model: chatModel,
         context: chatContext.trim() || undefined,
+        prompt_mode: res.prompt_mode,
         total_ms: res.total_ms,
         tok_per_sec: res.tok_per_sec,
         completion_tokens: res.completion_tokens,
@@ -137,16 +153,16 @@ export function PlaygroundView({ data }: { data: SlmData }) {
     }
   };
 
-  const runAllNine = async () => {
+  const runAllSix = async () => {
     const q = chatInput.trim();
     if (!q || allBusy) return;
     setChatError("");
     setAllBusy(true);
     setAllPromptShown(q);
     setAllCtxShown(chatContext);
-    setAllResults(ALL_MODELS.map((key) => ({ key, status: "pending" })));
+    setAllResults(MODELS_ORDER.map((key) => ({ key, status: "pending" })));
 
-    for (const key of ALL_MODELS) {
+    for (const key of MODELS_ORDER) {
       setAllResults((prev) => prev.map((it) => (it.key === key ? { ...it, status: "running" } : it)));
       try {
         const res = await callLive(key, q, chatContext, chatTemp, chatMaxTok);
@@ -157,6 +173,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                   ...it,
                   status: "done",
                   text: res.text || "(empty completion)",
+                  prompt_mode: res.prompt_mode,
                   total_ms: res.total_ms,
                   tok_per_sec: res.tok_per_sec,
                   completion_tokens: res.completion_tokens,
@@ -217,22 +234,20 @@ export function PlaygroundView({ data }: { data: SlmData }) {
         className="tab-pill"
         onClick={() => {
           setChatContext(TB_CONTEXT);
-          setChatInput("What is tuberculosis and how is active TB treated?");
+          setChatInput("How long is standard first-line antibiotic treatment for active TB, and which four drugs are used?");
         }}
       >
-        Load TB sample
+        TB single-doc
       </button>
       <button
         type="button"
         className="tab-pill"
         onClick={() => {
-          const ex = examples[0];
-          if (!ex) return;
-          setChatContext(ex.context);
-          setChatInput(ex.prompt);
+          setChatContext(MULTI_CONTEXT);
+          setChatInput("By how much did daily 500 mg metformin reduce HbA1c over 24 weeks?");
         }}
       >
-        Load trial stat sample
+        Multi-passage RAFT
       </button>
       <button
         type="button"
@@ -244,7 +259,17 @@ export function PlaygroundView({ data }: { data: SlmData }) {
           setChatInput(ex.prompt);
         }}
       >
-        Load refusal test
+        Refusal test
+      </button>
+      <button
+        type="button"
+        className="tab-pill"
+        onClick={() => {
+          setChatContext("");
+          setChatInput("What is the mechanism of action of beta-blockers?");
+        }}
+      >
+        Closed-book QA
       </button>
     </div>
   );
@@ -256,7 +281,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-sm)" }}>
           <span className="model-name">{MODEL_META[key].label}</span>
           <span className={res?.source === "live" ? "status-chip" : "status-chip status-chip--warn"}>
-            {res?.source === "live" ? "Live" : "Held-out eval"}
+            {res?.source === "live" ? (res.prompt_mode ? MODE_LABELS[res.prompt_mode] ?? "Live" : "Live") : "Recorded"}
           </span>
         </div>
         <p className="output-text">{res ? res.text : "Select a preset or run live generation."}</p>
@@ -282,9 +307,9 @@ export function PlaygroundView({ data }: { data: SlmData }) {
       <section className="section section--open" style={{ paddingTop: "var(--space-2xl)" }}>
         <div className="shell">
           <div className="section-head">
-            <h1>Test all nine biomedical models</h1>
+            <h1>Test all six biomedical models</h1>
             <p>
-              Chat with a single model, sweep all nine simultaneously, or compare two side by side. Grounded models work best with a passage attached.
+              Applies exact training special tokens automatically for closed-book, single-doc, and multi-passage RAFT.
             </p>
           </div>
 
@@ -293,7 +318,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
               Single chat
             </button>
             <button type="button" className="tab-pill" aria-pressed={tab === "all"} onClick={() => setTab("all")}>
-              Run all 9 models
+              Run all 6 models
             </button>
             <button type="button" className="tab-pill" aria-pressed={tab === "compare"} onClick={() => setTab("compare")}>
               Compare two
@@ -306,7 +331,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                 <div className="field" style={{ flex: "1 1 260px" }}>
                   <label htmlFor="chat-model">Selected model</label>
                   <select id="chat-model" value={chatModel} onChange={(e) => setChatModel(e.target.value as ModelKey)}>
-                    {ALL_MODELS.map((k) => (
+                    {MODELS_ORDER.map((k) => (
                       <option key={k} value={k}>{MODEL_META[k].label}</option>
                     ))}
                   </select>
@@ -328,12 +353,12 @@ export function PlaygroundView({ data }: { data: SlmData }) {
 
               <div className="field">
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "var(--space-xs)" }}>
-                  <label htmlFor="chat-ctx">Biomedical context passage</label>
+                  <label htmlFor="chat-ctx">Context passage (blank = closed-book; separate passages with blank lines for RAFT)</label>
                   {renderSampleChips()}
                 </div>
                 <textarea
                   id="chat-ctx"
-                  placeholder="Paste a biomedical passage for grounded QA. Leaving this blank runs closed-book mode."
+                  placeholder="Paste one or more biomedical passages. Leave blank for closed-book QA."
                   value={chatContext}
                   onChange={(e) => setChatContext(e.target.value)}
                 />
@@ -347,6 +372,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                       <div key={m.id} className={m.role === "user" ? "chat-msg chat-msg--user" : "chat-msg chat-msg--bot"}>
                         <div className="chat-meta">
                           <span>{m.role === "user" ? "You" : MODEL_META[m.model ?? chatModel].label}</span>
+                          {m.prompt_mode && <span>{MODE_LABELS[m.prompt_mode] ?? m.prompt_mode}</span>}
                           {m.total_ms !== undefined && <span className="num">{(m.total_ms / 1000).toFixed(2)} s</span>}
                           {m.tok_per_sec !== undefined && <span className="num">{m.tok_per_sec} tok/s</span>}
                           {g && g.total > 0 && <span className="num">Grounded {g.matched}/{g.total}</span>}
@@ -382,7 +408,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                 <input
                   id="chat-input"
                   type="text"
-                  placeholder={chatModel === "base" ? "Enter a sentence to continue..." : "Ask a question about the context passage..."}
+                  placeholder={chatModel === "base" ? "Enter a sentence to continue..." : "Ask a biomedical question..."}
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                 />
@@ -419,7 +445,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                 </div>
                 <textarea
                   id="all-ctx"
-                  placeholder="Paste a biomedical passage to evaluate all nine models side by side."
+                  placeholder="Paste context or leave blank for closed-book across all six models."
                   value={chatContext}
                   onChange={(e) => setChatContext(e.target.value)}
                 />
@@ -429,19 +455,19 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                 className="chat-compose"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void runAllNine();
+                  void runAllSix();
                 }}
               >
                 <label htmlFor="all-input" className="sr-only">Question</label>
                 <input
                   id="all-input"
                   type="text"
-                  placeholder="Ask one question to test all 9 models together..."
+                  placeholder="Ask one question to sweep all 6 models..."
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                 />
                 <button type="submit" className="btn btn--primary" disabled={allBusy || !chatInput.trim()}>
-                  {allBusy ? `Running ${doneCount}/9...` : "Run all 9 models"}
+                  {allBusy ? `Running ${doneCount}/6...` : "Run all 6 models"}
                 </button>
               </form>
               {chatError && <p className="specimen-caption" style={{ color: "var(--color-clay)", marginTop: 0 }}>{chatError}</p>}
@@ -451,7 +477,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                   <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "var(--space-sm)" }}>
                     <h3 style={{ fontSize: "1.25rem" }}>{allPromptShown}</h3>
                     <span className="num" style={{ fontSize: "var(--text-sm)", color: "var(--color-muted)" }}>
-                      {doneCount} / {ALL_MODELS.length} complete
+                      {doneCount} / {MODELS_ORDER.length} complete
                     </span>
                   </div>
                   <div className="all-grid">
@@ -470,6 +496,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                           </p>
                           {item.status === "done" && (
                             <div className="telemetry-row" style={{ fontSize: "0.8rem" }}>
+                              {item.prompt_mode && <span>{MODE_LABELS[item.prompt_mode] ?? item.prompt_mode}</span>}
                               {item.total_ms !== undefined && <span>{(item.total_ms / 1000).toFixed(2)} s</span>}
                               {item.tok_per_sec !== undefined && <span>{item.tok_per_sec} tok/s</span>}
                               {g && g.total > 0 && <span>Grounded {g.matched}/{g.total}</span>}
@@ -486,7 +513,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
 
           {tab === "compare" && (
             <>
-              <div className="pill-row" role="group" aria-label="Held-out biomedical evaluation presets">
+              <div className="pill-row" role="group" aria-label="Evaluation presets">
                 {examples.map((ex, i) => (
                   <button
                     key={ex.id}
@@ -495,7 +522,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                     aria-pressed={presetIdx === i}
                     onClick={() => loadPreset(i)}
                   >
-                    {ex.mode}: {ex.answerable ? "Answerable" : "Refusal test"}
+                    {ex.mode}
                   </button>
                 ))}
               </div>
@@ -505,7 +532,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                   <div className="field">
                     <label htmlFor="model-a">Model A</label>
                     <select id="model-a" value={modelA} onChange={(e) => { setModelA(e.target.value as ModelKey); setResA(null); }}>
-                      {ALL_MODELS.map((k) => (
+                      {MODELS_ORDER.map((k) => (
                         <option key={k} value={k}>{MODEL_META[k].label}</option>
                       ))}
                     </select>
@@ -513,7 +540,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
                   <div className="field">
                     <label htmlFor="model-b">Model B</label>
                     <select id="model-b" value={modelB} onChange={(e) => { setModelB(e.target.value as ModelKey); setResB(null); }}>
-                      {ALL_MODELS.map((k) => (
+                      {MODELS_ORDER.map((k) => (
                         <option key={k} value={k}>{MODEL_META[k].label}</option>
                       ))}
                     </select>
@@ -542,7 +569,7 @@ export function PlaygroundView({ data }: { data: SlmData }) {
 
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "var(--space-sm)", marginTop: "var(--space-md)", borderTop: "var(--rule-hair) solid var(--color-rule)", paddingTop: "var(--space-md)" }}>
                   <span className="specimen-caption" style={{ marginTop: 0 }}>
-                    {statusMsg || "Showing held-out evaluation outputs by default. Click Compare live to re-run."}
+                    {statusMsg || "Showing recorded outputs by default. Click Compare live to re-run."}
                   </span>
                   <button type="button" className="btn btn--primary" onClick={() => void runCompare()} disabled={loading}>
                     {loading ? "Generating..." : "Compare live"}

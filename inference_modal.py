@@ -30,31 +30,57 @@ api_image = (
 volume = modal.Volume.from_name(config.VOLUME_NAME, create_if_missing=False)
 
 MODELS = {
-    "base": {"path": config.BASE_CKPT_DIR, "label": "Base (2-epoch pretrain)", "chat": False},
-    "sft": {"path": f"{config.CKPT_DIR}/sft", "label": "SFT (grounded QA)", "chat": True},
-    "dpo": {"path": f"{config.CKPT_DIR}/dpo", "label": "DPO (conservative)", "chat": True},
-    "dpo_bold": {"path": f"{config.CKPT_DIR}/dpo_bold", "label": "DPO (bold)", "chat": True},
-    "grpo": {"path": f"{config.CKPT_DIR}/grpo", "label": "GRPO (conservative)", "chat": True},
-    "grpo_bold": {"path": f"{config.CKPT_DIR}/grpo_bold", "label": "GRPO (bold)", "chat": True},
-    "rlaif": {"path": f"{config.CKPT_DIR}/rlaif", "label": "RLAIF + PPO (conservative)", "chat": True},
-    "rlaif_bold": {"path": f"{config.CKPT_DIR}/rlaif_bold", "label": "RLAIF + PPO (bold)", "chat": True},
-    "raft": {"path": f"{config.CKPT_DIR}/raft", "label": "RAFT (distractor reader)", "chat": True},
+    "base": {
+        "path": config.BASE_CKPT_DIR,
+        "label": "Base — Pretrained Foundation",
+        "chat": False,
+    },
+    "sft": {
+        "path": f"{config.CKPT_DIR}/v2/sft",
+        "label": "SFT — Instruction & QA Fine-Tuned",
+        "chat": True,
+    },
+    "dpo": {
+        "path": f"{config.CKPT_DIR}/v2/dpo",
+        "label": "DPO — Preference-Aligned",
+        "chat": True,
+    },
+    "grpo": {
+        "path": f"{config.CKPT_DIR}/v2/grpo",
+        "label": "GRPO — Group-Relative RL",
+        "chat": True,
+    },
+    "rlaif": {
+        "path": f"{config.CKPT_DIR}/v2/rlaif",
+        "label": "RLAIF + PPO — Reward-Model PPO",
+        "chat": True,
+    },
+    "raft": {
+        "path": f"{config.CKPT_DIR}/v2/raft_dpo_nokl",
+        "label": "RAFT — Multi-Document Reader",
+        "chat": True,
+    },
 }
 
-SYSTEM_PROMPT = (
+GROUNDED_SYSTEM_PROMPT = (
     "You are a biomedical assistant. Answer the question using ONLY the "
     "provided context. If the answer is not contained in the context, say you do "
     "not have enough information to answer."
 )
 
+CLOSED_SYSTEM_PROMPT = (
+    "You are a biomedical assistant. Provide an accurate, concise biomedical "
+    "answer based on established clinical and scientific knowledge."
+)
+
 
 class GenerateRequest(BaseModel):
-    model_id: str = Field(default="sft")
+    model_id: str = Field(default="raft")
     prompt: str = Field(..., min_length=1, max_length=1200)
-    context: str = Field(default="", max_length=4000)
+    context: str = Field(default="", max_length=6000)
     temperature: float = Field(default=0.0, ge=0.0, le=1.2)
     top_p: float = Field(default=0.95, ge=0.1, le=1.0)
-    max_new_tokens: int = Field(default=96, ge=16, le=256)
+    max_new_tokens: int = Field(default=128, ge=16, le=256)
 
 
 @app.function(
@@ -73,7 +99,7 @@ def web_app():
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    api = FastAPI(title="SLM-125M-Bio API", version="1.0.0")
+    api = FastAPI(title="SLM-125M-Bio API", version="2.0.0")
     api.add_middleware(
         CORSMiddleware,
         allow_origin_regex=r"https://.*\.(pages|workers)\.dev|http://localhost:\d+|http://127\.0\.0\.1:\d+",
@@ -103,11 +129,55 @@ def web_app():
         cache[key] = (model, tok)
         return model, tok
 
-    def build_prompt(key: str, question: str, context: str) -> str:
+    def trim_context(tok, ctx: str, max_ctx_tokens: int) -> str:
+        # Trim context safely
+        ids = tok.encode(ctx, add_special_tokens=False)
+        if len(ids) <= max_ctx_tokens:
+            return ctx
+        return tok.decode(ids[:max_ctx_tokens], skip_special_tokens=True).strip()
+
+    def format_raft_passages(ctx: str) -> tuple[str, bool]:
+        # Wrap multiple passages
+        if "<passage" in ctx:
+            return ctx, True
+        parts = [p.strip() for p in ctx.split("\n\n") if p.strip()]
+        if len(parts) >= 2:
+            wrapped = "\n".join(f"<passage id={i + 1}>\n{p}\n</passage>" for i, p in enumerate(parts))
+            return wrapped, True
+        return ctx, False
+
+    def build_prompt(key: str, tok, question: str, context: str, max_new: int) -> tuple[str, str]:
+        # Apply training template
+        q = question.strip()
+        ctx = context.strip()
         if not MODELS[key]["chat"]:
-            return f"{context.strip()}\n\nQuestion: {question.strip()}\nAnswer:" if context.strip() else question.strip()
-        user = f"<context>\n{context.strip()}\n</context>\n\nQuestion: {question.strip()}"
-        return f"<|bos|><|system|>\n{SYSTEM_PROMPT}<|eos|>\n<|user|>\n{user}<|eos|>\n<|assistant|>\n"
+            if ctx:
+                return f"{ctx}\n\nQuestion: {q}\nAnswer:", "raw_grounded"
+            return q, "raw"
+
+        if not ctx:
+            text = (
+                f"<|bos|><|system|>\n{CLOSED_SYSTEM_PROMPT}<|eos|>\n"
+                f"<|user|>\nQuestion: {q}<|eos|>\n"
+                f"<|assistant|>\n"
+            )
+            return text, "closed_book"
+
+        q_toks = len(tok.encode(q, add_special_tokens=False))
+        ctx_budget = max(128, config.SEQ_LEN - max_new - q_toks - 120)
+        ctx = trim_context(tok, ctx, ctx_budget)
+        mode = "grounded"
+        if key == "raft":
+            ctx, is_multi = format_raft_passages(ctx)
+            if is_multi:
+                mode = "raft_multi_passage"
+        user = f"<context>\n{ctx}\n</context>\n\nQuestion: {q}"
+        text = (
+            f"<|bos|><|system|>\n{GROUNDED_SYSTEM_PROMPT}<|eos|>\n"
+            f"<|user|>\n{user}<|eos|>\n"
+            f"<|assistant|>\n"
+        )
+        return text, mode
 
     @api.get("/health")
     def health():
@@ -125,10 +195,10 @@ def web_app():
     def generate(req: GenerateRequest):
         t0 = time.perf_counter()
         model, tok = load_model(req.model_id)
-        text_in = build_prompt(req.model_id, req.prompt, req.context)
+        text_in, prompt_mode = build_prompt(req.model_id, tok, req.prompt, req.context, req.max_new_tokens)
         encoded = tok(text_in, return_tensors="pt", return_token_type_ids=False, add_special_tokens=False)
         input_ids = encoded["input_ids"]
-        max_in = max(64, 1024 - req.max_new_tokens)
+        max_in = max(64, config.SEQ_LEN - req.max_new_tokens)
         if input_ids.shape[1] > max_in:
             input_ids = input_ids[:, -max_in:]
         attn = torch.ones_like(input_ids)
@@ -150,10 +220,15 @@ def web_app():
         total_ms = (time.perf_counter() - t0) * 1000.0
         gen_ms = max(1.0, (time.perf_counter() - t_gen) * 1000.0)
         comp_ids = out[0][input_ids.shape[1] :]
+        eos_id = tok.eos_token_id
+        if eos_id is not None and (comp_ids == eos_id).any().item():
+            cut = int((comp_ids == eos_id).nonzero(as_tuple=False)[0].item())
+            comp_ids = comp_ids[:cut]
         text_out = tok.decode(comp_ids, skip_special_tokens=True).strip()
         n_comp = int(comp_ids.shape[0])
         return {
             "model_id": req.model_id,
+            "prompt_mode": prompt_mode,
             "text": text_out,
             "prompt_tokens": int(input_ids.shape[1]),
             "completion_tokens": n_comp,

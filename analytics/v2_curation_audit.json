@@ -1,0 +1,109 @@
+{
+  "elapsed_sec": 220.8,
+  "raw_counts": {
+    "qa_all": 44530,
+    "instruct": 11919,
+    "raft": 21876,
+    "rl": 4965
+  },
+  "drops": {
+    "qa": {
+      "faithfulness": 432,
+      "num_hallucination": 1020,
+      "eval_ngram": 6,
+      "ctx_ref_question": 515,
+      "exact_dup": 1242,
+      "near_dup": 3477
+    },
+    "instruct": {
+      "num_hallucination": 1918,
+      "faithfulness": 152,
+      "eval_ngram": 25,
+      "exact_dup": 0,
+      "near_dup": 0
+    },
+    "raft": {
+      "num_hallucination": 285,
+      "eval_ngram": 95,
+      "faithfulness": 168,
+      "spurious_refusal": 120,
+      "ctx_too_long": 5,
+      "exact_dup": 732,
+      "near_dup": 773
+    }
+  },
+  "curated_counts": {
+    "instruct_train": 9432,
+    "instruct_val": 392,
+    "sft_closed": 18000,
+    "sft_grounded": 2000,
+    "sft_total": 20000,
+    "raft_train": 19442,
+    "raft_no_gold_pct": 10.0,
+    "rl_prompts": 4858,
+    "val_qa": 514,
+    "val_raft": 535,
+    "eval_qa_disjoint": 531,
+    "eval_raft_disjoint": 547,
+    "eval_qa_shared": 500
+  },
+  "instruct_task_dist": {
+    "compare": 2089,
+    "summarize": 2150,
+    "extract_json": 1439,
+    "extract_bullets": 1006,
+    "paraphrase": 2092,
+    "order_steps": 656
+  },
+  "sft_closed_source_dist": {
+    "pubmed-articles": 9000,
+    "pubmed-abstracts": 6300,
+    "med-textbooks": 2700
+  },
+  "sft_closed_unique_docs": 13048,
+  "doc_overlap_train_vs_eval_rl": 0,
+  "token_stats": {
+    "instruct": {
+      "train": {
+        "packed": 9432,
+        "dropped_over_1024": 0,
+        "avg_tokens": 408.8,
+        "learned_pct": 27.46
+      },
+      "val": {
+        "packed": 392,
+        "dropped_over_1024": 0,
+        "avg_tokens": 405.8,
+        "learned_pct": 27.46
+      }
+    },
+    "sft": {
+      "train": {
+        "packed": 20000,
+        "dropped_over_1024": 0,
+        "avg_tokens": 159.5,
+        "learned_pct": 43.28
+      },
+      "val": {
+        "packed": 514,
+        "dropped_over_1024": 0,
+        "avg_tokens": 135.6,
+        "learned_pct": 51.52
+      }
+    },
+    "raft": {
+      "train": {
+        "packed": 19442,
+        "dropped_over_1024": 0,
+        "avg_tokens": 572.4,
+        "learned_pct": 8.98
+      },
+      "val": {
+        "packed": 535,
+        "dropped_over_1024": 0,
+        "avg_tokens": 566.9,
+        "learned_pct": 8.89
+      }
+    }
+  }
+}
