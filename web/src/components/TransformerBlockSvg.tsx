@@ -47,10 +47,10 @@ export function TransformerBlockSvg() {
           stroke={sel ? "var(--color-selected-border)" : "var(--color-rule-2)"}
           strokeWidth={sel ? "1.6" : "1"}
         />
-        <text x="210" y={y + 21} textAnchor="middle" fill={sel ? "var(--color-selected-fg)" : "var(--color-ink)"} fontFamily="var(--font-display)" fontSize="14.5" fontWeight="var(--display-weight)">
+        <text x="210" y={y + 20} textAnchor="middle" fill={sel ? "var(--color-selected-fg)" : "var(--color-ink)"} fontFamily="var(--font-display)" fontSize="14.5" fontWeight="var(--display-weight)">
           {title}
         </text>
-        <text x="210" y={y + 39} textAnchor="middle" fill={sel ? "var(--color-selected-sub)" : "var(--color-muted)"} fontFamily="var(--font-metric)" fontSize="11.5">
+        <text x="210" y={y + 37} textAnchor="middle" fill={sel ? "var(--color-selected-sub)" : "var(--color-muted)"} fontFamily="var(--font-metric)" fontSize="11.5">
           {sub}
         </text>
       </g>
@@ -60,36 +60,52 @@ export function TransformerBlockSvg() {
   return (
     <div className="split-2" style={{ alignItems: "center" }}>
       <figure className="specimen" aria-label="Interactive Llama decoder block schematic">
-        <svg viewBox="0 0 420 448" width="100%" role="img" aria-label="Decoder block signal flow from tokens through 12 layers to logits">
-          {/* 12x decoder group box */}
-          <rect x="34" y="84" width="352" height="296" rx="8" fill="var(--tint-moss)" stroke="var(--color-rule-2)" strokeWidth="1" />
-          <text x="48" y="102" fill="var(--color-ink)" fontFamily="var(--font-body)" fontSize="12" fontWeight="600">
+        <svg viewBox="0 0 420 502" width="100%" role="img" aria-label="Top-to-bottom decoder block signal flow from tokens through 12 layers to logits">
+          <defs>
+            <marker id="block-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.2 L 7 4 L 1 6.8" fill="none" stroke="var(--color-accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </marker>
+          </defs>
+
+          {/* 12x decoder group */}
+          <rect x="30" y="84" width="360" height="346" rx="8" fill="var(--tint-moss)" stroke="var(--color-rule-2)" strokeWidth="1" />
+          <text x="44" y="101" fill="var(--color-ink)" fontFamily="var(--font-body)" fontSize="12" fontWeight="600">
             Repeated 12x (decoder stack)
           </text>
 
-          {/* Main vertical flow rail */}
-          <line x1="210" y1="68" x2="210" y2="386" stroke="var(--color-rule-2)" strokeWidth="1.5" />
-          <line className="svg-flow" x1="210" y1="68" x2="210" y2="386" stroke="var(--color-accent)" strokeWidth="1.8" opacity="0.65" />
+          {/* Directional main flow */}
+          <g fill="none" stroke="var(--color-rule-2)" strokeWidth="1.5">
+            <path d="M 210 66 L 210 116" markerEnd="url(#block-arrow)" />
+            <path d="M 210 164 L 210 180" markerEnd="url(#block-arrow)" />
+            <path d="M 210 232 L 210 246" markerEnd="url(#block-arrow)" />
+            <path d="M 210 262 L 210 278" markerEnd="url(#block-arrow)" />
+            <path d="M 210 326 L 210 342" markerEnd="url(#block-arrow)" />
+            <path d="M 210 390 L 210 404" markerEnd="url(#block-arrow)" />
+            <path d="M 210 420 L 210 438" markerEnd="url(#block-arrow)" />
+          </g>
+
+          {/* Animated flow pulse */}
+          <line className="svg-flow" x1="210" y1="66" x2="210" y2="438" stroke="var(--color-accent)" strokeWidth="1.6" opacity="0.6" />
 
           {/* Residual skip rails */}
-          <path d="M 210 112 L 58 112 L 58 240 L 203 240" fill="none" stroke="var(--color-accent)" strokeWidth="1.4" opacity="0.78" />
-          <path d="M 210 249 L 58 249 L 58 368 L 203 368" fill="none" stroke="var(--color-accent)" strokeWidth="1.4" opacity="0.78" />
-          <circle cx="210" cy="240" r="7" fill="var(--color-well)" stroke="var(--color-accent)" strokeWidth="1.4" />
-          <text x="210" y="244" textAnchor="middle" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="600">+</text>
-          <circle cx="210" cy="368" r="7" fill="var(--color-well)" stroke="var(--color-accent)" strokeWidth="1.4" />
-          <text x="210" y="372" textAnchor="middle" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="600">+</text>
-          <text x="52" y="180" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="500" textAnchor="end">skip</text>
-          <text x="52" y="314" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="500" textAnchor="end">skip</text>
+          <path d="M 210 109 L 54 109 L 54 255 L 201 255" fill="none" stroke="var(--color-accent)" strokeWidth="1.5" opacity="0.85" markerEnd="url(#block-arrow)" />
+          <path d="M 210 269 L 54 269 L 54 413 L 201 413" fill="none" stroke="var(--color-accent)" strokeWidth="1.5" opacity="0.85" markerEnd="url(#block-arrow)" />
+          <circle cx="210" cy="255" r="7" fill="var(--color-well)" stroke="var(--color-accent)" strokeWidth="1.5" />
+          <text x="210" y="259" textAnchor="middle" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="600">+</text>
+          <circle cx="210" cy="413" r="7" fill="var(--color-well)" stroke="var(--color-accent)" strokeWidth="1.5" />
+          <text x="210" y="417" textAnchor="middle" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="600">+</text>
+          <text x="48" y="186" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="500" textAnchor="end">skip</text>
+          <text x="48" y="346" fill="var(--color-accent)" fontFamily="var(--font-body)" fontSize="11" fontWeight="500" textAnchor="end">skip</text>
 
-          <Node id="tok" y={16} h={52} title="Token Embedding" sub="16,384 x 768 (tied)" />
-          <Node id="norm1" y={120} h={46} title="Pre-RMSNorm" sub="zero-bias, eps 1e-5" />
-          <Node id="attn" y={176} h={52} title="Causal MHA + RoPE" sub="12 heads, dim 64, theta 10K" />
-          <Node id="norm2" y={256} h={46} title="Pre-RMSNorm" sub="residual stream norm" />
-          <Node id="mlp" y={310} h={48} title="SwiGLU MLP" sub="768 -> 3,072 -> 768" />
-          <Node id="head" y={386} h={52} title="RMSNorm + Tied LM Head" sub="logits over 16,384 tokens" />
+          <Node id="tok" y={16} h={50} title="Token Embedding" sub="16,384 x 768 (tied)" />
+          <Node id="norm1" y={118} h={46} title="Pre-RMSNorm" sub="zero-bias, eps 1e-5" />
+          <Node id="attn" y={182} h={50} title="Causal MHA + RoPE" sub="12 heads, dim 64, theta 10K" />
+          <Node id="norm2" y={280} h={46} title="Pre-RMSNorm" sub="residual stream norm" />
+          <Node id="mlp" y={344} h={46} title="SwiGLU MLP" sub="768 -> 3,072 -> 768" />
+          <Node id="head" y={440} h={48} title="RMSNorm + Tied LM Head" sub="logits over 16,384 tokens" />
         </svg>
         <figcaption className="specimen-caption">
-          Select any stage to inspect tensor shapes and why this block was chosen.
+          Signal flows top to bottom; residual skips add back at each (+). Select any block to inspect shapes.
         </figcaption>
       </figure>
 
