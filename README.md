@@ -72,6 +72,16 @@ out = model.generate(**inputs, max_new_tokens=96, do_sample=False, pad_token_id=
 print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip())
 ```
 
+### Repository Structure
+
+```text
+pretrain/   # Corpus cleaning, 4x8 LSH dedup, 16K BPE tokenizer, 8xH100 DDP pretraining
+posttrain/  # Synthetic data gen, curation, Instruct/QA-SFT, DPO/GRPO/RLAIF+PPO, RAFT, eval, HF publish
+serving/    # Scale-to-zero 6-model FastAPI inference service (dual-mode prompt templates)
+analytics/  # Measured Phase 1 and Phase 2 training, curation, and benchmark JSON artifacts
+web/        # Interactive React + Vite portfolio dashboard (Cloudflare Workers)
+```
+
 ### Run Dashboard Locally
 
 ```bash
