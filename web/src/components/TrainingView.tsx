@@ -27,15 +27,15 @@ export function TrainingView({ data }: { data: SlmData }) {
           <div className="spark-grid">
             <SparkCard
               title="Stage 1: Instruct"
-              headline={`${data.post.instruct.best_val_ppl.toFixed(2)} PPL`}
-              note={`${data.post.instruct.train_count.toLocaleString()} rows across 6 tasks, 95% valid JSON.`}
+              headline={`${data.post.instruct.init_val_ppl.toFixed(1)} → ${data.post.instruct.best_val_ppl.toFixed(2)} PPL`}
+              note={`${data.post.instruct.train_count.toLocaleString()} rows (6 tasks), 95% valid JSON on instruct val.`}
               values={data.post.instruct.curve}
               unit="loss"
             />
             <SparkCard
               title="Stage 2: QA-SFT"
-              headline={`${data.post.sft.best_val_ppl.toFixed(2)} PPL`}
-              note={`${data.post.sft.train_count.toLocaleString()} dual-mode QA rows, 0% false closed refusal.`}
+              headline={`${data.post.sft.init_val_ppl.toFixed(1)} → ${data.post.sft.best_val_ppl.toFixed(2)} PPL`}
+              note={`${data.post.sft.train_count.toLocaleString()} QA rows, 0% false closed refusal on QA val.`}
               values={data.post.sft.curve}
               unit="loss"
             />
@@ -62,7 +62,7 @@ export function TrainingView({ data }: { data: SlmData }) {
           <div className="section-head">
             <h2>Six-model final benchmark</h2>
             <p>
-              4-passage RAFT (n = 300), single-doc QA (n = 240), and closed-book QA (n = 200), judged by MedGemma-2-26B.
+              4-passage RAFT (n = 300) and single-doc QA (n = 240), judged by MedGemma-2-26B. Closed-book QA (n = 200) had 0% false refusals across all models.
             </p>
           </div>
 
@@ -71,13 +71,12 @@ export function TrainingView({ data }: { data: SlmData }) {
               <thead>
                 <tr>
                   <th>Model</th>
-                  <th className="num-col">Multi-doc F1</th>
-                  <th className="num-col">Multi-doc Ans %</th>
-                  <th className="num-col">Multi-doc /10</th>
-                  <th className="num-col">Single-doc F1</th>
-                  <th className="num-col">Single-doc /10</th>
-                  <th className="num-col">Single Faith</th>
-                  <th className="num-col">Swapped Win</th>
+                  <th className="num-col">RAFT F1</th>
+                  <th className="num-col">RAFT Ans</th>
+                  <th className="num-col">RAFT /10</th>
+                  <th className="num-col">Single F1</th>
+                  <th className="num-col">Single /10</th>
+                  <th className="num-col">Win vs SFT</th>
                 </tr>
               </thead>
               <tbody>
@@ -92,7 +91,6 @@ export function TrainingView({ data }: { data: SlmData }) {
                       <td className="num-col">{m.multidoc.medgemma_10.toFixed(2)}</td>
                       <td className="num-col">{m.singledoc.refusal_f1.toFixed(3)}</td>
                       <td className="num-col">{m.singledoc.medgemma_10.toFixed(2)}</td>
-                      <td className="num-col">{m.singledoc.faithfulness_pct.toFixed(1)}%</td>
                       <td className="num-col">{wr}</td>
                     </tr>
                   );
