@@ -92,7 +92,7 @@ export function DataView({ data }: { data: SlmData }) {
                 rel="noreferrer"
                 style={{ color: "var(--color-ink)", textDecoration: "underline", textUnderlineOffset: "3px" }}
               >
-                Browse dataset on Hugging Face
+                Browse post-training dataset on Hugging Face
               </a>
             </p>
           </div>
